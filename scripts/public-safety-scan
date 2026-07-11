@@ -45,7 +45,9 @@ SECRET_PATTERNS = [
 ]
 
 PATH_PATTERNS = [
-    ("absolute-user-home", re.compile(r"(?<![\w.-])/(?:home|Users)/[A-Za-z0-9._-]+/")),
+    # "/home/user/" is a generic placeholder username (vendored upstream docs use it);
+    # any other username is treated as a real identity leak.
+    ("absolute-user-home", re.compile(r"(?<![\w.-])/(?:home|Users)/(?!user/)[A-Za-z0-9._-]+/")),
     ("ssh-private-key-path", re.compile(r"\.ssh/(?:id_rsa|id_ed25519|id_ecdsa)")),
 ]
 

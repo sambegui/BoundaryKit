@@ -338,18 +338,19 @@ def compile_file(src_path, dest_path, back_depth, prev_info, next_html_info):
         md_text = f.read()
     
     # Resolve absolute-looking github links to local HTML links
+    # (matches both the current repo name and the pre-rename agent-vm URLs)
     md_text = re.sub(
-        r'https://github.com/sambegui/agent-vm/blob/main/docs/architecture/(\d+)-([a-zA-Z0-9_-]+)\.md',
+        r'https://github.com/sambegui/(?:BoundaryKit|agent-vm)/blob/main/docs/architecture/(\d+)-([a-zA-Z0-9_-]+)\.md',
         r'\1-\2.html',
         md_text
     )
     md_text = re.sub(
-        r'https://github.com/sambegui/agent-vm/blob/main/docs/([a-zA-Z0-9_-]+)\.md',
+        r'https://github.com/sambegui/(?:BoundaryKit|agent-vm)/blob/main/docs/([a-zA-Z0-9_-]+)\.md',
         r'../\1.html',
         md_text
     )
     md_text = re.sub(
-        r'https://github.com/sambegui/agent-vm/blob/main/docs/evidence/([a-zA-Z0-9_-]+)\.md',
+        r'https://github.com/sambegui/(?:BoundaryKit|agent-vm)/blob/main/docs/evidence/([a-zA-Z0-9_-]+)\.md',
         r'../evidence/\1.html',
         md_text
     )
@@ -359,7 +360,7 @@ def compile_file(src_path, dest_path, back_depth, prev_info, next_html_info):
     # docs, not the source tree, so these would otherwise 404.
     md_text = re.sub(
         r'\]\(\.\./\.\./([^)]+)\)',
-        r'](https://github.com/sambegui/agent-vm/blob/main/\1)',
+        r'](https://github.com/sambegui/BoundaryKit/blob/main/\1)',
         md_text
     )
 

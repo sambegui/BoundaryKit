@@ -4,8 +4,8 @@
 > AI-agent workloads with explicit policy boundaries, rootless runtime isolation, provider-boundary
 > controls, rollback discipline, and evidence-backed validation.
 >
-> The project repository and public site remain hosted at `sambegui/agent-vm` and
-> `agent-vm.sabe.dev`.
+> The project repository is hosted at `sambegui/BoundaryKit` (the former `sambegui/agent-vm`
+> URL redirects there); the public site remains at `agent-vm.sabe.dev`.
 
 **A public, static case study for running an untrusted agent workload inside a governed
 sandbox without publishing private topology.**
