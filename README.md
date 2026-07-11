@@ -1,5 +1,8 @@
 # BoundaryKit
 
+[![CI](https://github.com/sambegui/BoundaryKit/actions/workflows/ci.yml/badge.svg)](https://github.com/sambegui/BoundaryKit/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 > **BoundaryKit** (formerly **agent-vm**) is a public security case study for governing untrusted
 > AI-agent workloads with explicit policy boundaries, rootless runtime isolation, provider-boundary
 > controls, rollback discipline, and evidence-backed validation.
@@ -62,6 +65,63 @@ flowchart TB
 The diagram is a reference model, not live topology. It intentionally omits hostnames, IP addresses,
 VM names, ports, routes, service names, key names, mount paths, incidents, and recovery paths.
 
+## Security Claims and Evidence
+
+Four headline claims, each mapped to its strongest public artifact and its
+[verification level](docs/verification.md). Unproven parts are named, not implied.
+
+### Separate agent identity and rootless runtime
+
+The control plane favors rootless container execution: no privileged Docker daemon, and a runtime
+identity that holds no host privileges by design. **Level: architecture claim (design).** Two
+adjacent properties are measured rather than assumed: the workload runs as a non-root process inside
+the sandbox, and boundary denial is structural rather than dependent on a single cooperating
+control — see [boundary receipt #1](docs/evidence/boundary-receipt-01-inner-sandbox.md). Private
+operational identity details remain private.
+
+### Deny-by-default egress, enforced at two layers
+
+**Level: boundary measurement.**
+[Boundary receipt #1](docs/evidence/boundary-receipt-01-inner-sandbox.md) records deny-by-default
+egress refused at the application-layer (L7) proxy **and** refused again when the proxy was bypassed
+with a raw socket at the network-namespace layer — the denial does not depend on one control.
+Cloud-metadata SSRF, LAN lateral movement, and external DNS were refused in the same matrix.
+Allowlisted egress is the designed complement; the measured matrix exercises the deny side.
+
+### Release integrity: signing, digest pinning, drift, rollback
+
+**Level: reference-lab validation.** The discipline is demonstrated end-to-end in the reference
+suite: [`platform/images/build-sign-push`](platform/images/build-sign-push) (cosign signing and
+digest pinning), [`platform/control/reconcile`](platform/control/reconcile) and
+[`platform/control/align`](platform/control/align) (drift detection), and the dry-run-first
+promotion/rollback tooling under [`control-plane/`](control-plane/). Production release signing and
+rollback receipts exist in the private deployment and are not published.
+
+### Adversarial containment validation
+
+**Level: boundary measurement.** Containment is validated by the deterministic negative-test matrix
+in [boundary receipt #1](docs/evidence/boundary-receipt-01-inner-sandbox.md) — each probe is a
+defined crossing attempt with a recorded refusal — plus the credential-path follow-on in
+[boundary receipt #2](docs/evidence/boundary-receipt-02-inference-boundary.md). The matrix is
+empirical; a formal deny-except-allowlist proof is separately scoped and not claimed.
+
+The staged microVM-per-task tier remains **designed, not proven**, and is labeled that way wherever
+it appears.
+
+## Verify It Yourself
+
+```bash
+git clone https://github.com/sambegui/BoundaryKit
+cd BoundaryKit
+make ci                    # static validation: four test suites + lint + YAML checks
+scripts/public-safety-scan # the leak scanner run before every publish
+```
+
+Then read the two measured receipts:
+[receipt #1](docs/evidence/boundary-receipt-01-inner-sandbox.md) (inner sandbox) and
+[receipt #2](docs/evidence/boundary-receipt-02-inference-boundary.md) (inference boundary). The
+claim vocabulary lives in [docs/verification.md](docs/verification.md).
+
 ## Evidence Status
 
 | Area | Public status | Notes |
@@ -103,6 +163,9 @@ VM names, ports, routes, service names, key names, mount paths, incidents, and r
 | `docs/operations/` | Public-safe operator orientation; host-dependent lab commands are explicitly illustrative. |
 | `platform/` | Older/generic reference acceptance suite for VM, image, reconcile/align, and microVM checks. |
 | `examples/` | Fictional manifests and policy examples. |
+| `control-plane/` | Dry-run-first promotion, rollback, smoke, and status tooling for guest releases (reference implementation). |
+| `deploy/agent-gateway/` | Templated systemd layout for running gateway profiles as explicit, independently restartable services. |
+| `.claude/skills/`, `CLAUDE.md` | Vendored NVIDIA NemoClaw operational docs (declared upstream snapshot) and repository instructions for coding agents. |
 | `scripts/public-safety-scan` | Public safety scan for common leak classes. |
 
 ## Design Principles
@@ -118,6 +181,16 @@ VM names, ports, routes, service names, key names, mount paths, incidents, and r
 - **Evidence over assertion** - each public claim names its evidence level and what it does not prove.
 - **Public/private boundary first** - public docs are newly written with placeholders, never copied
   down from private topology or raw operational logs.
+
+## Design Rationale
+
+When Anthropic's platform team was asked what blocks enterprise agent deployment, their answer was
+guardrails, not model capability — and the direction they sketch is agent-scoped identity,
+least-privilege grants approved or denied per resource, and after-the-fact auditability
+([the conversation](https://www.youtube.com/watch?v=ksfm6jeTg3Q)). BoundaryKit converged on the same
+direction independently: the agent is a separate, unprivileged identity; egress and credential
+grants are explicit and deny-by-default; every boundary claim carries evidence or a named gap. This
+is convergence, not endorsement — cited because it describes the problem this repository works on.
 
 ## Safety Checks
 
