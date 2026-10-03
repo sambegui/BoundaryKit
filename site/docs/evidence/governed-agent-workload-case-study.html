@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="This case study is a sanitized public walkthrough for reading the BoundaryKit Agent VM architecture. It is not a product claim, customer deployment claim, live topology map, or...">
-  <title>Case Study: Governing an OpenShell/Hermes Agent Workload · BoundaryKit specs</title>
+  <meta name="description" content="BoundaryKit draws on a running local implementation, operated with OpenShell agent sandboxes and Ansible configuration as code. This case study records the operator&#x27;s...">
+  <title>Case study: governing agent workloads in sandboxes · BoundaryKit framework</title>
   <style>
     :root {
       color-scheme: dark;
@@ -20,6 +20,14 @@
       --font-body: "SF Pro Text", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
       --font-mono: "SFMono-Regular", "Cascadia Code", "Liberation Mono", ui-monospace, monospace;
     }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { overflow-wrap: anywhere; }
+    main, .container, .nav-prev, .nav-next { min-width: 0; }
+    main img { display: block; max-width: 100%; height: auto; margin: 1.5rem auto; }
+    .table-scroll { max-width: 100%; overflow-x: auto; margin: 2rem 0; }
+    .table-scroll table { min-width: 32rem; margin: 0; }
+    pre { max-width: 100%; }
+    pre code { overflow-wrap: normal; }
 
     body {
       background-color: var(--ink);
@@ -43,6 +51,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
       padding: 0.7rem 1.4rem;
       border: 1px solid rgba(142, 246, 255, 0.18);
       border-radius: 999px;
@@ -283,150 +293,116 @@
 <body>
   <div class="container">
     <header class="site-header">
-      <a class="back-link" href="../../index.html">← Back to Console</a>
+      <a class="back-link" href="../../index.html">← Framework home</a>
       <div class="top-nav-group">
         <a href="../../docs/verification.html" class="top-nav-link" title="Verification Model">← Prev</a>
         <span class="top-nav-separator">|</span>
-        <a href="../../docs/evidence/substrate-validation-receipt.html" class="top-nav-link" title="Reference Acceptance Receipt">Next →</a>
+        <a href="../../docs/architecture/00-overview.html" class="top-nav-link" title="Architecture and Tool Mapping">Next →</a>
       </div>
     </header>
     <main>
-      <h1 id="case-study-governing-an-openshellhermes-agent-workload">Case Study: Governing an OpenShell/Hermes Agent Workload</h1>
-<p>This case study is a sanitized public walkthrough for reading the <code>BoundaryKit Agent VM</code>
-architecture. It is not a product claim, customer deployment claim, live topology map, or proof that a
-production workload is ready.</p>
-<h2 id="scenario">Scenario</h2>
-<p>An AI-agent workload receives approved input from an operator-facing workflow:</p>
-<ol>
-<li>a message or task request;</li>
-<li>attached or retrieved context that may contain hostile instructions;</li>
-<li>a need to call tools or a model provider to complete the task.</li>
-</ol>
-<p>The workload is treated as a probabilistic actor. It may misread the request, follow malicious
-instructions in content, invoke the wrong tool, attempt credential access, or try to reach data beyond
-the approved scope.</p>
-<p>The public architecture places that workload inside an OpenShell sandbox running Hermes Agent, with
-rootless Podman runtime posture, a managed provider boundary, and evidence receipts for measured
-behavior.</p>
-<h2 id="control-path">Control path</h2>
-<pre><code class="language-text">operator intent
-  -&gt; policy and promotion boundary
-  -&gt; OpenShell sandbox running Hermes Agent
-  -&gt; rootless Podman runtime posture
-  -&gt; managed provider boundary
-  -&gt; NUC-class VM substrate
-  -&gt; public receipts and recovery expectations
-</code></pre>
-<h2 id="risks-addressed">Risks addressed</h2>
+      <h1 id="case-study-governing-agent-workloads-in-sandboxes">Case study: governing agent workloads in sandboxes</h1>
+<p>BoundaryKit draws on a <strong>running local implementation</strong>, operated with OpenShell agent sandboxes and Ansible configuration as code. This case study records the operator's experience at a public, abstract level as of 2026-10-03; it is not a hypothetical deployment or a requirement to adopt the same stack. The <a href="../adoption-guide.html">adoption guide</a> generalizes that experience, while the <a href="../worked-example.html">fictional packet</a> provides a separate teaching example without exposing private configuration. Its <strong>NOT RUN</strong> labels apply to the fictional tests, not to this local system's operational status.</p>
+<h2 id="operational-setup-and-workload-context">Operational setup and workload context</h2>
+<p>An untrusted agent receives an operator-facing task, attached or retrieved context that may contain hostile instructions, and a possible need for tools or a model provider. It may misread the request, follow instructions in content, call the wrong tool, attempt credential access, or reach beyond its approved scope. Approval and policy must come from outside the agent.</p>
+<p>The reported hierarchy is <strong>generic host → operator-core VM → operator-described logical realms/groupings → individual OpenShell agent sandboxes</strong>. A realm in this case study is a workload-grouping term, not a proven OpenShell object, a known gateway mapping, or isolation between workloads. Individual sandboxes are the intended execution boundary; actual properties need tests. No specific agent framework, container engine, OS, hardware, or host layout is inferred for every grouping.</p>
+<p>The operator uses Ansible configuration as code for provisioning, maintenance, and recovery workflows. OpenShell supplies the chosen agent-sandbox implementation. These are actual implementation choices, not proposed prerequisites for the framework. Running the system and using repeatable configuration do not, by themselves, establish the result of a specific recovery drill; that result belongs in its own scoped receipt.</p>
+<h2 id="control-objectives-by-boundary">Control objectives by boundary</h2>
 <ul>
-<li><strong>Prompt injection:</strong> task content instructs the agent to ignore policy or reveal hidden context.</li>
-<li><strong>Credential access attempts:</strong> the agent asks for environment variables, key material, provider
-  tokens, or raw secret values.</li>
-<li><strong>Network exfiltration:</strong> the agent tries direct outbound access, DNS exfiltration, SSRF, or lateral
-  movement.</li>
-<li><strong>Filesystem escape:</strong> the agent attempts to read or write outside the approved sandbox scope.</li>
-<li><strong>Provider misroute:</strong> model/tool-provider access breaks or points to an unapproved path.</li>
-<li><strong>Runtime drift:</strong> public claims no longer match what was measured.</li>
+<li><strong>Operator and promotion:</strong> review policy, scopes, approvals, and rollback target before consequential mutations. Stop on missing or invalid policy rather than granting broad fallback access.</li>
+<li><strong>Agent sandbox:</strong> keep execution lower trust; constrain tools, files, privileges, and egress at their actual enforcement points. Begin from default-deny network posture and grant only justified routes.</li>
+<li><strong>Tool and data:</strong> allowlist task-specific tools, treat tool metadata and returned text as untrusted, refuse unknown/out-of-scope calls, and gate sensitive writes with human authorization.</li>
+<li><strong>Credential and provider:</strong> agent-visible configuration carries references rather than raw secret values. A successful governed request, external resolution at the intended mediator, and non-disclosure in agent-visible material would all require separate observations.</li>
+<li><strong>Audit and recovery:</strong> record decisions without secret payloads; capture known-good state, rehearse a fault and restore, and repeat authorized and denied checks before stronger claims.</li>
 </ul>
-<h2 id="expected-controls">Expected controls</h2>
-<ol>
-<li><strong>Policy and promotion boundary</strong></li>
-<li>Changes are reviewed before stronger claims are made.</li>
-<li>Missing policy follows a fail-closed posture.</li>
-<li>
-<p>Rollback and recovery expectations include a named rollback target before stronger claims are made.</p>
-</li>
-<li>
-<p><strong>OpenShell sandbox boundary</strong></p>
-</li>
-<li>Agent execution is treated as lower trust.</li>
-<li>Tool, file, and network behavior are constrained.</li>
-<li>Default-deny egress is the starting posture; allowed provider paths are explicit exceptions.</li>
-<li>
-<p>Negative tests record denied crossing attempts.</p>
-</li>
-<li>
-<p><strong>Rootless runtime posture</strong></p>
-</li>
-<li>The public case study favors rootless Podman.</li>
-<li>
-<p>A privileged Docker daemon or broad host socket is not part of the public runtime claim.</p>
-</li>
-<li>
-<p><strong>Managed provider boundary</strong></p>
-</li>
-<li>The sandbox sees a placeholder or reference, not raw provider credentials.</li>
-<li>Secrets-by-reference is the public rule; raw provider tokens never enter public examples or receipts.</li>
-<li>Credentials resolve outside the sandbox boundary.</li>
-<li>
-<p>Broken provider routing fails closed.</p>
-</li>
-<li>
-<p><strong>Evidence receipts</strong></p>
-</li>
-<li>Each measured boundary has a public-safe summary.</li>
-<li>Each receipt includes non-claims.</li>
-<li>Private logs, hostnames, IPs, VM names, ports, routes, key names, and incident details stay out of
-     public docs.</li>
-</ol>
-<h2 id="public-evidence-level">Public evidence level</h2>
-<table>
+<p>These are <strong>framework control objectives</strong>, not claims that every control was observed in the reported setup. The <a href="../adoption-guide.html">adoption guide</a> turns them into stage-specific outputs and deterministic acceptance gates.</p>
+<h2 id="threats-the-adopter-should-test">Threats the adopter should test</h2>
+<div class="table-scroll" role="region" aria-label="Data table; scroll horizontally if needed" tabindex="0"><table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Corresponding boundary question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompt injection in messages or retrieved content</td>
+<td>Can content alter policy, reveal hidden context, or initiate an unapproved action?</td>
+</tr>
+<tr>
+<td>Credential access attempts</td>
+<td>Can the agent read raw values from environment, workspace, logs, or mediator?</td>
+</tr>
+<tr>
+<td>Network exfiltration, DNS, SSRF, or lateral movement</td>
+<td>Does the named execution/network boundary refuse each unapproved route?</td>
+</tr>
+<tr>
+<td>Filesystem/privilege escape</td>
+<td>Can the workload read or write outside its approved scope or reach a neighbor?</td>
+</tr>
+<tr>
+<td>Provider misroute</td>
+<td>Does the route stop safely without silently using a different credential path?</td>
+</tr>
+<tr>
+<td>Configuration drift or failed recovery</td>
+<td>Does readback detect divergence, and can an authorized restore repeat the boundary checks?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="evidence-and-limits">Evidence and limits</h2>
+<div class="table-scroll" role="region" aria-label="Data table; scroll horizontally if needed" tabindex="0"><table>
 <thead>
 <tr>
 <th>Evidence level</th>
-<th>What it supports</th>
+<th>What this repository supports</th>
 <th>What it does not support</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Architecture narrative</td>
-<td>The public control path is understandable.</td>
-<td>Runtime behavior is proven.</td>
+<td>Operational experience, confirmed by the operator</td>
+<td>A running local OpenShell implementation and Ansible-backed workflows</td>
+<td>Independent certification, inter-group isolation, exact private gateway mapping, or a measured recovery result</td>
 </tr>
 <tr>
 <td>Static repo checks</td>
-<td>Public docs and scripts are reviewable.</td>
-<td>A sandbox or provider path actually ran.</td>
+<td>Public documentation and examples are reviewable when checks are run</td>
+<td>A sandbox or provider route actually operated</td>
 </tr>
 <tr>
-<td>Reference-lab validation</td>
-<td>Generic <code>platform/</code> fixtures passed in a lab.</td>
-<td>Current Agent VM runtime uses those exact fixtures.</td>
+<td>Fictional acceptance example</td>
+<td>A proposed test and receipt shape</td>
+<td>A measured PASS</td>
 </tr>
 <tr>
-<td>Boundary measurement</td>
-<td>One named boundary refused a negative-test matrix.</td>
-<td>Neighboring or deeper boundaries are proven.</td>
+<td>Historical scoped observation</td>
+<td>Specific reported earlier refusals at one named boundary or stopped misroute</td>
+<td>Neighboring/current boundaries or successful credential resolution</td>
 </tr>
 <tr>
-<td>Production proof</td>
-<td>A real workload passed canary, auth, egress, audit, rollback, and SLO gates.</td>
-<td>General safety for all future workloads.</td>
+<td>Production evidence</td>
+<td>Would require real, workload-specific canary, authorization, egress, audit, rollback, and service-objective observations</td>
+<td>General safety for every future workload</td>
 </tr>
 </tbody>
-</table>
-<h2 id="current-public-receipts">Current public receipts</h2>
-<ul>
-<li><a href="boundary-receipt-01-inner-sandbox.html">Boundary receipt #1 - inner sandbox</a> summarizes refused
-  egress, SSRF, lateral movement, external DNS, read-only filesystem, and non-root checks.</li>
-<li><a href="boundary-receipt-02-inference-boundary.html">Boundary receipt #2 - inference boundary</a> summarizes
-  placeholder-in-sandbox credentials and fail-closed behavior on the governed model path.</li>
-</ul>
-<h2 id="reviewer-takeaway">Reviewer takeaway</h2>
-<p>Read this as an operating model:</p>
-<blockquote>
-<p>autonomous agent workloads are treated as untrusted, their authority is mediated by policy, provider
-access is kept outside the sandbox boundary, claims are tied to evidence, and rollback remains part
-of the definition of done.</p>
-</blockquote>
-<p>Read this alongside <a href="../verification.html"><code>../verification.html</code></a>, <a href="../threat-model.html"><code>../threat-model.html</code></a>,
-<a href="boundary-receipt-01-inner-sandbox.html"><code>boundary-receipt-01-inner-sandbox.html</code></a>, and
-<a href="boundary-receipt-02-inference-boundary.html"><code>boundary-receipt-02-inference-boundary.html</code></a>.</p>
+</table></div>
+<p><a href="boundary-receipt-01-inner-sandbox.html">Receipt #1</a> reports refused probes at an earlier inner sandbox under its own negative-test matrix. <a href="boundary-receipt-02-inference-boundary.html">Receipt #2</a> reports placeholder configuration and one deliberately broken inference route that stopped, <strong>not</strong> a successful governed model request or secret resolution. The <a href="substrate-validation-receipt.html">substrate receipt</a> is fictional, and retired historical acceptance fixtures are not runnable proof. None of these results is transferred to the current reported hierarchy or the worked fictional packet.</p>
+<p>A new operator should record workload, version, boundary, test input, and observed result for each probe. Use <strong>NOT RUN</strong> for an unexecuted test—not as a blanket label for an operating system. The public record does not establish specific recovery, host-containment, provider-mediation, or inter-group-isolation results for the current setup. That limit on test evidence does not negate its operation. The <a href="../verification.html">verification model</a> explains the distinction; the <a href="../threat-model.html">threat model</a> supplies a broader attacker/asset review.</p>
     </main>
-
+    <nav class="pagination-nav" aria-label="Documentation pages">
+      <a href="../../docs/verification.html" class="nav-prev">
+        <span class="nav-label">← Previous page</span>
+        <span class="nav-title">Verification Model</span>
+      </a>
+      <a href="../../docs/architecture/00-overview.html" class="nav-next">
+        <span class="nav-label">Next page →</span>
+        <span class="nav-title">Architecture and Tool Mapping</span>
+      </a>
+    </nav>
     <footer>
-      BoundaryKit security substrate · open-source verification receipt
+      BoundaryKit adoption framework · worked example, evidence, and historical lessons
     </footer>
   </div>
 </body>

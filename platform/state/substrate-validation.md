@@ -1,40 +1,31 @@
-# Reference substrate validation state
+# Historical fictional substrate-validation example
 
-> **Status:** Public example state for the reference acceptance suite. This file is not a raw evidence
-> receipt, not a live lab transcript, and not the current Agent VM runtime map.
+> **Status:** Entirely fictional and illustrative. `example_only_pass` below is not a measured PASS,
+> lab transcript, current runtime state, or evidence that a check was executed.
 
-The `platform/` tree keeps a generic acceptance-suite fixture for VM, image, reconcile/align, and
-microVM-style checks. Use this file only as a compact example of the claim shape that a fictional lab
-could record after running the suite.
+This retained example shows the *shape* of acceptance claims from a retired lab design. The former
+runnable fixture no longer exists in the public repository.
 
 ## Example scope
 
 | Area | Example result | Public interpretation |
 |---|---|---|
-| Reference VM smoke | `example_only_pass` | The fictional `agent-platform` fixture exposed `/dev/kvm` to a nested smoke test. |
-| Tier-1 service | `example_only_pass` | The demo health endpoint responded and matched the pinned manifest. |
-| Tier-2 microVM job | `example_only_pass` | The demo job booted, exited cleanly, and reported zero residual runtime artifacts. |
-| Default-deny egress | `example_only_pass` | Direct outbound and DNS-style exfiltration attempts were blocked in the fixture. |
-| Timeout and teardown | `example_only_pass` | A long-running demo job hit its timeout and cleanup check. |
+| Reference VM smoke | `example_only_pass` | Fictional VM boot-check result shape, not an observed `/dev/kvm` test. |
+| Long-running service | `example_only_pass` | Illustrates a health and pinned-artifact alignment result. |
+| Higher-risk job | `example_only_pass` | Illustrates boot, exit, and residual-runtime checks. |
+| Default-deny egress | `example_only_pass` | Illustrates blocked direct outbound and DNS-style attempts. |
+| Timeout and teardown | `example_only_pass` | Illustrates an expected timeout and cleanup result. |
 
-## Example commands
+## Historical acceptance ideas
 
-These commands are illustrative and host-dependent:
-
-```bash
-platform/validate/nested-smoke
-platform/validate/acceptance
-```
-
-They require a configured reference lab with virtualization support, locally available tooling, and
-fictional values such as `agent-platform`, `10.0.0.60`, and `demo-registry.example`.
+The retired fixture proposed nested boot, service alignment, denied network access, timeout, and
+teardown checks. There are no runnable commands here. A fictional result illustrates what a future
+receipt might record; it is not a report of a past or current measured validation.
 
 ## Non-claims
 
 This state file does not claim:
 
-- that the current public Agent VM runtime is implemented with this reference fixture;
+- that the current reported architecture uses this retired fixture;
 - that a private deployment, client workload, or production service passed these checks;
-- that raw command transcripts, hostnames, VM names, registry paths, key names, or incident details are
-  present;
-- that reference-lab validation is the same as production-ready evidence.
+- that fictional example rows are measured lab or production evidence.

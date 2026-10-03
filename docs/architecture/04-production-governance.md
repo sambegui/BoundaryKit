@@ -1,8 +1,8 @@
 # 04 - Governance and claim discipline
 
-Governance decides what an agent workload is allowed to do and what evidence is required before a
-claim gets stronger. The current public case study does not claim a managed production platform; it
-shows how policy, sandboxing, provider boundaries, receipts, and rollback expectations fit together.
+Governance decides what an untrusted agent workload may do and what evidence supports a claim.
+The reported host → operator-core VM → logical realms → agent sandboxes structure is an architecture
+narrative, not proof that realms isolate workloads or recovery succeeded.
 
 ## Risk tiers
 
@@ -15,22 +15,17 @@ shows how policy, sandboxing, provider boundaries, receipts, and rollback expect
 | **L4 client-facing** | touches external/client data | tenant/data isolation, external-audit-ready evidence, stronger identity |
 | **L5 regulated/sensitive** | high autonomy or regulated data | compliance review, retention policy, dedicated environment |
 
-The public Agent VM material currently stays below production-ready claims. It can show measured
-boundaries and architecture discipline without claiming that a real workload passed every canary gate.
+The public material remains below production-ready claims. Historical scoped observations and
+fictional acceptance examples must not be treated as current canary results.
 
 ## Current governance overlay
 
-```mermaid
-flowchart TB
-    RQ["untrusted request / content"]
-    POL["policy gate<br/>allowlists · review · dry-run"]
-    SBX["sandbox boundary<br/>OpenShell + Hermes Agent"]
-    PROV["provider boundary<br/>secrets outside sandbox"]
-    EVD["evidence receipts<br/>measured vs pending"]
-    REC["recovery discipline<br/>rollback expected before promotion"]
+![One adoption shape: host, operator-core VM, logical workload groups, and individual agent sandboxes with configuration as code.](../../site/assets/trust-boundary.svg)
 
-    RQ --> POL --> SBX --> PROV --> EVD --> REC
-```
+Policy review and configuration management govern changes to this example hierarchy. The sandbox
+is the intended execution boundary; grouping labels do not enforce it. Apply the same acceptance
+checks with other isolation tools or configuration systems. Keep evidence tied to the boundary
+and version actually tested rather than transferring historical observations to a new deployment.
 
 ## Tool and data gates
 
@@ -45,13 +40,10 @@ For agents that expose tools, the tool surface is the attack surface:
 
 ## Secrets and provider boundaries
 
-Public examples use secret references, not values. A useful public provider-boundary receipt should
-show:
-
-- the sandbox sees a placeholder or reference, not a raw provider credential;
-- the provider path resolves outside the sandbox;
-- a broken or misrouted provider path fails closed;
-- logs, images, manifests, and receipts do not contain raw token material.
+A complete future provider-boundary receipt would need to demonstrate a successful governed
+request with credential resolution at the mediating boundary, as well as absence in the sandbox,
+fail-closed routing, and non-disclosure in logs or artifacts. The historical receipt here only
+supports placeholder configuration/environment observations and one failed misroute.
 
 ## Egress and exfiltration
 
@@ -73,8 +65,7 @@ Use these terms precisely:
 |---|---|
 | **Architecture narrative** | the design is explained; no runtime behavior is proven |
 | **Static-validated** | public repo checks ran locally or in CI |
-| **Reference-lab validated** | a fictional/generic lab fixture ran the acceptance suite |
-| **Boundary-measured** | one named boundary refused a defined negative-test matrix |
+| **Historical boundary observation** | reported negative probes at one named boundary, without current-version or current-runtime claims |
 | **Production-ready** | a real workload produced canary, auth, egress, audit, rollback, and SLO evidence |
 
 ## Public non-claims

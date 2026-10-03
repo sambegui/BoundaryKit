@@ -1,38 +1,34 @@
-# Operator quickstart
+# Public reader quickstart
 
-This repository is a public case study plus reference acceptance suite. It is safe to inspect on any
-machine. The default public workflow is documentation review, static checks, safety scanning, and
-manual declassification review.
-
-Host-dependent reference-lab commands are optional, illustrative, and expected to fail on ordinary
-laptops or CI runners without a configured virtualization lab. They are not required to preview the
-static site.
+This repository provides a vendor-neutral adoption guide, a fictional worked example, and historical
+design lessons. This page is for reviewing and building the public documentation, not provisioning a
+runtime. For adopting the approach, begin with the [adoption guide](../adoption-guide.md).
 
 ## 1. Safe public checks
 
-Run from the repository root:
+From the repository root, use an isolated Python environment for the docs renderer, then run the
+static checks:
 
 ```bash
-git status --short --branch
-make ci
-scripts/public-safety-scan
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-docs.txt
+make ci DOCS_PYTHON=.venv/bin/python
+.venv/bin/python scripts/public-safety-scan
 git diff --check
 ```
 
-`make ci` performs shell syntax checks, optional ShellCheck lint, optional YAML parsing, and repository
-tests. It does not create VMs, push images, call cloud APIs, or mutate services.
+`make ci` builds docs, checks generated-site links, runs repository-local tests and the full public
+safety scan. It does not run retired acceptance fixtures or validate a current sandbox or recovery.
+The scanner is necessary but not sufficient; manually review the public diff before publication.
 
-## 2. Read the current public architecture
+## 2. Follow the primary reading path
 
-1. [`README.md`](../../README.md) - public summary and repository map.
-2. [`docs/index.md`](../index.md) - reading order.
-3. [`docs/architecture/00-overview.md`](../architecture/00-overview.md) - current public case-study
-   architecture.
-4. [`docs/verification.md`](../verification.md) - claim vocabulary and verification levels.
-5. [`docs/evidence/boundary-receipt-01-inner-sandbox.md`](../evidence/boundary-receipt-01-inner-sandbox.md)
-   - inner sandbox boundary.
-6. [`docs/evidence/boundary-receipt-02-inference-boundary.md`](../evidence/boundary-receipt-02-inference-boundary.md)
-   - managed inference boundary.
+1. [Start here](../index.md) — audience and framework scope.
+2. [Adoption guide](../adoption-guide.md) — five stages with outputs and pass/fail checks.
+3. [Worked example](../worked-example.md) — a complete fictional adoption packet.
+4. [Verification model](../verification.md) — distinguish a test plan from an observed result.
+5. [Implementation experience](../evidence/governed-agent-workload-case-study.md) — what was reported,
+   what can be generalized, and what remains unmeasured.
 
 ## 3. Preview the static site locally
 
@@ -64,55 +60,10 @@ Before publishing, manually scan the public diff for:
 
 The public safety scanner is necessary but not sufficient.
 
-## 5. Reference acceptance-suite lab commands
+## 5. Historical lab scope
 
-The `platform/` directory keeps a generic reference acceptance suite. These commands are illustrative
-lab fixtures, not the current public Agent VM runtime story.
-
-They require an isolated Linux lab host with virtualization support and locally installed tooling. Use
-the example defaults only as placeholders; replace them for your own lab.
-
-Depending on the reference fixture under test, the lab may require nested virtualization, `/dev/kvm`,
-Kata/containerd or Firecracker-style microVM support, a local registry, and cosign-style artifact
-signing. These are reference-lab requirements, not requirements for previewing the static site.
-
-```bash
-AGENT_VM_NAME=agent-platform
-AGENT_VM_IP=10.0.0.60
-AGENT_VM_USER=agent
-AGENT_VM_SSH=agent-platform
-AGENT_VM_PUBKEY="$HOME/.ssh/agent-platform.pub"
-```
-
-Reference-lab commands:
-
-```bash
-make provision
-platform/validate/nested-smoke
-platform/validate/acceptance
-```
-
-Inside the fictional lab VM, the reference suite may exercise:
-
-```bash
-platform/images/build-sign-push <version>
-platform/control/reconcile platform/manifests/hello.service.yaml
-platform/control/align platform/manifests/hello.service.yaml
-platform/sandbox/sandbox-runner platform/sandbox/jobspec.example.json
-```
-
-Treat any result as reference-lab validation only. Production-ready language requires a separate
-workload-specific evidence packet with auth, egress, audit, rollback, and SLO evidence.
-
-## 6. Teardown for the reference lab
-
-Use the same `AGENT_VM_*` identity and image-path overrides used for provisioning. Review the values
-first, then destroy only the illustrative lab VM artifacts:
-
-```bash
-platform/vm/destroy-vm --print-config
-platform/vm/destroy-vm
-```
-
-This teardown is intentionally limited to the configured lab VM artifacts. It does not remove unrelated
-libvirt resources, private infrastructure, or local secrets.
+Former host-dependent VM, image, reconcile, and sandbox commands have been retired. Do not use older
+architecture diagrams or fictional PASS examples as runnable instructions or proof of a current
+runtime. One reported implementation uses a host, an operator-core VM, logical workload groups, and
+OpenShell sandboxes. OpenShell and Ansible are choices in that example, not framework requirements.
+Operational acceptance and recovery claims require separate workload-specific evidence.

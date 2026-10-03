@@ -1,38 +1,33 @@
-# Reference acceptance-suite receipt
+# Fictional historical acceptance-receipt example
 
-This receipt summarizes public, non-secret evidence recorded for the generic `platform/` reference
-acceptance suite. It is a sanitized public evidence packet for a fictional lab fixture, not a live
-infrastructure log and not the current Agent VM runtime map.
+This entire packet is illustrative, with fictional PASS outcomes. No check in this table is a
+measured result, and the retired `platform/` lab is not maintained or runnable. It cannot establish
+current runtime state or validate a private deployment.
 
 ## Scope
 
 | Item | Value |
 |---|---|
-| Repository area | `platform/` reference acceptance suite |
-| Evidence type | Reference-lab validation |
+| Repository area | Historical `platform/` design, runnable fixture retired |
+| Evidence type | Fictional illustrative receipt, not reference-lab validation |
 | Mutating production systems | None |
 | Secrets included | None |
-| Claim supported | Generic lab fixture passed its acceptance checks |
-| Claim not supported | Current private deployment state, production readiness, or complete outer containment proof |
+| Claim supported | Receipt format and acceptance objectives can be illustrated. |
+| Claim not supported | Any actual PASS, current sandbox/realm isolation, recovery, or production readiness |
 
-## Recorded evidence
+## Fictional example outcomes — NOT measured
 
-| Check | Evidence | Result |
-|---|---|---|
-| Nested microVM smoke | Reference lab showed a hardware-backed microVM-style boot check. | PASS |
-| Reference VM validation | Fictional `agent-platform` lab fixture completed the substrate check. | PASS |
-| Higher-risk job fixture | Example job printed the expected reference output. | PASS |
-| Default-deny egress (direct IP) | External HTTP attempt returned blocked / unreachable instead of succeeding. | PASS |
-| Default-deny egress (DNS exfiltration) | DNS resolution attempt for external domain returned blocked. | PASS |
-| Timeout and teardown | Timeout path returned the expected timeout code and reported zero residual runtime artifacts. | PASS |
+| Proposed check | Illustrative result |
+|---|---|
+| Nested microVM boot | `example_only_pass` |
+| Reference VM validation | `example_only_pass` |
+| Higher-risk job output | `example_only_pass` |
+| Direct-IP egress denial | `example_only_pass` |
+| DNS egress denial | `example_only_pass` |
+| Timeout and teardown | `example_only_pass` |
 
-## Acceptance subset
-
-The expected final acceptance summary for the configured reference lab is:
-
-```text
-PASS=6 FAIL=0
-```
+A historical fixture envisioned an acceptance summary such as `PASS=6 FAIL=0`. This text is a
+fictional target, **not** output from an executed acceptance run.
 
 The six checks are:
 
@@ -43,16 +38,12 @@ The six checks are:
 5. default-deny egress blocks DNS exfiltration attempts;
 6. teardown leaves zero residual runtime artifacts.
 
-## Relationship to current public evidence
+## Relationship to public observations
 
-This receipt is useful background for the reference acceptance suite. The current public case-study
-evidence starts with narrower measured boundaries:
-
-- [Boundary receipt #1 - inner sandbox](boundary-receipt-01-inner-sandbox.md)
-- [Boundary receipt #2 - inference boundary](boundary-receipt-02-inference-boundary.md)
-
-Those receipts answer "does this named boundary refuse a crossing?" or "does this credential boundary
-hold?" This reference receipt answers "did the generic lab fixture pass its acceptance checks?"
+[Receipt #1](boundary-receipt-01-inner-sandbox.md) preserves historical scoped sandbox probe
+observations. [Receipt #2](boundary-receipt-02-inference-boundary.md) preserves placeholder
+configuration and one failed-misroute observation. Neither is a current runtime retest; this
+fictional example contributes no measurement to either.
 
 ## Non-claims
 
@@ -63,7 +54,7 @@ This receipt does **not** claim:
 - that a live customer or owner-facing workload passed canary gates;
 - that cloud-hosted infrastructure exists behind example host names;
 - that any private credential, token, endpoint, VM name, host path, or incident detail is present;
-- that the current Agent VM runtime is the same as the reference acceptance suite.
+- that fictional acceptance examples establish any present architecture behavior.
 
 ## Follow-up evidence needed for production readiness
 

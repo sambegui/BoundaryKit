@@ -1,8 +1,8 @@
 # Threat model
 
-This public case study treats AI agents as untrusted, tool-wielding workloads. The platform assumes an
-agent can be misdirected by untrusted input or compromised through its tools, dependencies, runtime, or
-operator workflow.
+This framework treats AI agents as untrusted, tool-wielding workloads. Assume an agent can be
+misdirected by untrusted input or compromised through tools, dependencies, runtime, or operator
+workflow. Adapt these assets and controls using the [adoption guide](adoption-guide.md).
 
 ## Assets
 
@@ -10,7 +10,7 @@ operator workflow.
 |---|---|
 | Operator intent and policy | The system must distinguish approved authority from prompt-driven behavior. |
 | Sandbox state | Files, sessions, task state, and local caches may contain sensitive or integrity-critical data. |
-| Provider credentials | Model/tool-provider credentials must not be copied into the sandbox or public receipts. |
+| Provider credentials | Model/tool-provider credentials must remain outside agent-readable material and public receipts; a protected mediator may resolve them for an approved operation. |
 | Runtime boundary | A compromised agent should not become a compromised host or sibling workload. |
 | Tool surface | Shell, file, browser, network, messaging, and orchestration tools can create real-world effects. |
 | Evidence receipts | Operators need reliable proof for denied crossings, provider routing, rollback, and non-claims. |
@@ -29,28 +29,23 @@ operator workflow.
 ## Trust boundaries
 
 ```text
-public input / operator intent
-        |
-        v
-policy and promotion boundary
-        |
-        v
-OpenShell sandbox running Hermes Agent
-        |                         |
-        v                         v
-rootless Podman runtime      managed provider boundary
-        \                         /
-         v                       v
-       NUC-class VM substrate and evidence receipts
+generic host
+  -> operator-core VM (operator governance)
+      -> logical realms (workload grouping, not a security guarantee)
+          -> individual agent sandboxes (intended execution boundary)
+              -> separate policy/provider/runtime controls
 ```
+
+This is one deployment shape, not a required stack. OpenShell is the operator-reported sandbox choice.
 
 Boundary rules:
 
-- The repository contains examples, manifests, docs, and scripts, not live secrets.
-- Public diagrams are reference models, not live deployment maps.
+- The repository contains illustrative docs/examples and static checks, not live secrets or runnable
+  deployment and lab fixtures.
+- Public diagrams are abstractions, not deployment maps.
 - The sandbox is treated as a lower-trust execution boundary.
-- Provider credentials are represented by references or placeholders inside the sandbox.
-- Rootless runtime posture is preferred over a privileged Docker daemon.
+- Provider credentials are represented by references or placeholders in public examples.
+- Least-privilege runtime design does not establish a particular current container engine.
 - Tool allowlists fail closed; denied or unknown tools should not silently become available.
 - Public receipts state what was measured and what remains pending.
 
@@ -60,22 +55,22 @@ Boundary rules:
 |---|---|
 | Prompt injection triggers unsafe tools | Explicit tool/data gates, risk tiers, human approval for sensitive writes, audit events. |
 | Agent exfiltrates data over the network | Default-deny egress, SSRF/lateral/DNS negative tests, managed provider path. |
-| Provider credential lands in sandbox | Secrets by reference, placeholder-in-sandbox configuration, host/provider-side resolution. |
-| Agent escapes into host or sibling workload | OpenShell sandboxing, rootless Podman posture, NUC-class VM substrate, bounded mounts. |
-| Runtime drift or stale claims | Status checks, exact revision/artifact identifiers, receipts, and non-claim sections. |
+| Agent reads a provider credential | Separate mediator identity, secret-service authorization, and non-disclosure checks are required; placeholder configuration does not prove successful credential custody. |
+| Agent escapes into host or sibling workload | Individual sandboxes and operator-core VM are intended layers; realm grouping does not prove isolation. |
+| Runtime drift or stale claims | Re-derive actual state, identify revisions, and require scoped receipts before stronger claims. |
 | Secret exposure in git/logs/images | `.gitignore`, public-safety scan, manual declassification review, no raw values in receipts. |
 | Broken rollback | Rollback target and recovery evidence required before production-ready language. |
-| CI or docs drift preserves stale architecture | Docs contract tests and architecture-language lint should enforce current public terminology. |
 
 ## Current limitations
 
-- The public case study has measured specific inner sandbox and provider-boundary behavior, not every
-  outer containment layer.
-- The reference acceptance suite in `platform/` is generic lab material, not the current public runtime
-  map.
-- Example host names, addresses, paths, registries, and secret references are fictional.
-- This repository does not include a real secret manager, audit backend, customer deployment, or
-  external monitoring stack.
+- Historical receipt #1 reports inner sandbox probes; receipt #2 reports placeholder configuration
+  and one stopped misroute. Neither retests the current operator-reported architecture.
+- Logical realms group workloads, but no inter-group or outer containment proof is published.
+- Ansible is the reported configuration-as-code choice; other systems can satisfy the framework.
+  No successful recovery drill is established by this public narrative.
+- Retired `platform/` fixtures and fictional PASS examples are design history, not measured results.
+- This repository includes no real secret manager, audit backend, customer deployment, or external
+  monitoring stack.
 
 ## Security invariants
 
@@ -86,7 +81,7 @@ These requirements should not be waived for production use:
 - unknown tools fail closed;
 - raw secrets never appear in git, logs, manifests, images, or receipts;
 - egress is denied by default and has a negative test;
-- provider credentials stay outside the sandbox boundary;
+- provider credentials remain inaccessible to the untrusted agent, including through environment, files, logs, and mediator APIs;
 - rollback is tested and timed;
 - runtime identity is proven before smoke-test claims;
 - production promotion is based on evidence, not on unit creation alone.

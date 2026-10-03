@@ -1,451 +1,482 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="BoundaryKit Agent VM is a public security case study for governing untrusted AI-agent workloads with explicit policy boundaries, rootless runtime isolation, and evidence-backed validation."
-    />
-    <link rel="canonical" href="https://agent-vm.sabe.dev/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="BoundaryKit Agent VM - governed sandboxing for untrusted AI-agent workloads" />
-    <meta property="og:description" content="A static public case study showing policy boundaries, rootless runtime isolation, upstream credits, and sanitized evidence receipts for agent workload governance." />
-    <meta property="og:url" content="https://agent-vm.sabe.dev/" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="BoundaryKit Agent VM - governed sandboxing for untrusted AI-agent workloads" />
-    <meta name="twitter:description" content="A static public case study showing policy boundaries, rootless runtime isolation, upstream credits, and sanitized evidence receipts for agent workload governance." />
-    <title>BoundaryKit Agent VM - governed sandboxing for untrusted AI-agent workloads</title>
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="icon" href="favicon.ico" sizes="any" />
-    <link rel="icon" href="favicon-32x32.png" type="image/png" />
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header" aria-label="Primary navigation">
-      <div class="header-main-row">
-        <div class="brand">
-          <a class="brand-mark" href="https://github.com/sambegui/agent-vm" target="_blank" rel="noopener noreferrer" aria-label="BoundaryKit repository">
-            <span class="brand-fallback">bk</span>
-            <img
-              src="assets/agent-vm-avatar.jpg"
-              alt=""
-              decoding="async"
-            />
-          </a>
-          <a class="brand-copy" href="#top" aria-label="BoundaryKit home">
-            <span>BoundaryKit</span>
-            <small>Governed runtime boundaries for autonomous agent workloads</small>
-          </a>
-        </div>
-        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
-          <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+    content="BoundaryKit is a vendor-neutral agent-governance framework informed by a running local implementation: trust boundaries, tool selection, configuration as code, and recovery checks." />
+  <link rel="canonical" href="https://agent-vm.sabe.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="BoundaryKit — a framework for governed agent workloads" />
+  <meta property="og:description"
+    content="A vendor-neutral framework informed by operating local agent sandboxes. Explore the adoption guide, operational case study, and separate fictional walkthrough." />
+  <meta property="og:url" content="https://agent-vm.sabe.dev/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="BoundaryKit — a framework for governed agent workloads" />
+  <meta name="twitter:description"
+    content="Agent-governance lessons from a running local implementation, with a vendor-neutral guide and fictional teaching example." />
+  <title>BoundaryKit — a framework for governed agent workloads</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" href="favicon-32x32.png" type="image/png" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" aria-label="Primary navigation">
+    <div class="header-main-row">
+      <div class="brand">
+        <a class="brand-mark" href="https://github.com/sambegui/agent-vm" target="_blank" rel="noopener noreferrer"
+          aria-label="BoundaryKit repository">
+          <span class="brand-fallback">bk</span>
+          <img src="assets/agent-vm-avatar.jpg" alt="" decoding="async" />
+        </a>
+        <a class="brand-copy" href="#top" aria-label="BoundaryKit home">
+          <span>BoundaryKit</span>
+          <small>Governed runtime boundaries for autonomous agent workloads</small>
+        </a>
       </div>
-      <nav class="nav-links" id="nav-links" aria-label="Page sections">
-        <a href="#layers">Layers</a>
-        <a href="#validated">Validated</a>
-        <a href="#docs">Docs</a>
-      </nav>
-    </header>
-
-    <main id="main">
-      <section id="top" class="hero section-grid" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow">Agent VM case study · governed sandboxing · public evidence</p>
-          <h1 id="hero-title">A governed sandbox for untrusted AI-agent workloads.</h1>
-          <p class="hero-lede">
-            <strong>BoundaryKit Agent VM</strong> is a public security case study for running probabilistic workloads behind explicit policy boundaries, rootless runtime isolation, promotion controls, and evidence-backed validation. It is designed to show what can be measured on NUC-class hardware without exposing a live deployment map or claiming a turnkey managed platform.
-          </p>
-          <div class="hero-actions">
-            <a class="button primary" href="#architecture">See the boundary</a>
-            <a class="button secondary" href="#validated">View validation scope</a>
-          </div>
-          <div class="credit-rail" aria-label="Public tools credited in this architecture">
-            <span class="credit-label">Public architecture line:</span>
-            <a href="https://github.com/NVIDIA/openshell" rel="noopener noreferrer" target="_blank">NVIDIA OpenShell</a>
-            <span class="credit-hop" aria-hidden="true">-&gt;</span>
-            <a href="https://github.com/nousresearch/hermes-agent" rel="noopener noreferrer" target="_blank">Hermes Agent</a>
-            <span class="credit-hop" aria-hidden="true">-&gt;</span>
-            <span>rootless Podman</span>
-            <span class="credit-hop" aria-hidden="true">-&gt;</span>
-            <span>NUC-class hardware</span>
-            <a class="credit-lineage" href="https://docs.nvidia.com/nemoclaw/" rel="noopener noreferrer" target="_blank">NemoClaw blueprint</a>
-          </div>
-          <div class="mobile-boundary-map" aria-label="Compact current public trust boundary flow">
-            <span>Operator intent</span>
-            <span>Policy gate</span>
-            <span>OpenShell + Hermes</span>
-            <span>Evidence overlay</span>
-          </div>
-          <div class="trust-route" aria-label="Primary trust boundary flow">
-            <a href="#architecture">public input</a>
-            <span aria-hidden="true">→</span>
-            <a href="#layers">policy gate</a>
-            <span aria-hidden="true">→</span>
-            <a href="#validated">sandbox receipts</a>
-          </div>
-        </div>
-
-        <aside class="hero-panel" aria-labelledby="diagram-title">
-          <div class="panel-toolbar" aria-hidden="true">
-            <span></span><span></span><span></span>
-            <code>boundary.map</code>
-          </div>
-          <h2 id="diagram-title" class="sr-only">Architecture trust boundary diagram</h2>
-          <button class="diagram-trigger" id="diagram-trigger" aria-label="Expand trust boundary map">
-            <img
-              src="assets/trust-boundary.svg"
-              alt="Reference architecture diagram showing public input, a policy boundary, an OpenShell sandbox running a Hermes Agent workload, rootless runtime isolation, managed inference access, evidence receipts, and a NUC-class VM substrate without live topology details."
-            />
-            <span class="expand-indicator">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-              Expand
-            </span>
-          </button>
-          <p class="diagram-note">
-            Reference architecture only. The diagram intentionally omits hostnames, IP addresses, VM names, ports, routes, live service names, and recovery paths.
-          </p>
-        </aside>
-      </section>
-
-      <section class="proof-strip" aria-label="Agnostic agent sandbox purpose">
-        <div>
-          <span class="proof-kicker">workload governance</span>
-          <strong>untrusted agent assumption</strong>
-          <p>Agents are treated as probabilistic actors that can be compromised or misdirected by external input.</p>
-        </div>
-        <div>
-          <span class="proof-kicker">risk mitigation</span>
-          <strong>default-deny boundaries</strong>
-          <p>Constrains unverified network egress, credential access, and host reachability through explicit policy and evidence-backed denial paths.</p>
-        </div>
-        <div>
-          <span class="proof-kicker">agnostic substrate</span>
-          <strong>framework independent</strong>
-          <p>Standardized hosting layers that isolate autonomous workloads regardless of their underlying framework.</p>
-        </div>
-      </section>
-
-      <section id="architecture" class="narrative section-grid compact" aria-labelledby="what-title">
-        <div>
-          <p class="eyebrow">what it is</p>
-          <h2 id="what-title">Enterprise governance for autonomous workloads.</h2>
-        </div>
-        <div class="copy-block">
-          <p>
-            Instead of exposing internal systems to unverified third-party libraries and unchecked agent scripts, this reference architecture routes agent workloads through isolated, auditable runtime boundaries. The purpose is to limit blast radius and make authority, execution state, and recovery evidence reviewable.
-          </p>
-          <p>
-            The architecture is <em>agent-agnostic</em>. Any autonomous process is assigned a risk tier and deployment archetype, then governed by fail-closed policy, evidence requirements, and rollback expectations before claims move beyond static or lab validation.
-          </p>
-        </div>
-      </section>
-
-      <section class="risk-section" aria-labelledby="risk-title">
-        <div class="section-heading">
-          <p class="eyebrow">operational controls</p>
-          <h2 id="risk-title">Managing execution risk through trust boundaries.</h2>
-        </div>
-        <div class="risk-grid">
-          <article>
-            <span class="risk-code">01</span>
-            <h3>Governed agent runtime</h3>
-            <p>Hosts AI-agent workloads inside isolated execution layers instead of unmonitored chatbot sessions, so code execution and tool interactions are policy-mediated and reviewable.</p>
-          </article>
-          <article>
-            <span class="risk-code">02</span>
-            <h3>Durable state isolation</h3>
-            <p>Keeps persistent context and files inside bounded runtime state so reviewers can distinguish workload state from host state and audit what crossed a boundary.</p>
-          </article>
-          <article>
-            <span class="risk-code">03</span>
-            <h3>Tool/data gates</h3>
-            <p>Allows agents to process external data, invoke APIs, and ingest transcripts only through explicit tool/data policy, secret references, and auditable access paths.</p>
-          </article>
-          <article>
-            <span class="risk-code">04</span>
-            <h3>Containment policy enforcement</h3>
-            <p>Enforces default-deny network egress, deterministic runtime timeouts, and credential-by-reference access gates. The first egress, SSRF, and lateral-movement boundary is now adversarially measured; deeper boundaries stay pending until their own receipts exist.</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="layers" class="layers" aria-labelledby="layers-title">
-        <div class="section-heading narrow">
-          <p class="eyebrow">current public architecture</p>
-          <h2 id="layers-title">Each layer assumes the one above can fail.</h2>
-        </div>
-        <div class="layer-stack">
-          <article class="layer-card control">
-            <span class="layer-number">01</span>
-            <h3>Policy and promotion boundary</h3>
-            <p>
-              Operator-approved changes move through explicit policy, dry-run/review expectations,
-              fail-closed defaults, and recorded recovery evidence before stronger claims are made.
-            </p>
-            <ul>
-              <li>operator-approved changes</li>
-              <li>dry-run/review posture</li>
-              <li>fail-closed defaults</li>
-            </ul>
-          </article>
-          <article class="layer-card substrate">
-            <span class="layer-number">02</span>
-            <h3>OpenShell sandbox runtime</h3>
-            <p>
-              Hermes Agent runs inside an OpenShell sandbox with least-privilege runtime settings,
-              rootless Podman isolation, and denied-by-default access outside the approved path.
-            </p>
-            <ul>
-              <li>non-root workload</li>
-              <li>no broad host socket access</li>
-              <li>default-deny egress posture</li>
-            </ul>
-          </article>
-          <article class="layer-card gateway">
-            <span class="layer-number">03</span>
-            <h3>Managed provider boundary</h3>
-            <p>
-              Model and tool-provider access is mediated outside the sandbox. Public evidence focuses
-              on placeholder-in-sandbox credentials and fail-closed behavior on misroutes.
-            </p>
-            <ul>
-              <li>secrets by reference</li>
-              <li>managed inference path</li>
-              <li>credential boundary receipt</li>
-            </ul>
-          </article>
-          <article class="layer-card governance">
-            <span class="layer-number">04</span>
-            <h3>Evidence and recovery overlay</h3>
-            <p>
-              Receipts, public-safe summaries, rollback expectations, and manual declassification
-              review keep the architecture honest about what is measured versus still pending.
-            </p>
-            <ul>
-              <li>sanitized receipts</li>
-              <li>claim discipline</li>
-              <li>recovery evidence</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section id="validated" class="validated section-grid" aria-labelledby="validated-title">
-        <div>
-          <p class="eyebrow">from designed to measured</p>
-          <h2 id="validated-title">Honest proof, not production theater.</h2>
-          <p class="section-lede">
-            The substrate skeleton is host-validated in a lab, and two boundary summaries are now
-            measured in public form: the inner sandbox and the governed inference path. The sequence is
-            still not finished, and it does not claim a turnkey managed platform, a production migration,
-            or that every deeper containment boundary is proven.
-          </p>
-        </div>
-        <div class="validation-card">
-          <p class="eyebrow">Host-validated · current public shape</p>
-          <ul class="validation-list">
-            <li><span class="val-emoji">🖥️</span> NUC-class VM substrate hosts the sandboxed workload.</li>
-            <li><span class="val-emoji">📦</span> OpenShell sandbox runs the Hermes Agent workload behind policy gates.</li>
-            <li><span class="val-emoji">🔒</span> Rootless Podman posture keeps the runtime aligned with least privilege.</li>
-            <li><span class="val-emoji">🔄</span> Recovery and rollback expectations are treated as evidence requirements.</li>
-          </ul>
-          <p class="eyebrow">Boundary-measured · adversarial</p>
-          <ul class="validation-list">
-            <li><span class="val-emoji">🛡️</span> Inner sandbox: egress refused at the proxy <em>and</em> under a raw-socket bypass.</li>
-            <li><span class="val-emoji">🚫</span> SSRF, lateral movement, and external DNS refused; filesystem read-only; process non-root.</li>
-            <li><span class="val-emoji">🔐</span> Inference boundary: provider credential stays outside the sandbox; misroutes fail closed.</li>
-          </ul>
-          <p class="val-note">⏳ Deeper containment claims remain separately scoped until their own public summaries exist.</p>
-          <a class="val-receipt-link" href="docs/evidence/boundary-receipt-01-inner-sandbox.html">Read boundary receipt&nbsp;#1 →</a>
-          <a class="val-receipt-link" href="docs/evidence/boundary-receipt-02-inference-boundary.html">Read boundary receipt&nbsp;#2 →</a>
-        </div>
-      </section>
-
-      <section class="research" aria-labelledby="research-title">
-        <div class="section-heading">
-          <p class="eyebrow">grounded in primary research</p>
-          <h2 id="research-title">Aligned with published sandboxing and isolation patterns.</h2>
-        </div>
-        <div class="research-grid">
-          <article class="research-card">
-            <span class="research-logo">Anthropic</span>
-            <h3>Dual-Isolation Thesis</h3>
-            <blockquote>
-              "Without network isolation, a compromised agent could exfiltrate sensitive files; without filesystem isolation, it could escape the sandbox."
-            </blockquote>
-            <p>
-              The reference architecture maps this dual-isolation model to agent workloads by combining filesystem containment with default-deny network egress.
-            </p>
-            <a href="https://www.anthropic.com/engineering/claude-code-sandboxing" class="citation-link" target="_blank" rel="noopener">Anthropic Engineering (2025) →</a>
-          </article>
-          <article class="research-card">
-            <span class="research-logo">Google</span>
-            <h3>Host Defense Architecture</h3>
-            <blockquote>
-              "By intercepting all sandboxed application system calls to the kernel, it protects the host from the application."
-            </blockquote>
-            <p>
-              The substrate treats tool actions as boundary-crossing events and keeps host protection as an explicit design concern.
-            </p>
-            <a href="https://gvisor.dev/" class="citation-link" target="_blank" rel="noopener">Google gVisor Platform →</a>
-          </article>
-          <article class="research-card">
-            <span class="research-logo">AWS</span>
-            <h3>Minimal Attack Surface</h3>
-            <blockquote>
-              "A minimal device model that excludes all non-essential functionality and reduces the attack surface."
-            </blockquote>
-            <p>
-              The public architecture keeps VM containment as a separate backstop so the sandbox boundary is not the only line of defense.
-            </p>
-            <a href="https://firecracker-microvm.github.io/" class="citation-link" target="_blank" rel="noopener">AWS Firecracker microVM →</a>
-          </article>
-        </div>
-      </section>
-
-      <section class="workloads" aria-labelledby="workloads-title">
-        <div class="section-heading narrow">
-          <p class="eyebrow">reference workloads</p>
-          <h2 id="workloads-title">Two workload shapes, one hosting contract.</h2>
-        </div>
-        <div class="workload-grid">
-          <article>
-            <span class="workload-label">Archetype A</span>
-            <h3>Persistent agent workload</h3>
-            <p>Long-running background agents promoted by immutable git commits, executing approved workflows within a dedicated, isolated environment.</p>
-          </article>
-          <article>
-            <span class="workload-label">Archetype B</span>
-            <h3>Ephemeral task container</h3>
-            <p>Short-lived sandboxed containers that spin up on demand for higher-risk scripts or raw-input processing, then tear down with residual state checks.</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="docs" class="docs" aria-labelledby="docs-title">
-        <div class="section-heading">
-          <p class="eyebrow">public docs and receipts</p>
-          <h2 id="docs-title">Current evidence first, reference specs clearly labeled.</h2>
-        </div>
-        <div class="doc-grid">
-          <a href="docs/index.html">Documentation index</a>
-          <a href="docs/architecture/00-overview.html">00 — Overview</a>
-          <a href="docs/architecture/01-isolation-substrate.html">01 — Reference acceptance substrate</a>
-          <a href="docs/architecture/02-promotion-control-plane.html">02 — Promotion control plane</a>
-          <a href="docs/architecture/03-gateway-runtime-layout.html">03 — Reference gateway fixture</a>
-          <a href="docs/architecture/04-production-governance.html">04 — Governance and claim discipline</a>
-          <a href="docs/architecture/05-secure-gated-agent-preview-access.html">05 — Gated preview access</a>
-          <a href="docs/security-methodology.html">Security methodology</a>
-          <a href="docs/threat-model.html">Threat model</a>
-          <a href="docs/verification.html">Verification model</a>
-          <a href="docs/evidence/governed-agent-workload-case-study.html">Governed workload case study</a>
-          <a href="docs/evidence/substrate-validation-receipt.html">Reference acceptance receipt</a>
-          <a href="docs/evidence/boundary-receipt-01-inner-sandbox.html">Boundary receipt #1 — inner sandbox</a>
-          <a href="docs/evidence/boundary-receipt-02-inference-boundary.html">Boundary receipt #2 — inference boundary</a>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <p>
-        A static public case study for governing untrusted AI-agent workloads through policy
-        boundaries, rootless runtime isolation, promotion controls, evidence, and rollback.
-      </p>
-      <p class="footer-credit">
-        Architecture credits: NVIDIA OpenShell, NVIDIA NemoClaw, Hermes Agent, rootless Podman,
-        and NUC-class hardware. Public diagrams are reference models, not live deployment maps.
-      </p>
-      <a href="https://github.com/sambegui/agent-vm">View repository</a>
-    </footer>
-
-    <!-- Trust Boundary Lightbox Modal -->
-    <div id="diagram-modal" class="diagram-modal" aria-hidden="true" role="dialog" aria-label="Trust Boundary Map lightbox">
-      <button class="modal-close" id="modal-close" aria-label="Close lightbox">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"
+        aria-controls="nav-links">
+        <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
       </button>
-      <div class="modal-content">
-        <img src="assets/trust-boundary.svg" alt="Trust Boundary Map" />
-      </div>
     </div>
+    <nav class="nav-links" id="nav-links" aria-label="Page sections">
+      <a href="#layers">Framework</a>
+      <a href="#validated">Evidence</a>
+      <a href="#docs">Docs</a>
+    </nav>
+  </header>
 
-    <!-- Client-side Interactive Navigation & Modal Scripts -->
-    <script>
-      document.addEventListener('DOMContentLoaded', () => {
-        // Hamburger Menu Toggle
-        const toggle = document.getElementById('menu-toggle');
-        const header = document.querySelector('.site-header');
-        if (toggle && header) {
-          toggle.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const isOpen = header.classList.toggle('menu-open');
-            toggle.setAttribute('aria-expanded', isOpen);
-          });
-          // Close menu when clicking links
-          const links = header.querySelectorAll('.nav-links a');
-          links.forEach(link => {
-            link.addEventListener('click', () => {
-              header.classList.remove('menu-open');
-              toggle.setAttribute('aria-expanded', 'false');
-            });
-          });
-          // Close menu when clicking outside
-          document.addEventListener('click', (e) => {
-            if (!header.contains(e.target)) {
-              header.classList.remove('menu-open');
-              toggle.setAttribute('aria-expanded', 'false');
-            }
-          });
-        }
+  <main id="main">
+    <section id="top" class="hero section-grid" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Vendor-neutral adoption framework · untrusted agents · evidence gates</p>
+        <h1 id="hero-title">Govern untrusted AI-agent workloads with boundaries you can verify.</h1>
+        <p class="hero-lede">
+          <strong>BoundaryKit</strong> is a vendor-neutral framework informed by a running local implementation of
+          agent sandboxes, using OpenShell and Ansible configuration as code. It turns that operational experience into
+          a guide for choosing trust boundaries, limiting tools and data access, grouping workloads, and testing
+          recovery.
+          You can follow the method with other tools.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="docs/adoption-guide.html">Start the adoption guide</a>
+          <a class="button secondary" href="docs/worked-example.html">Explore the worked example</a>
+        </div>
+        <div class="credit-rail" aria-label="Historical project credits">
+          <span class="credit-label">Historical project credits:</span>
+          <a href="https://github.com/NVIDIA/openshell" rel="noopener noreferrer" target="_blank">NVIDIA OpenShell</a>
+          <span class="credit-hop" aria-hidden="true">-&gt;</span>
+          <a href="https://github.com/nousresearch/hermes-agent" rel="noopener noreferrer" target="_blank">Hermes
+            Agent</a>
+          <span class="credit-hop" aria-hidden="true">-&gt;</span>
+          <span>rootless Podman</span>
+          <span class="credit-hop" aria-hidden="true">-&gt;</span>
+          <span>NUC-class hardware</span>
+          <a class="credit-lineage" href="https://docs.nvidia.com/nemoclaw/" rel="noopener noreferrer"
+            target="_blank">NemoClaw blueprint</a>
+        </div>
+        <div class="mobile-boundary-map" aria-label="Illustrative operator-reported containment hierarchy">
+          <span>Host</span>
+          <span>Operator-core VM</span>
+          <span>Logical workload groups</span>
+          <span>Agent sandboxes</span>
+        </div>
+        <div class="trust-route" aria-label="Framework adoption path">
+          <a href="docs/adoption-guide.html">adoption stages</a>
+          <span aria-hidden="true">→</span>
+          <a href="docs/worked-example.html">fictional example</a>
+          <span aria-hidden="true">→</span>
+          <a href="#validated">evidence scope</a>
+        </div>
+      </div>
 
-        // Diagram Lightbox Trigger
-        const trigger = document.getElementById('diagram-trigger');
-        const modal = document.getElementById('diagram-modal');
-        const closeBtn = document.getElementById('modal-close');
-        let lastFocusedElement = null;
-        if (trigger && modal && closeBtn) {
-          trigger.addEventListener('click', () => {
-            lastFocusedElement = document.activeElement;
-            modal.classList.add('active');
-            modal.setAttribute('aria-hidden', 'false');
-            document.body.style.overflow = 'hidden'; // Lock scrolling
-            closeBtn.focus();
+      <aside class="hero-panel" aria-labelledby="diagram-title">
+        <div class="panel-toolbar" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <code>boundary.map</code>
+        </div>
+        <h2 id="diagram-title" class="sr-only">Illustrative trust boundary diagram</h2>
+        <button class="diagram-trigger" id="diagram-trigger" aria-label="Expand illustrative trust boundary map">
+          <img src="assets/trust-boundary.svg"
+            alt="One possible governance shape: an operator-controlled environment contains logical workload groups and individual agent sandboxes, with separate policy, credential, audit, and configuration-as-code controls. Group labels alone do not establish isolation." />
+          <span class="expand-indicator">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <line x1="11" y1="8" x2="11" y2="14"></line>
+              <line x1="8" y1="11" x2="14" y2="11"></line>
+            </svg>
+            Expand
+          </span>
+        </button>
+        <p class="diagram-note">
+          An abstract view of the running local implementation, with private inventory omitted. Logical groups organize
+          workloads; specific isolation and recovery claims need their own test results.
+        </p>
+      </aside>
+    </section>
+
+    <section class="proof-strip" aria-label="Framework principles">
+      <div>
+        <span class="proof-kicker">trust boundaries</span>
+        <strong>assume agents are untrusted</strong>
+        <p>Identify higher-trust operators, execution boundaries, data paths, and the evidence needed for each claim.
+        </p>
+      </div>
+      <div>
+        <span class="proof-kicker">capability selection</span>
+        <strong>grant only reviewed tools</strong>
+        <p>Choose tools and egress per workload; require explicit approval and observable denials for unwanted paths.
+        </p>
+      </div>
+      <div>
+        <span class="proof-kicker">recovery gate</span>
+        <strong>prove before promotion</strong>
+        <p>Represent intended configuration as code, then test rollback and recovery rather than inferring proof from
+          files.</p>
+      </div>
+    </section>
+
+    <section id="architecture" class="narrative section-grid compact" aria-labelledby="what-title">
+      <div>
+        <p class="eyebrow">what it is</p>
+        <h2 id="what-title">A sequence of adoption decisions, not a required stack.</h2>
+      </div>
+      <div class="copy-block">
+        <p>
+          Start with a trust-boundary map and tool inventory. Select an isolation substrate and policy for each
+          workload,
+          then group workloads for ownership and policy review. A logical group is not automatically a security
+          boundary.
+          Capture decisions, expected denials, and pass/fail evidence in the <a href="docs/adoption-guide.html">adoption
+            guide</a>.
+        </p>
+        <p>
+          The operator runs OpenShell agent sandboxes under an operator-core VM, organized into logical workload
+          groups and managed with Ansible configuration as code. The diagram abstracts that operational setup.
+          The separate fictional walkthrough teaches the method: its <strong>NOT RUN</strong> labels describe
+          unexecuted example tests, not whether the real system is running.
+        </p>
+      </div>
+    </section>
+
+    <section class="risk-section" aria-labelledby="risk-title">
+      <div class="section-heading">
+        <p class="eyebrow">adoption decisions</p>
+        <h2 id="risk-title">From trust model to evidence-backed operation.</h2>
+      </div>
+      <div class="risk-grid">
+        <article>
+          <span class="risk-code">01</span>
+          <h3>Map trust boundaries</h3>
+          <p>Classify agent input, state, operator privileges, and external systems before choosing a runtime.</p>
+        </article>
+        <article>
+          <span class="risk-code">02</span>
+          <h3>Select tool and data gates</h3>
+          <p>Define allowed tools, secrets-by-reference, egress scope, and negative tests for each workload.</p>
+        </article>
+        <article>
+          <span class="risk-code">03</span>
+          <h3>Group workloads deliberately</h3>
+          <p>Separate ownership, policy, and state according to risk. Verify any claimed isolation; grouping is only
+            organization.</p>
+        </article>
+        <article>
+          <span class="risk-code">04</span>
+          <h3>Codify and recover</h3>
+          <p>Review configuration changes, collect scoped receipts, and require a rollback drill before promotion.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="layers" class="layers" aria-labelledby="layers-title">
+      <div class="section-heading narrow">
+        <p class="eyebrow">framework stages</p>
+        <h2 id="layers-title">Five decisions, each with a checkable output.</h2>
+      </div>
+      <div class="layer-stack">
+        <article class="layer-card control">
+          <span class="layer-number">01</span>
+          <h3>Trust boundaries</h3>
+          <p>Map untrusted inputs, execution, operator authority, state, and external connections.</p>
+          <ul>
+            <li>boundary map and asset inventory</li>
+            <li>explicit higher-trust domains</li>
+            <li>reviewed threat assumptions</li>
+          </ul>
+        </article>
+        <article class="layer-card substrate">
+          <span class="layer-number">02</span>
+          <h3>Tools and substrate</h3>
+          <p>Choose runtime controls by workload need, then test the intended allowed and denied paths.</p>
+          <ul>
+            <li>minimal capability contract</li>
+            <li>secret and egress policy</li>
+            <li>scoped negative-test evidence</li>
+          </ul>
+        </article>
+        <article class="layer-card gateway">
+          <span class="layer-number">03</span>
+          <h3>Workload grouping</h3>
+          <p>Organize ownership, policy, and state; name the actual enforcement boundary separately from the group.</p>
+          <ul>
+            <li>workload-to-policy mapping</li>
+            <li>no inferred group isolation</li>
+            <li>vendor adapter reviewed locally</li>
+          </ul>
+        </article>
+        <article class="layer-card governance">
+          <span class="layer-number">04–05</span>
+          <h3>Configuration and recovery</h3>
+          <p>Review declarative intent, then observe rollback and recovery before making a promotion claim.</p>
+          <ul>
+            <li>configuration-as-code review</li>
+            <li>recovery drill receipt</li>
+            <li>explicit pass/fail decision</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="validated" class="validated section-grid" aria-labelledby="validated-title">
+      <div>
+        <p class="eyebrow">claim discipline</p>
+        <h2 id="validated-title">Evidence must match the boundary and version claimed.</h2>
+        <p class="section-lede">The adoption framework requires scoped tests and an observed recovery drill before
+          promotion. Historical public receipts summarize earlier sandbox and inference-path attempts; neither measures
+          current group-to-group isolation, proves present recovery, or certifies a new adopter's deployment.</p>
+      </div>
+      <div class="validation-card">
+        <p class="eyebrow">Running locally · operator-confirmed experience</p>
+        <ul class="validation-list">
+          <li><span class="val-emoji">🖥️</span> The operator runs a local host/VM setup with individual OpenShell
+            agent sandboxes.</li>
+          <li><span class="val-emoji">📦</span> “Realm” names an operator logical workload grouping here, not an
+            asserted OpenShell isolation primitive or proven gateway mapping.</li>
+          <li><span class="val-emoji">🔒</span> Ansible configuration as code supports provisioning, maintenance,
+            and recovery workflows. A specific recovery drill has its own result.</li>
+        </ul>
+        <p class="eyebrow">Historical · scoped boundary summaries</p>
+        <ul class="validation-list">
+          <li><span class="val-emoji">🛡️</span> Inner sandbox receipt: particular egress, SSRF, lateral-movement, DNS,
+            filesystem, and non-root probes.</li>
+          <li><span class="val-emoji">🔐</span> Inference receipt: placeholder configuration and one fail-closed
+            misroute; successful governed credential resolution is not established.</li>
+        </ul>
+        <p class="val-note">The local implementation is operational. The fictional walkthrough's unexecuted tests
+          are separate; specific security and recovery claims remain tied to scoped evidence.</p>
+        <a class="val-receipt-link" href="docs/evidence/boundary-receipt-01-inner-sandbox.html">Read boundary
+          receipt&nbsp;#1 →</a>
+        <a class="val-receipt-link" href="docs/evidence/boundary-receipt-02-inference-boundary.html">Read boundary
+          receipt&nbsp;#2 →</a>
+      </div>
+    </section>
+
+    <section class="research" aria-labelledby="research-title">
+      <div class="section-heading">
+        <p class="eyebrow">grounded in primary research</p>
+        <h2 id="research-title">Aligned with published sandboxing and isolation patterns.</h2>
+      </div>
+      <div class="research-grid">
+        <article class="research-card">
+          <span class="research-logo">Anthropic</span>
+          <h3>Dual-Isolation Thesis</h3>
+          <blockquote>
+            "Without network isolation, a compromised agent could exfiltrate sensitive files; without filesystem
+            isolation, it could escape the sandbox."
+          </blockquote>
+          <p>Filesystem containment and default-deny egress are design objectives for sandboxed workloads, not evidence
+            that the reported realms have passed independent isolation testing.</p>
+          <a href="https://www.anthropic.com/engineering/claude-code-sandboxing" class="citation-link" target="_blank"
+            rel="noopener">Anthropic Engineering (2025) →</a>
+        </article>
+        <article class="research-card">
+          <span class="research-logo">Google</span>
+          <h3>Host Defense Architecture</h3>
+          <blockquote>
+            "By intercepting all sandboxed application system calls to the kernel, it protects the host from the
+            application."
+          </blockquote>
+          <p>
+            A sandbox implementation should treat tool actions as boundary-crossing events and retain host protection as
+            a distinct design concern; this citation is not proof of any BoundaryKit deployment.
+          </p>
+          <a href="https://gvisor.dev/" class="citation-link" target="_blank" rel="noopener">Google gVisor Platform
+            →</a>
+        </article>
+        <article class="research-card">
+          <span class="research-logo">AWS</span>
+          <h3>Minimal Attack Surface</h3>
+          <blockquote>
+            "A minimal device model that excludes all non-essential functionality and reduces the attack surface."
+          </blockquote>
+          <p>VM containment is a design backstop distinct from sandbox policy; this citation is not a measurement of the
+            current operator-core VM.</p>
+          <a href="https://firecracker-microvm.github.io/" class="citation-link" target="_blank" rel="noopener">AWS
+            Firecracker microVM →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="workloads" aria-labelledby="workloads-title">
+      <div class="section-heading narrow">
+        <p class="eyebrow">illustrative workload categories</p>
+        <h2 id="workloads-title">Categories are examples, not live inventory.</h2>
+      </div>
+      <div class="workload-grid">
+        <article>
+          <span class="workload-label">Illustrative A</span>
+          <h3>Persistent agent workload</h3>
+          <p>A long-running agent is one possible workload category. Its sandbox policy and state boundaries require
+            workload-specific review, not an inference from realm grouping.</p>
+        </article>
+        <article>
+          <span class="workload-label">Illustrative B</span>
+          <h3>Ephemeral task workload</h3>
+          <p>Short-lived processing is another possible category. No active lab, teardown validation, or live workload
+            inventory is implied by this example.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="docs" class="docs" aria-labelledby="docs-title">
+      <div class="section-heading">
+        <p class="eyebrow">adopt, then review the case study</p>
+        <h2 id="docs-title">Start with the framework and a fictional walkthrough.</h2>
+      </div>
+      <div class="doc-grid">
+        <a href="docs/adoption-guide.html">Adoption guide — start here</a>
+        <a href="docs/worked-example.html">Fictional worked example — follow the stages</a>
+        <a href="docs/index.html">Documentation index</a>
+        <a href="docs/architecture/00-overview.html">00 — Overview</a>
+        <a href="docs/architecture/01-isolation-substrate.html">01 — Historical substrate lesson (non-runnable)</a>
+        <a href="docs/architecture/02-promotion-control-plane.html">02 — Historical promotion design lesson
+          (non-runnable)</a>
+        <a href="docs/architecture/03-gateway-runtime-layout.html">03 — Historical gateway lesson (non-runnable)</a>
+        <a href="docs/architecture/04-production-governance.html">04 — Governance and claim discipline</a>
+        <a href="docs/architecture/05-secure-gated-agent-preview-access.html">05 — Gated preview access</a>
+        <a href="docs/security-methodology.html">Security methodology</a>
+        <a href="docs/threat-model.html">Threat model</a>
+        <a href="docs/verification.html">Verification model</a>
+        <a href="docs/evidence/governed-agent-workload-case-study.html">Governed workload case study</a>
+        <a href="docs/evidence/substrate-validation-receipt.html">Illustrative historical substrate receipt (not
+          measured)</a>
+        <a href="docs/evidence/boundary-receipt-01-inner-sandbox.html">Historical scoped receipt #1 — inner sandbox</a>
+        <a href="docs/evidence/boundary-receipt-02-inference-boundary.html">Historical scoped receipt #2 — inference
+          boundary</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      A vendor-neutral framework informed by a running local implementation. Operational experience, historical
+      test receipts, and the fictional teaching walkthrough are distinct—not interchangeable evidence.
+    </p>
+    <p class="footer-credit">
+      Project credits: NVIDIA OpenShell, NVIDIA NemoClaw, Hermes Agent, rootless Podman, and NUC-class hardware in the
+      historical case study. The diagram is a reference model, not live topology or independent realm-isolation proof.
+    </p>
+    <a href="https://github.com/sambegui/agent-vm">View repository</a>
+  </footer>
+
+  <!-- Trust Boundary Lightbox Modal -->
+  <div id="diagram-modal" class="diagram-modal" aria-hidden="true" role="dialog"
+    aria-label="Trust Boundary Map lightbox">
+    <button class="modal-close" id="modal-close" aria-label="Close lightbox">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <div class="modal-content">
+      <img src="assets/trust-boundary.svg"
+        alt="One possible governance shape: an operator-controlled environment contains logical workload groups and individual agent sandboxes, with separate policy, credential, audit, and configuration-as-code controls. Group labels alone do not establish isolation." />
+    </div>
+  </div>
+
+  <!-- Client-side Interactive Navigation & Modal Scripts -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Hamburger Menu Toggle
+      const toggle = document.getElementById('menu-toggle');
+      const header = document.querySelector('.site-header');
+      if (toggle && header) {
+        toggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = header.classList.toggle('menu-open');
+          toggle.setAttribute('aria-expanded', isOpen);
+        });
+        // Close menu when clicking links
+        const links = header.querySelectorAll('.nav-links a');
+        links.forEach(link => {
+          link.addEventListener('click', () => {
+            header.classList.remove('menu-open');
+            toggle.setAttribute('aria-expanded', 'false');
           });
-          const closeModal = () => {
-            modal.classList.remove('active');
-            modal.setAttribute('aria-hidden', 'true');
-            document.body.style.overflow = ''; // Unlock scrolling
-            if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
-              lastFocusedElement.focus();
-            }
-          };
-          closeBtn.addEventListener('click', closeModal);
-          modal.addEventListener('click', (e) => {
-            if (e.target === modal || e.target.classList.contains('modal-content')) {
-              closeModal();
-            }
-          });
-          // Close on escape key
-          document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && modal.classList.contains('active')) {
-              closeModal();
-            }
-          });
-        }
-      });
-    </script>
-  </body>
+        });
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+          if (!header.contains(e.target)) {
+            header.classList.remove('menu-open');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // Diagram Lightbox Trigger
+      const trigger = document.getElementById('diagram-trigger');
+      const modal = document.getElementById('diagram-modal');
+      const closeBtn = document.getElementById('modal-close');
+      let lastFocusedElement = null;
+      if (trigger && modal && closeBtn) {
+        trigger.addEventListener('click', () => {
+          lastFocusedElement = document.activeElement;
+          modal.classList.add('active');
+          modal.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden'; // Lock scrolling
+          closeBtn.focus();
+        });
+        const closeModal = () => {
+          modal.classList.remove('active');
+          modal.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = ''; // Unlock scrolling
+          if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+            lastFocusedElement.focus();
+          }
+        };
+        closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal || e.target.classList.contains('modal-content')) {
+            closeModal();
+          }
+        });
+        // Close on escape key
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+          }
+        });
+      }
+    });
+  </script>
+</body>
+
 </html>

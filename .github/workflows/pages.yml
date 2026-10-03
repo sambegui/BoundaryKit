@@ -6,6 +6,10 @@ on:
     paths:
       - "site/**"
       - "docs/**"
+      - "scripts/**"
+      - "tests/**"
+      - "Makefile"
+      - "requirements-docs.txt"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -34,8 +38,8 @@ jobs:
       - name: Install Markdown Dependencies
         run: pip install -r requirements-docs.txt
 
-      - name: Compile Markdown Docs to Static HTML
-        run: make docs-build
+      - name: Validate and build public site before packaging
+        run: make ci
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

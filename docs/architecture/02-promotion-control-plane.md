@@ -15,49 +15,28 @@ and tied to evidence before stronger claims are made.
 - **Fail closed:** missing policy, unknown tools, broken provider routing, or failed verification stops
   the claim from advancing.
 
-```mermaid
-flowchart TB
-    INTENT["operator intent"]
-    PLAN["dry-run plan"]
-    REVIEW{"reviewed?"}
-    APPLY["apply controlled change"]
-    VERIFY["verify runtime boundary"]
-    RECEIPT["receipt + rollback target"]
-    STOP["stop / revise"]
+![Controlled change: intent, dry-run and rollback target, review, apply, verification, then a scoped receipt; rejected or failed stages stop promotion.](../../site/assets/policy-promotion.svg)
 
-    INTENT --> PLAN --> REVIEW
-    REVIEW -->|"yes"| APPLY --> VERIFY --> RECEIPT
-    REVIEW -->|"no"| STOP
-    VERIFY -->|"fails"| STOP
-```
+Read the flow as approval before mutation and observation before success. A failed verification
+stops promotion and invokes the previously reviewed recovery decision; it must not produce a
+success receipt simply because the workload process started.
 
 ## Public case-study usage
 
-In the current Agent VM story, the promotion boundary is expressed as:
-
-- policy gates before an OpenShell/Hermes workload is treated as approved;
-- rootless runtime posture and sandbox checks before stronger claims;
-- managed provider routing that fails closed when misconfigured;
-- public receipts that separate measured boundaries from pending boundaries;
-- rollback/recovery expectations before production-readiness language.
+One reported implementation places operator-controlled policy above an operator-core VM, with
+logical realms grouping workloads and OpenShell sandboxes providing the intended execution
+boundary. Here “realm” is an operator grouping label, not an asserted OpenShell object. Ansible
+configuration as code is one choice for repeatable configuration and recovery workflows; neither
+tool is required by the framework, and configuration alone does not prove successful recovery.
 
 The public docs intentionally avoid live hostnames, release paths, VM names, SSH aliases, key names,
 service names, and incident-specific recovery details.
 
-## Reference acceptance-suite usage
+## Historical acceptance-design lessons
 
-The older reference acceptance suite contains host-side scripts that demonstrate the same ideas with
-fictional lab values. Those scripts are useful for static review and local lab experimentation, but
-they are not evidence that a private deployment was validated.
-
-Examples of public-safe concepts those scripts demonstrate:
-
-| Concept | Public-safe meaning |
-|---|---|
-| `--apply` gate | default is review-only until a human chooses mutation |
-| release identifier | a promoted artifact is named precisely |
-| status check | current state is re-derived rather than assumed |
-| rollback command | recovery is part of the promotion contract |
+Retired host-side scripts illustrated default-review mutation, exact release identity, state
+re-derivation, and rollback targeting with fictional values. They are no longer runnable or maintained
+as a public lab. This history does not validate a private deployment.
 
 ## Evidence expected before stronger claims
 

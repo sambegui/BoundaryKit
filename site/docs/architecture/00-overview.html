@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Autonomous AI-agent workloads are probabilistic actors. They can be misdirected by untrusted input, tool descriptions, retrieved documents, package behavior, model output, or...">
-  <title>00 - Architecture overview · BoundaryKit specs</title>
+  <meta name="description" content="BoundaryKit draws on a running local agent-sandbox implementation and treats each agent as an untrusted, tool-wielding workload. A prompt, retrieved document, tool response...">
+  <title>Architecture overview · BoundaryKit framework</title>
   <style>
     :root {
       color-scheme: dark;
@@ -20,6 +20,14 @@
       --font-body: "SF Pro Text", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
       --font-mono: "SFMono-Regular", "Cascadia Code", "Liberation Mono", ui-monospace, monospace;
     }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { overflow-wrap: anywhere; }
+    main, .container, .nav-prev, .nav-next { min-width: 0; }
+    main img { display: block; max-width: 100%; height: auto; margin: 1.5rem auto; }
+    .table-scroll { max-width: 100%; overflow-x: auto; margin: 2rem 0; }
+    .table-scroll table { min-width: 32rem; margin: 0; }
+    pre { max-width: 100%; }
+    pre code { overflow-wrap: normal; }
 
     body {
       background-color: var(--ink);
@@ -43,6 +51,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
       padding: 0.7rem 1.4rem;
       border: 1px solid rgba(142, 246, 255, 0.18);
       border-radius: 999px;
@@ -283,129 +293,89 @@
 <body>
   <div class="container">
     <header class="site-header">
-      <a class="back-link" href="../../index.html">← Back to Console</a>
+      <a class="back-link" href="../../index.html">← Framework home</a>
       <div class="top-nav-group">
-        <a href="../../docs/index.html" class="top-nav-link" title="Documentation Index">← Prev</a>
+        <a href="../../docs/evidence/governed-agent-workload-case-study.html" class="top-nav-link" title="Implementation Experience">← Prev</a>
         <span class="top-nav-separator">|</span>
-        <a href="../../docs/architecture/01-isolation-substrate.html" class="top-nav-link" title="01 — Reference Acceptance Substrate">Next →</a>
+        <a href="../../docs/evidence/boundary-receipt-01-inner-sandbox.html" class="top-nav-link" title="Historical Inner Sandbox Observation">Next →</a>
       </div>
     </header>
     <main>
-      <h1 id="00-architecture-overview">00 - Architecture overview</h1>
-<h2 id="from-agent-execution-to-governed-sandboxing">From agent execution to governed sandboxing</h2>
-<p>Autonomous AI-agent workloads are probabilistic actors. They can be misdirected by untrusted input,
-tool descriptions, retrieved documents, package behavior, model output, or operator workflow. The
-architecture therefore does not treat the agent as trusted just because it is useful.</p>
-<p><code>BoundaryKit</code> presents a public case study for governing one such workload behind explicit trust
-boundaries. The public story is intentionally sanitized: it preserves the architecture, claim
-discipline, and evidence shape without publishing private hostnames, IP addresses, VM names, routes,
-ports, key names, NAS paths, service names, incident details, or recovery paths.</p>
-<h2 id="current-public-shape">Current public shape</h2>
-<p>The current public architecture is:</p>
-<table>
+      <h1 id="architecture-overview">Architecture overview</h1>
+<p>BoundaryKit draws on a running local agent-sandbox implementation and treats each agent as an untrusted, tool-wielding workload. A prompt, retrieved document, tool response, package, or model output may redirect it. The <a href="../adoption-guide.html">adoption guide</a> generalizes the method: map crossings, limit capabilities, select enforcement separately from administrative grouping, version desired state without secrets, and measure recovery. The <a href="../worked-example.html">fictional worked packet</a> is a teaching example; its unexecuted test statuses do not describe the operational local system. No vendor, host type, or automation tool is required by the method.</p>
+<h2 id="trust-model-not-a-product-topology">Trust model, not a product topology</h2>
+<p>A usable implementation distinguishes these responsibilities:</p>
+<ol>
+<li><strong>Operator/control zone:</strong> people and policy/configuration machinery authorize change and retain the previous known-good state. An agent cannot promote its own privileges or approve its own output.</li>
+<li><strong>Logical workload grouping:</strong> ownership, review queue, lifecycle, or policy administration can group several workloads. A group label—whether called a realm, project, or tenant—does not itself enforce process, filesystem, network, or secret isolation.</li>
+<li><strong>Execution boundary:</strong> a selected sandbox, VM, or other tested mechanism constrains each untrusted workload. Its actual guarantees depend on configuration and negative probes at that boundary, not its name.</li>
+<li><strong>Data, tool, and provider boundaries:</strong> allowlisted tools and egress routes serve approved operations; separate identities and mediators hold credentials. Descriptions, arguments, responses, and retrieved data remain untrusted.</li>
+<li><strong>Audit and recovery boundary:</strong> record scoped decisions without secrets; compare observed state to reviewed state; restore a captured known-good target and rerun the same checks before a recovery or promotion claim.</li>
+</ol>
+<p>The <a href="../adoption-guide.html#packet-and-gate-rules">five packet outputs</a> assign an authority, mechanism, and falsifying observation to each intended crossing. A successful test at one boundary says nothing about a neighboring boundary.</p>
+<h2 id="the-running-local-implementation">The running local implementation</h2>
+<p>The operator confirms a running local setup using a generic host, an operator-core VM, logical realms/workload groups, and individual OpenShell agent sandboxes, with Ansible configuration as code. This public account was recorded <strong>2026-10-03</strong>. The diagram abstracts that implementation without exposing live inventory or private gateway-to-group mappings; it is not a claim that each depicted boundary has been independently tested.</p>
+<p><img alt="Abstract hierarchy: generic host contains an operator-core VM; logical workload groups organize individual agent sandboxes. Operator governance and configuration as code support the arrangement but grouping is not an isolation boundary." src="../../assets/trust-boundary.svg" /></p>
+<p><em>Figure: an illustrative hierarchy only. Policy/promotion govern change, while Ansible is the reported configuration-as-code choice for repeatable provisioning, maintenance, and recovery workflows. Neither a grouping label nor configuration-as-code use proves runtime isolation or a successful recovery.</em></p>
+<div class="table-scroll" role="region" aria-label="Data table; scroll horizontally if needed" tabindex="0"><table>
 <thead>
 <tr>
-<th>Layer</th>
-<th>Assumes</th>
-<th>Provides</th>
+<th>Layer or responsibility</th>
+<th>Reported role</th>
+<th>Limit of the public claim</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Public input / operator intent</strong></td>
-<td>external messages, files, and prompts can misdirect the agent</td>
-<td>the request is treated as untrusted until it passes policy</td>
+<td>Generic host</td>
+<td>Substrate outside the workload</td>
+<td>No published host/hypervisor containment measurement</td>
 </tr>
 <tr>
-<td><strong>Policy and promotion boundary</strong></td>
-<td>operators can make mistakes and live state can drift</td>
-<td>dry-run/review posture, fail-closed defaults, rollback expectations, state-as-truth checks</td>
+<td>Operator-core VM</td>
+<td>Operator-controlled environment</td>
+<td>A reported VM, not a measured outer boundary</td>
 </tr>
 <tr>
-<td><strong>OpenShell sandbox + Hermes Agent</strong></td>
-<td>the agent process or its tools can be compromised</td>
-<td>isolated execution boundary with tool/data gates and public boundary receipts</td>
+<td>Operator-described realms</td>
+<td>Logical workload groupings</td>
+<td>Not asserted to be OpenShell objects, enforced isolation boundaries, or a particular gateway mapping</td>
 </tr>
 <tr>
-<td><strong>Rootless Podman runtime</strong></td>
-<td>a privileged container daemon increases blast radius</td>
-<td>least-privilege runtime posture without relying on a rootful Docker socket</td>
+<td>Individual OpenShell sandboxes</td>
+<td>Intended execution boundary for untrusted agents</td>
+<td>Historical receipt #1 covers one earlier inner sandbox, not this hierarchy's current behavior</td>
 </tr>
 <tr>
-<td><strong>Managed provider boundary</strong></td>
-<td>model/tool credentials must not land in the sandbox</td>
-<td>placeholder-in-sandbox configuration, provider credentials resolved outside the sandbox, fail-closed misroutes</td>
+<td>Operator policy/provider objectives</td>
+<td>Tool, credential, and promotion decisions</td>
+<td>Historical receipt #2 covers a placeholder and one stopped misroute, not successful credential mediation</td>
 </tr>
 <tr>
-<td><strong>NUC-class VM substrate</strong></td>
-<td>the sandbox boundary should not be the only line of defense</td>
-<td>modest hardware backstop and public summaries without live topology</td>
-</tr>
-<tr>
-<td><strong>Evidence and recovery overlay</strong></td>
-<td>claims drift unless they are tested and recorded</td>
-<td>sanitized receipts, non-claims, rollback expectations, and declassification review</td>
+<td>Ansible configuration as code</td>
+<td>Reported provisioning, maintenance, and recovery repeatability</td>
+<td>Not a recovery drill or readback proof</td>
 </tr>
 </tbody>
-</table>
-<pre><code class="language-mermaid">flowchart TB
-    IN[&quot;public input / operator intent&quot;]
-    POL[&quot;policy and promotion boundary&quot;]
-    RUN[&quot;OpenShell sandbox&lt;br/&gt;Hermes Agent workload&quot;]
-    POD[&quot;rootless Podman runtime&quot;]
-    PROV[&quot;managed provider boundary&quot;]
-    VM[&quot;NUC-class VM substrate&quot;]
-    REC[&quot;evidence receipts&lt;br/&gt;recovery discipline&quot;]
-
-    IN --&gt; POL --&gt; RUN
-    RUN --&gt; POD
-    RUN --&gt; PROV
-    POD --&gt; VM
-    PROV --&gt; VM
-    VM --&gt; REC
-</code></pre>
-<p>NVIDIA OpenShell is credited for the sandbox boundary, Hermes Agent for the agent workload, rootless
-Podman for the least-privilege runtime posture, and NUC-class hardware for the modest local substrate.
-NVIDIA NemoClaw is credited as blueprint/control-lineage material where relevant; it should not be
-read as a separate live runtime stage in the public diagram.</p>
-<h2 id="what-is-measured-today">What is measured today</h2>
-<p>The current public evidence centers two measured boundaries:</p>
-<ol>
-<li><a href="../evidence/boundary-receipt-01-inner-sandbox.html">Boundary receipt #1 - inner sandbox</a> summarizes
-   egress refusal, SSRF refusal, lateral movement refusal, external DNS refusal, read-only filesystem
-   behavior, and non-root execution checks.</li>
-<li><a href="../evidence/boundary-receipt-02-inference-boundary.html">Boundary receipt #2 - inference boundary</a>
-   summarizes placeholder-in-sandbox credential handling and fail-closed behavior on the governed
-   model path.</li>
-</ol>
-<p>These receipts prove only the named boundary behavior they describe. They do not prove every outer
-containment layer, every future workload, or production readiness.</p>
-<h2 id="reference-acceptance-suite">Reference acceptance suite</h2>
-<p>The repository also retains an older/generic reference acceptance suite in <code>platform/</code> and selected
-architecture pages. That suite demonstrates portable ideas such as a fictional golden VM, signed or
-digest-pinned artifacts, reconcile/align checks, and microVM-style higher-risk job isolation.</p>
-<p>Those pages are useful as lab fixtures, but they are not the primary public architecture for the
-current Agent VM case study:</p>
-<ol>
-<li><code>01-isolation-substrate.html</code> - reference acceptance substrate.</li>
-<li><code>03-gateway-runtime-layout.html</code> - legacy per-profile gateway fixture.</li>
-<li><code>../evidence/substrate-validation-receipt.md</code> - sanitized receipt for that reference suite.</li>
-</ol>
-<p>When the current case study and the reference acceptance suite differ, the current public case-study
-language wins for <code>agent-vm.sabe.dev</code>.</p>
-<h2 id="how-to-read-this-directory">How to read this directory</h2>
-<ol>
-<li>Read this overview for the current public architecture.</li>
-<li>Read <code>../verification.html</code> for claim levels and non-claims.</li>
-<li>Read the two boundary receipts for measured public behavior.</li>
-<li>Read <code>02-promotion-control-plane.html</code> and <code>04-production-governance.html</code> for control objectives.</li>
-<li>Treat <code>01-isolation-substrate.html</code> and <code>03-gateway-runtime-layout.html</code> as reference acceptance
-   fixtures unless a page explicitly says otherwise.</li>
-</ol>
+</table></div>
+<p>OpenShell documentation describes a gateway control plane managing sandbox lifecycle/state and a sandbox data plane with local enforcement. That vendor terminology must not be silently equated to the operator's <em>realm</em> grouping. A proposed adapter may use one or more gateways according to the chosen product version/configuration; the actual topology and enforcement must be verified locally before a corresponding claim. This public narrative does not reveal or infer the operator's exact mapping. See <a href="https://docs.nvidia.com/openshell/about/architecture">OpenShell architecture</a> and <a href="https://docs.nvidia.com/openshell/v0.0.116/about/how-it-works">how it works</a> for vendor-specific terminology, not a BoundaryKit requirement.</p>
+<p>Hermes Agent, rootless Podman, and NVIDIA NemoClaw are credited in historical workload/runtime and blueprint context, not inferred for every current grouping. Product names here identify examples, not endorsements or mandatory dependencies.</p>
+<h2 id="evidence-limits">Evidence limits</h2>
+<p><a href="../evidence/boundary-receipt-01-inner-sandbox.html">Receipt #1</a> reports historical refusals at a defined earlier inner sandbox. <a href="../evidence/boundary-receipt-02-inference-boundary.html">Receipt #2</a> reports a placeholder in sandbox configuration/environment and one stopped deliberate misroute; it does not demonstrate a successful governed model request or credential resolution at the mediating boundary. Neither receipt retests the reported hierarchy.</p>
+<p>The <a href="../evidence/substrate-validation-receipt.html">substrate receipt</a> is fictional illustrative acceptance material. <a href="01-isolation-substrate.html">Isolation substrate</a> and <a href="03-gateway-runtime-layout.html">gateway runtime layout</a> preserve historical design lessons without a maintained runnable lab. Production readiness, host containment, inter-group isolation, and successful recovery each require separate workload- and version-specific observations. The <a href="../verification.html">verification model</a> defines the claim vocabulary.</p>
     </main>
-
+    <nav class="pagination-nav" aria-label="Documentation pages">
+      <a href="../../docs/evidence/governed-agent-workload-case-study.html" class="nav-prev">
+        <span class="nav-label">← Previous page</span>
+        <span class="nav-title">Implementation Experience</span>
+      </a>
+      <a href="../../docs/evidence/boundary-receipt-01-inner-sandbox.html" class="nav-next">
+        <span class="nav-label">Next page →</span>
+        <span class="nav-title">Historical Inner Sandbox Observation</span>
+      </a>
+    </nav>
     <footer>
-      BoundaryKit security substrate · open-source verification receipt
+      BoundaryKit adoption framework · worked example, evidence, and historical lessons
     </footer>
   </div>
 </body>

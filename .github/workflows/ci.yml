@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   validate:
-    name: Validate shell and manifests
+    name: Validate public case study
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -20,11 +20,8 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run static validation
-        run: make ci
-
       - name: Install docs dependencies
         run: pip install -r requirements-docs.txt
 
-      - name: Validate docs build
-        run: make docs-build
+      - name: Validate tests, built site, and public safety
+        run: make ci

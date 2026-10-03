@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="This public case study treats AI agents as untrusted, tool-wielding workloads. The platform assumes an agent can be misdirected by untrusted input or compromised through its...">
-  <title>Threat model · BoundaryKit specs</title>
+  <meta name="description" content="This framework treats AI agents as untrusted, tool-wielding workloads. Assume an agent can be misdirected by untrusted input or compromised through tools, dependencies...">
+  <title>Threat model · BoundaryKit framework</title>
   <style>
     :root {
       color-scheme: dark;
@@ -20,6 +20,14 @@
       --font-body: "SF Pro Text", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
       --font-mono: "SFMono-Regular", "Cascadia Code", "Liberation Mono", ui-monospace, monospace;
     }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { overflow-wrap: anywhere; }
+    main, .container, .nav-prev, .nav-next { min-width: 0; }
+    main img { display: block; max-width: 100%; height: auto; margin: 1.5rem auto; }
+    .table-scroll { max-width: 100%; overflow-x: auto; margin: 2rem 0; }
+    .table-scroll table { min-width: 32rem; margin: 0; }
+    pre { max-width: 100%; }
+    pre code { overflow-wrap: normal; }
 
     body {
       background-color: var(--ink);
@@ -43,6 +51,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
       padding: 0.7rem 1.4rem;
       border: 1px solid rgba(142, 246, 255, 0.18);
       border-radius: 999px;
@@ -283,20 +293,20 @@
 <body>
   <div class="container">
     <header class="site-header">
-      <a class="back-link" href="../index.html">← Back to Console</a>
+      <a class="back-link" href="../index.html">← Framework home</a>
       <div class="top-nav-group">
-        <a href="../docs/security-methodology.html" class="top-nav-link" title="Security Methodology">← Prev</a>
+        <a href="../docs/decisions/0003-pinned-compatibility-contract.html" class="top-nav-link" title="Historical Compatibility Lesson">← Prev</a>
         <span class="top-nav-separator">|</span>
-        <a href="../docs/verification.html" class="top-nav-link" title="Verification Model">Next →</a>
+        <a href="../docs/security-methodology.html" class="top-nav-link" title="Security Methodology">Next →</a>
       </div>
     </header>
     <main>
       <h1 id="threat-model">Threat model</h1>
-<p>This public case study treats AI agents as untrusted, tool-wielding workloads. The platform assumes an
-agent can be misdirected by untrusted input or compromised through its tools, dependencies, runtime, or
-operator workflow.</p>
+<p>This framework treats AI agents as untrusted, tool-wielding workloads. Assume an agent can be
+misdirected by untrusted input or compromised through tools, dependencies, runtime, or operator
+workflow. Adapt these assets and controls using the <a href="adoption-guide.html">adoption guide</a>.</p>
 <h2 id="assets">Assets</h2>
-<table>
+<div class="table-scroll" role="region" aria-label="Data table; scroll horizontally if needed" tabindex="0"><table>
 <thead>
 <tr>
 <th>Asset</th>
@@ -314,7 +324,7 @@ operator workflow.</p>
 </tr>
 <tr>
 <td>Provider credentials</td>
-<td>Model/tool-provider credentials must not be copied into the sandbox or public receipts.</td>
+<td>Model/tool-provider credentials must remain outside agent-readable material and public receipts; a protected mediator may resolve them for an approved operation.</td>
 </tr>
 <tr>
 <td>Runtime boundary</td>
@@ -329,9 +339,9 @@ operator workflow.</p>
 <td>Operators need reliable proof for denied crossings, provider routing, rollback, and non-claims.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="actors">Actors</h2>
-<table>
+<div class="table-scroll" role="region" aria-label="Data table; scroll horizontally if needed" tabindex="0"><table>
 <thead>
 <tr>
 <th>Actor</th>
@@ -364,34 +374,28 @@ operator workflow.</p>
 <td>Attempts to alter workflows, scripts, manifests, or docs to weaken validation.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="trust-boundaries">Trust boundaries</h2>
-<pre><code class="language-text">public input / operator intent
-        |
-        v
-policy and promotion boundary
-        |
-        v
-OpenShell sandbox running Hermes Agent
-        |                         |
-        v                         v
-rootless Podman runtime      managed provider boundary
-        \                         /
-         v                       v
-       NUC-class VM substrate and evidence receipts
+<pre><code class="language-text">generic host
+  -&gt; operator-core VM (operator governance)
+      -&gt; logical realms (workload grouping, not a security guarantee)
+          -&gt; individual agent sandboxes (intended execution boundary)
+              -&gt; separate policy/provider/runtime controls
 </code></pre>
+<p>This is one deployment shape, not a required stack. OpenShell is the operator-reported sandbox choice.</p>
 <p>Boundary rules:</p>
 <ul>
-<li>The repository contains examples, manifests, docs, and scripts, not live secrets.</li>
-<li>Public diagrams are reference models, not live deployment maps.</li>
+<li>The repository contains illustrative docs/examples and static checks, not live secrets or runnable
+  deployment and lab fixtures.</li>
+<li>Public diagrams are abstractions, not deployment maps.</li>
 <li>The sandbox is treated as a lower-trust execution boundary.</li>
-<li>Provider credentials are represented by references or placeholders inside the sandbox.</li>
-<li>Rootless runtime posture is preferred over a privileged Docker daemon.</li>
+<li>Provider credentials are represented by references or placeholders in public examples.</li>
+<li>Least-privilege runtime design does not establish a particular current container engine.</li>
 <li>Tool allowlists fail closed; denied or unknown tools should not silently become available.</li>
 <li>Public receipts state what was measured and what remains pending.</li>
 </ul>
 <h2 id="primary-threats-and-controls">Primary threats and controls</h2>
-<table>
+<div class="table-scroll" role="region" aria-label="Data table; scroll horizontally if needed" tabindex="0"><table>
 <thead>
 <tr>
 <th>Threat</th>
@@ -408,16 +412,16 @@ rootless Podman runtime      managed provider boundary
 <td>Default-deny egress, SSRF/lateral/DNS negative tests, managed provider path.</td>
 </tr>
 <tr>
-<td>Provider credential lands in sandbox</td>
-<td>Secrets by reference, placeholder-in-sandbox configuration, host/provider-side resolution.</td>
+<td>Agent reads a provider credential</td>
+<td>Separate mediator identity, secret-service authorization, and non-disclosure checks are required; placeholder configuration does not prove successful credential custody.</td>
 </tr>
 <tr>
 <td>Agent escapes into host or sibling workload</td>
-<td>OpenShell sandboxing, rootless Podman posture, NUC-class VM substrate, bounded mounts.</td>
+<td>Individual sandboxes and operator-core VM are intended layers; realm grouping does not prove isolation.</td>
 </tr>
 <tr>
 <td>Runtime drift or stale claims</td>
-<td>Status checks, exact revision/artifact identifiers, receipts, and non-claim sections.</td>
+<td>Re-derive actual state, identify revisions, and require scoped receipts before stronger claims.</td>
 </tr>
 <tr>
 <td>Secret exposure in git/logs/images</td>
@@ -427,21 +431,18 @@ rootless Podman runtime      managed provider boundary
 <td>Broken rollback</td>
 <td>Rollback target and recovery evidence required before production-ready language.</td>
 </tr>
-<tr>
-<td>CI or docs drift preserves stale architecture</td>
-<td>Docs contract tests and architecture-language lint should enforce current public terminology.</td>
-</tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="current-limitations">Current limitations</h2>
 <ul>
-<li>The public case study has measured specific inner sandbox and provider-boundary behavior, not every
-  outer containment layer.</li>
-<li>The reference acceptance suite in <code>platform/</code> is generic lab material, not the current public runtime
-  map.</li>
-<li>Example host names, addresses, paths, registries, and secret references are fictional.</li>
-<li>This repository does not include a real secret manager, audit backend, customer deployment, or
-  external monitoring stack.</li>
+<li>Historical receipt #1 reports inner sandbox probes; receipt #2 reports placeholder configuration
+  and one stopped misroute. Neither retests the current operator-reported architecture.</li>
+<li>Logical realms group workloads, but no inter-group or outer containment proof is published.</li>
+<li>Ansible is the reported configuration-as-code choice; other systems can satisfy the framework.
+  No successful recovery drill is established by this public narrative.</li>
+<li>Retired <code>platform/</code> fixtures and fictional PASS examples are design history, not measured results.</li>
+<li>This repository includes no real secret manager, audit backend, customer deployment, or external
+  monitoring stack.</li>
 </ul>
 <h2 id="security-invariants">Security invariants</h2>
 <p>These requirements should not be waived for production use:</p>
@@ -451,15 +452,24 @@ rootless Podman runtime      managed provider boundary
 <li>unknown tools fail closed;</li>
 <li>raw secrets never appear in git, logs, manifests, images, or receipts;</li>
 <li>egress is denied by default and has a negative test;</li>
-<li>provider credentials stay outside the sandbox boundary;</li>
+<li>provider credentials remain inaccessible to the untrusted agent, including through environment, files, logs, and mediator APIs;</li>
 <li>rollback is tested and timed;</li>
 <li>runtime identity is proven before smoke-test claims;</li>
 <li>production promotion is based on evidence, not on unit creation alone.</li>
 </ul>
     </main>
-
+    <nav class="pagination-nav" aria-label="Documentation pages">
+      <a href="../docs/decisions/0003-pinned-compatibility-contract.html" class="nav-prev">
+        <span class="nav-label">← Previous page</span>
+        <span class="nav-title">Historical Compatibility Lesson</span>
+      </a>
+      <a href="../docs/security-methodology.html" class="nav-next">
+        <span class="nav-label">Next page →</span>
+        <span class="nav-title">Security Methodology</span>
+      </a>
+    </nav>
     <footer>
-      BoundaryKit security substrate · open-source verification receipt
+      BoundaryKit adoption framework · worked example, evidence, and historical lessons
     </footer>
   </div>
 </body>

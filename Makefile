@@ -1,65 +1,33 @@
 SHELL := /usr/bin/env bash
 
-AGENT_VM_NAME ?= agent-platform
-AGENT_VM_IP ?= 10.0.0.60
-AGENT_VM_MAC ?= 52:54:00:00:00:01
-AGENT_VM_USER ?= agent
-AGENT_VM_SSH ?= $(AGENT_VM_NAME)
-AGENT_VM_PUBKEY ?= $(HOME)/.ssh/$(AGENT_VM_NAME).pub
-AGENT_VM_IMGDIR ?= /var/lib/libvirt/images/$(AGENT_VM_NAME)
 DOCS_PYTHON ?= python3
 DOCS_REQUIREMENTS ?= requirements-docs.txt
+PYTHON_FILES := site/build_docs.py scripts/public-safety-scan $(wildcard scripts/*.py tests/*.py)
+YAML_FILES := $(shell find .github examples -type f \( -name '*.yml' -o -name '*.yaml' \) | sort)
+PUBLIC_PATHS := README.md SECURITY.md LICENSE Makefile requirements-docs.txt docs site examples platform deploy scripts tests .github
 
-BASH_SCRIPTS := $(shell grep -rl '^#!/usr/bin/env bash' control-plane platform | sort)
-YAML_FILES := $(shell find .github deploy docs examples platform -type f \( -name '*.yml' -o -name '*.yaml' \) 2>/dev/null | sort)
-PLATFORM_TESTS := $(shell find platform/tests -maxdepth 1 -type f -name '*-test' 2>/dev/null | sort)
+.PHONY: ci syntax yaml test public-safety site-check docs docs-build docs-deps
 
-.PHONY: ci syntax lint yaml test provision docs docs-build docs-deps
-
-ci: syntax lint yaml test
+ci: syntax yaml test public-safety
 
 syntax:
-	@if [ -z "$(BASH_SCRIPTS)" ]; then \
-		echo "No bash scripts found"; \
-	else \
-		bash -n $(BASH_SCRIPTS); \
-	fi
-
-lint:
-	@if ! command -v shellcheck >/dev/null 2>&1; then \
-		echo "shellcheck not installed; skipping shell lint"; \
-	elif [ -z "$(BASH_SCRIPTS)" ]; then \
-		echo "No bash scripts found"; \
-	else \
-		shellcheck -x -P control-plane $(BASH_SCRIPTS); \
-	fi
+	$(DOCS_PYTHON) -c 'import ast, pathlib, sys; [ast.parse(pathlib.Path(p).read_text(), filename=p) for p in sys.argv[1:]]; print("Python syntax: PASS")' $(PYTHON_FILES)
 
 yaml:
-	@if [ -z "$(YAML_FILES)" ]; then \
-		echo "No YAML files found"; \
-	elif command -v ruby >/dev/null 2>&1; then \
+	@if command -v ruby >/dev/null 2>&1; then \
 		ruby -rpsych -e 'ARGV.each { |f| Psych.parse_file(f); puts "YAML ok: #{f}" }' $(YAML_FILES); \
 	else \
 		echo "ruby not installed; skipping YAML parse"; \
 	fi
 
 test:
-	@set -e; \
-	for test_script in $(PLATFORM_TESTS); do \
-		echo "bash $$test_script"; \
-		bash "$$test_script"; \
-	done
+	$(DOCS_PYTHON) -m unittest discover -s tests -v
 
-provision:
-	AGENT_VM_NAME="$(AGENT_VM_NAME)" \
-	AGENT_VM_IP="$(AGENT_VM_IP)" \
-	AGENT_VM_MAC="$(AGENT_VM_MAC)" \
-	AGENT_VM_USER="$(AGENT_VM_USER)" \
-	AGENT_VM_SSH="$(AGENT_VM_SSH)" \
-	AGENT_VM_PUBKEY="$(AGENT_VM_PUBKEY)" \
-	AGENT_VM_IMGDIR="$(AGENT_VM_IMGDIR)" \
-	platform/vm/provision-vm
-	AGENT_VM_SSH="$(AGENT_VM_SSH)" platform/vm/bootstrap-runtime
+public-safety: site-check
+	$(DOCS_PYTHON) scripts/public-safety-scan $(PUBLIC_PATHS)
+
+site-check: docs-build
+	$(DOCS_PYTHON) scripts/check-site-links.py
 
 docs: docs-build
 

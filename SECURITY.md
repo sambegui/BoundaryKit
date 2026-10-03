@@ -1,8 +1,8 @@
 # Security policy
 
-This repository is a public reference architecture and lab validation skeleton for safe AI-agent
-workloads. It should contain only example hosts, example manifests, and secret references — never live
-credentials.
+This repository is a documentation-first, vendor-neutral adoption framework with a fictional worked
+example and scoped historical observations. It is not a deployable platform or production proof.
+It contains no live credentials, private inventories, or operational topology.
 
 ## Reporting security issues
 
@@ -18,8 +18,8 @@ If you find a vulnerability or unsafe example:
 
 Security review is welcome for:
 
-- shell scripts in `control-plane/` and `platform/`;
-- GitHub Actions workflow behavior;
+- public safety and documentation checks;
+- historical design material in `platform/` and `deploy/agent-gateway/` (not supported executables);
 - secret-handling assumptions;
 - digest pinning and signing assumptions;
 - egress-deny and sandbox assumptions;
@@ -42,6 +42,6 @@ Out of scope:
 
 ## Production-use warning
 
-This repository demonstrates a reference architecture and validated walking skeleton. Before adapting it
-for a real production workload, create a deployment-specific threat model, secret-handling plan,
-rollback runbook, audit sink, monitoring plan, and canary evidence packet.
+This repository does not supply a validated walking skeleton or production proof. Before adapting the
+architecture for a real workload, establish a deployment-specific threat model, secret-handling plan,
+rollback runbook and drill, audit sink, monitoring plan, and canary evidence packet.

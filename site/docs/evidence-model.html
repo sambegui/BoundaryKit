@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BoundaryKit uses evidence to keep production claims honest. A workload is not ready because a file exists or a command was intended to run; it is ready only when current...">
+  <title>Evidence Model · BoundaryKit framework</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #070b10;
+      --ink-2: #0b111a;
+      --panel: rgba(14, 24, 36, 0.78);
+      --panel-strong: #101a27;
+      --line: rgba(142, 246, 255, 0.22);
+      --text: #f8fbff;
+      --muted: #b7c8d8;
+      --dim: #7f93a8;
+      --cyan: #8ef6ff;
+      --font-body: "SF Pro Text", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+      --font-mono: "SFMono-Regular", "Cascadia Code", "Liberation Mono", ui-monospace, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { overflow-wrap: anywhere; }
+    main, .container, .nav-prev, .nav-next { min-width: 0; }
+    main img { display: block; max-width: 100%; height: auto; margin: 1.5rem auto; }
+    .table-scroll { max-width: 100%; overflow-x: auto; margin: 2rem 0; }
+    .table-scroll table { min-width: 32rem; margin: 0; }
+    pre { max-width: 100%; }
+    pre code { overflow-wrap: normal; }
+
+    body {
+      background-color: var(--ink);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: clamp(1rem, 4vw, 3rem) 1.5rem;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 16px;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.7rem 1.4rem;
+      border: 1px solid rgba(142, 246, 255, 0.18);
+      border-radius: 999px;
+      background: rgba(7, 11, 16, 0.74);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      margin-bottom: 3.5rem;
+    }
+
+    .top-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .top-nav-link {
+      color: var(--dim);
+      text-decoration: none;
+      transition: color 0.2s;
+      border-bottom: none !important;
+    }
+
+    .top-nav-link:hover:not(.disabled) {
+      color: var(--cyan);
+    }
+
+    .top-nav-link.disabled {
+      color: rgba(127, 147, 168, 0.3);
+      cursor: not-allowed;
+    }
+
+    .top-nav-separator {
+      color: rgba(142, 246, 255, 0.15);
+    }
+
+    .back-link {
+      color: var(--cyan);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      transition: color 0.2s;
+      border-bottom: none !important;
+    }
+
+    .back-link:hover {
+      color: var(--text);
+      border-bottom: none !important;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--text);
+      font-weight: 600;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-top: 0;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      border-bottom: 1px solid rgba(142, 246, 255, 0.1);
+      padding-bottom: 0.4rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+    }
+
+    p, li {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    a {
+      color: var(--cyan);
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(142, 246, 255, 0.4);
+    }
+
+    a:hover {
+      color: var(--text);
+      border-bottom-style: solid;
+    }
+
+    ul, ol {
+      padding-left: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      background-color: var(--ink-2);
+      border: 1px solid var(--line);
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      color: var(--cyan);
+    }
+
+    pre {
+      background-color: var(--ink-2);
+      border: 1px solid var(--line);
+      padding: 1.2rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 1.5rem 0;
+    }
+
+    pre code {
+      background-color: transparent;
+      border: none;
+      padding: 0;
+      color: var(--text);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--line);
+      text-align: left;
+    }
+
+    th {
+      background-color: rgba(142, 246, 255, 0.05);
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background-color: rgba(255, 255, 255, 0.01);
+    }
+
+    blockquote {
+      border-left: 4px solid var(--cyan);
+      margin: 1.5rem 0;
+      padding: 0.5rem 0 0.5rem 1.5rem;
+      background-color: rgba(142, 246, 255, 0.02);
+      border-radius: 0 4px 4px 0;
+    }
+
+    blockquote p {
+      margin: 0;
+      font-style: italic;
+    }
+
+    /* Pagination CSS */
+    .pagination-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-top: 4rem;
+      border-top: 1px solid var(--line);
+      padding-top: 2rem;
+    }
+
+    .nav-prev, .nav-next {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      border-bottom: none !important;
+    }
+
+    .nav-next {
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .nav-label {
+      font-size: 0.75rem;
+      color: var(--dim);
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+      margin-bottom: 0.35rem;
+    }
+
+    .nav-title {
+      font-size: 1.05rem;
+      color: var(--cyan);
+      font-weight: 600;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .nav-prev:hover .nav-title {
+      color: var(--text);
+      transform: translateX(-4px);
+    }
+
+    .nav-next:hover .nav-title {
+      color: var(--text);
+      transform: translateX(4px);
+    }
+
+    footer {
+      margin-top: 4rem;
+      border-top: 1px solid var(--line);
+      padding-top: 1.5rem;
+      text-align: center;
+      color: var(--dim);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 720px) {
+      .site-header {
+        top: 12px;
+        padding: 0.55rem 1.1rem;
+        margin-bottom: 2rem;
+        font-size: 0.9rem;
+      }
+      .back-link {
+        font-size: 0.8rem;
+      }
+      .top-nav-group {
+        font-size: 0.75rem;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <a class="back-link" href="../index.html">← Framework home</a>
+      <div class="top-nav-group">
+        <a href="../docs/security-methodology.html" class="top-nav-link" title="Security Methodology">← Prev</a>
+        <span class="top-nav-separator">|</span>
+        <a href="../docs/public-private-boundary.html" class="top-nav-link" title="Public / Private Boundary">Next →</a>
+      </div>
+    </header>
+    <main>
+      <h1 id="evidence-model">Evidence Model</h1>
+<p><code>BoundaryKit</code> uses evidence to keep production claims honest. A workload is not ready because a file
+exists or a command was intended to run; it is ready only when current evidence proves the gate.</p>
+<p>BoundaryKit draws on a running local implementation. This evidence model distinguishes that operational experience from specific test results. The <a href="worked-example.html">worked example</a> has fictional inputs and unexecuted probes; its not-run statuses apply only to that teaching packet. Public records distinguish three forms:</p>
+<ul>
+<li><strong>Example receipts</strong> are fake and marked <code>example_only</code>; this includes the fictional substrate
+  PASS table from the retired lab design.</li>
+<li><strong>Historical scoped observations</strong> are newly written public summaries of earlier negative tests.
+  They name what was observed, but do not imply current runtime/version/date or adjacent boundaries.</li>
+<li><strong>Operational experience</strong> records the operator-confirmed running local implementation and its high-level architecture, documented 2026-10-03. This acknowledges actual use without treating operation as a security audit or recovery-test result.</li>
+</ul>
+<h2 id="evidence-principles">Evidence Principles</h2>
+<ul>
+<li>Evidence is observed, not invented; fictional examples are explicitly labeled.</li>
+<li>A real receipt should record exact inputs, commands, outputs, and stop conditions privately; public
+  summaries omit raw transcripts and private identifiers.</li>
+<li>Secret values are never public evidence.</li>
+<li>A failing receipt is useful when it preserves the scoped failure.</li>
+<li>Promotion and recovery claims require their own observed evidence.</li>
+</ul>
+<h2 id="common-receipt-fields">Common Receipt Fields</h2>
+<div class="table-scroll" role="region" aria-label="Data table; scroll horizontally if needed" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>status</code></td>
+<td>gate state, such as <code>example_only_pass</code>, <code>blocked</code>, or <code>failed</code></td>
+</tr>
+<tr>
+<td><code>scope</code></td>
+<td>what the receipt does and does not authorize</td>
+</tr>
+<tr>
+<td><code>artifact</code></td>
+<td>digest-pinned fake or real artifact reference, depending on repo context</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>source revision or synthetic example revision</td>
+</tr>
+<tr>
+<td><code>policy</code></td>
+<td>policy file and hash, if applicable</td>
+</tr>
+<tr>
+<td><code>sbom</code></td>
+<td>SBOM path and checksum, if generated</td>
+</tr>
+<tr>
+<td><code>signature</code></td>
+<td>signing and verification result</td>
+</tr>
+<tr>
+<td><code>validation</code></td>
+<td>commands run and observed result</td>
+</tr>
+<tr>
+<td><code>audit</code></td>
+<td>audit sink or local example log result</td>
+</tr>
+<tr>
+<td><code>rollback</code></td>
+<td>rollback target and drill evidence</td>
+</tr>
+<tr>
+<td><code>boundary</code></td>
+<td>actions not performed, such as no push, no deploy, or no traffic shift</td>
+</tr>
+<tr>
+<td><code>risks</code></td>
+<td>unresolved issues and review questions</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="gate-evidence">Gate Evidence</h2>
+<div class="table-scroll" role="region" aria-label="Data table; scroll horizontally if needed" tabindex="0"><table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Evidence required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build</td>
+<td>artifact digest, source revision, build command, checksum or image id</td>
+</tr>
+<tr>
+<td>SBOM</td>
+<td>generated SBOM path and checksum</td>
+</tr>
+<tr>
+<td>Signature</td>
+<td>signature command result and verification result</td>
+</tr>
+<tr>
+<td>Policy</td>
+<td>tool allowlist, denied tools absent, schema hash behavior, fail-closed behavior</td>
+</tr>
+<tr>
+<td>Egress</td>
+<td>default deny proof and audit event</td>
+</tr>
+<tr>
+<td>Deploy-only canary</td>
+<td>health, readiness, running digest matches manifest</td>
+</tr>
+<tr>
+<td>Read-only canary</td>
+<td>expected read behavior, denied write/tool behavior, audit trail</td>
+</tr>
+<tr>
+<td>Rollback</td>
+<td>target, command, elapsed time, post-rollback health</td>
+</tr>
+<tr>
+<td>Promotion</td>
+<td>evidence packet review and explicit decision</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="public-evidence-in-this-repo">Public Evidence In This Repo</h2>
+<p>Files under <code>examples/reference-cell/evidence/</code> demonstrate fictional receipt shape only. Files
+under <code>docs/evidence/</code> distinguish the fictional substrate example from historical scoped sandbox and
+inference-path observations. The latter do not prove current realm isolation, successful credential
+resolution, or recovery. No public receipt authorizes production-readiness claims.</p>
+    </main>
+    <nav class="pagination-nav" aria-label="Documentation pages">
+      <a href="../docs/security-methodology.html" class="nav-prev">
+        <span class="nav-label">← Previous page</span>
+        <span class="nav-title">Security Methodology</span>
+      </a>
+      <a href="../docs/public-private-boundary.html" class="nav-next">
+        <span class="nav-label">Next page →</span>
+        <span class="nav-title">Public / Private Boundary</span>
+      </a>
+    </nav>
+    <footer>
+      BoundaryKit adoption framework · worked example, evidence, and historical lessons
+    </footer>
+  </div>
+</body>
+</html>

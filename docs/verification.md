@@ -1,59 +1,46 @@
 # Verification model
 
-This repository separates **architecture narrative**, **static validation**, **reference-lab
-validation**, **boundary measurement**, and **production-readiness evidence**. Do not collapse those
-into one claim.
+**The local implementation is running. Test status is a separate question.** The operator uses OpenShell agent sandboxes and Ansible configuration as code; BoundaryKit draws on that operational experience. The [worked example](worked-example.md) is a separate fictional teaching packet. Its **NOT RUN** labels mean its particular acceptance probes and recovery drill were not executed—not that the real local system is merely theoretical or offline.
+
+This framework distinguishes operation, static repository checks, historical observations, and specific security/recovery test results. Evidence for one does not automatically establish another.
 
 ## Verification levels
 
 | Level | What it supports | What it does not support |
 |---|---|---|
-| Architecture narrative | The public trust-boundary model is understandable. | Runtime behavior, production readiness, or live topology. |
-| Static validation | Public docs, scripts, examples, and generated site files are reviewable. | That a VM, sandbox, provider path, or workload actually ran. |
-| Reference-lab validation | The generic `platform/` acceptance fixtures can run in a configured lab. | That the current Agent VM case-study runtime uses those exact fixtures. |
-| Boundary measurement | One named boundary refused a defined set of adversarial crossing attempts. | That neighboring or deeper boundaries are proven. |
+| Operational experience | The operator confirms a running local implementation: generic host → operator-core VM → logical workload groups → agent sandboxes. | Independent certification or a particular isolation/recovery test result without its corresponding receipt. |
+| Static validation | Public docs and remaining examples are reviewable. | That a VM, sandbox, provider path, or workload ran. |
+| Historical acceptance example | Fictional receipt shape and proposed checks. | Any measured PASS or maintained runnable lab. |
+| Historical boundary observation | One named earlier boundary refused reported probes, or one misroute stopped. | Current runtime/version behavior or neighboring boundaries. |
 | Production-ready | A real workload produced canary, auth, egress, audit, rollback, and SLO evidence. | General safety for all future workloads. |
 
 ## Static validation
 
-Run from the repository root:
+Run from the repository root after installing `requirements-docs.txt` into an isolated
+environment as shown in the [public reader quickstart](operations/operator-quickstart.md):
 
 ```bash
-make ci
-scripts/public-safety-scan
+make ci DOCS_PYTHON=.venv/bin/python
+.venv/bin/python scripts/public-safety-scan
 git diff --check
 ```
 
 `make ci` is intentionally safe for CI. It does not require VM access or secrets. The public safety
 scan is necessary but not sufficient; manual declassification review is still required.
 
-## Current public boundary measurements
+## Operational experience and historical observations
 
-- [Governed workload case study](evidence/governed-agent-workload-case-study.md) explains how the
-  current OpenShell/Hermes workload is treated as untrusted before reading individual receipts.
-- [Boundary receipt #1 - inner sandbox](evidence/boundary-receipt-01-inner-sandbox.md) summarizes
-  egress, SSRF, lateral movement, external DNS, read-only filesystem, and non-root execution checks
-  against the inner sandbox boundary.
-- [Boundary receipt #2 - inference boundary](evidence/boundary-receipt-02-inference-boundary.md)
-  summarizes placeholder-in-sandbox credential handling and fail-closed behavior on the governed model
-  path.
+- [Case study](evidence/governed-agent-workload-case-study.md) describes the running local implementation and separates that experience from specific test claims.
+- [Receipt #1](evidence/boundary-receipt-01-inner-sandbox.md) reports negative probes at an earlier
+  inner sandbox, not current realm isolation or outer containment.
+- [Receipt #2](evidence/boundary-receipt-02-inference-boundary.md) reports placeholder configuration
+  and a stopped run for one deliberate misroute. It does not show a successful governed request with
+  credential resolution at a mediating boundary.
 
-Each receipt covers one boundary. Deeper containment claims, such as an escaped sandbox being confined
-by an outer virtualization or host-management-plane boundary, require their own public summary before
-they are described as measured here.
-
-## Reference-lab validation
-
-The `platform/` directory contains a generic reference acceptance suite. Its host-dependent commands
-are illustrative and require a configured lab environment:
-
-```bash
-platform/validate/nested-smoke
-platform/validate/acceptance
-```
-
-A passing reference-lab run supports the claim that the generic lab fixture passed. It does not prove
-the current private system, a public managed service, or production readiness.
+The [historical substrate receipt](evidence/substrate-validation-receipt.md) contains fictional
+PASS examples only. Former `platform/` lab executables have been retired. Ansible configuration as
+code is an operator-reported implementation outcome; its repeatable provisioning, maintenance, and
+recovery workflows do not prove a completed recovery drill.
 
 ## Boundary receipt requirements
 
@@ -81,12 +68,11 @@ A promotion or recovery receipt should include:
 
 Use these terms precisely:
 
-- **Implemented** - code, docs, or scripts exist in the repository.
-- **Static-validated** - safe local checks ran and passed.
-- **Reference-lab validated** - a configured lab host executed the generic acceptance suite.
-- **Boundary-measured** - an adversarial behavior test confirmed one named boundary.
+- **Operational (operator-confirmed)** - the operator is running the implementation locally. This records actual use; it is not an independent security audit or a recovery-test result.
+- **Static-validated** - safe local checks ran and passed, if recorded for this revision.
+- **Fictional example** - illustrative acceptance format, never a measured PASS.
+- **Historical scoped observation** - a reported test at one earlier named boundary.
 - **Production-ready** - a real workload produced canary, auth, egress, audit, rollback, and SLO
   evidence.
 
-If a command cannot be run in the current environment, record it as **not run** rather than implying it
-passed.
+Use **NOT RUN** only for a specific check that was not executed in the stated scope. If a test's result is simply absent from the public record, say **no public result recorded** rather than assuming it was never run. Neither label means the implementation itself is not running.

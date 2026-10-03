@@ -5,8 +5,8 @@ text from `BoundaryKit`.
 
 ## Required Result
 
-The public diff must be explainable as a standalone reference architecture. It must not require, imply,
-or reveal a private deployment.
+The public diff must stand alone without access to private infrastructure. It may acknowledge the
+operator-confirmed running implementation at a high level, but must not reveal its private details.
 
 ## Content Checks
 

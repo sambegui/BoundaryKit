@@ -1,8 +1,8 @@
 # Security methodology
 
-This document describes the public-safe methodology used to design and review the BoundaryKit Agent VM
-case study. It applies to the public architecture, static site, sanitized receipts, and reference
-acceptance fixtures.
+This framework supplies methods for designing and reviewing untrusted-agent boundaries. Start with
+the [adoption guide](adoption-guide.md) and [fictional worked example](worked-example.md); use this
+page as a supporting checklist, not a runtime validation report.
 
 ## Guiding principles
 
@@ -10,32 +10,31 @@ acceptance fixtures.
    content, and model output can be subverted.
 2. **Default-deny posture** - Network, filesystem, provider, capability, and tool policies start
    closed and require explicit allowance.
-3. **Rootless runtime preference** - The public case study favors rootless Podman and avoids presenting
-   a privileged Docker daemon as the runtime foundation.
+3. **Least-privilege runtime objective** - Constrain runtime permissions and host access; do not
+   infer a particular container engine from the generic reported hierarchy.
 4. **Secrets by reference** - Public examples use `secret://demo/...` references or placeholders, never
    raw values.
 5. **Evidence over assertions** - Claims require receipts, negative tests, digest/version identifiers,
    audit events, or configuration state.
-6. **Review before mutation** - Promotion and rollback are dry-run/review-first concepts; host-dependent
-   lab commands are clearly separated from safe public docs review.
+6. **Review before mutation** - Promotion and rollback are dry-run/review-first objectives;
+   retired lab commands are not part of the public review workflow.
 7. **Rollback as a first-class operation** - Recovery evidence is part of the definition of done.
 
-## Current architecture layers
+## Example implementation and control objectives
 
-| Layer | What it protects | Representative controls |
+| Layer | Role | Evidence limit |
 |---|---|---|
-| Policy and promotion boundary | Operator intent, approved mutation, rollback | dry-run plans, fail-closed policy, exact revision/artifact identifiers |
-| OpenShell sandbox + Hermes Agent | Untrusted agent execution | tool/data gates, filesystem/network negative tests, non-root posture |
-| Rootless Podman runtime | Host privilege boundary | no privileged Docker socket, capability drop, no-new-privileges posture |
-| Managed provider boundary | Model/tool-provider credentials | placeholders in sandbox, outside-boundary credential resolution, fail-closed misroutes |
-| NUC-class VM substrate | Backstop around sandbox runtime | public summaries only, no live topology |
-| Evidence and recovery overlay | Claim discipline | sanitized receipts, non-claims, rollback expectations, manual declassification review |
+| Generic host and operator-core VM | Operator-controlled substrate | No published outer containment test. |
+| Logical realms | Workload grouping, called realms by the operator | Not a vendor object or an independently proved isolation boundary. |
+| Individual sandboxes | Intended untrusted-agent execution boundary; OpenShell is one implementation choice | Historical receipt #1 covers one earlier inner sandbox only. |
+| Runtime least privilege | Separate design objective | Historical rootless examples are not proof of current containment. |
+| Managed provider path | Credential-mediation objective | Historical receipt #2 only observes placeholder configuration and one stopped misroute. |
+| Ansible configuration as code | Repeatable provisioning, maintenance, and recovery workflows, as reported | No published successful recovery drill. |
 
-## Reference acceptance suite
+## Historical acceptance design
 
-`platform/` retains older/generic lab fixtures for VM, image, reconcile/align, and microVM-style
-acceptance checks. These are useful for testing portable design ideas, but they are not the primary
-public architecture for the current Agent VM case study.
+Retired `platform/` fixtures preserve fictional VM/image/reconcile/microVM acceptance ideas. They are
+not runnable here and their PASS examples are not measurements.
 
 ## STRIDE mapping
 
@@ -46,7 +45,7 @@ public architecture for the current Agent VM case study.
 | Repudiation | public receipts, audit-event expectations, rollback records |
 | Information disclosure | default-deny egress, secrets by reference, no raw values in public artifacts |
 | Denial of service | timeout/recovery expectations, canary/SLO requirements before production claims |
-| Elevation of privilege | rootless runtime posture, capability drop, no privileged Docker socket, sandbox boundary |
+| Elevation of privilege | least-privilege runtime objective, capability review, bounded host access, sandbox boundary |
 
 ## PASTA alignment
 
@@ -62,11 +61,12 @@ This methodology aligns with **PASTA Stage 1** through **Stage 7**:
 
 ## Public review gates
 
-Run these checks before publishing:
+Install docs dependencies in an isolated environment per the
+[public reader quickstart](operations/operator-quickstart.md), then run these checks before publishing:
 
 ```bash
-make ci
-scripts/public-safety-scan
+make ci DOCS_PYTHON=.venv/bin/python
+.venv/bin/python scripts/public-safety-scan
 git diff --check
 ```
 
@@ -75,6 +75,6 @@ Then manually review for:
 - real hostnames, IPs, VM names, service names, routes, ports, SSH aliases, and key names;
 - NAS/mount paths, private repo paths, raw logs, transcripts, and incident details;
 - token values, token ids, key material, provider credentials, and secret shapes;
-- architecture drift that makes reference acceptance fixtures sound like the current live design.
+- architecture drift that makes retired fixtures sound current or fictional PASS examples measured.
 
 Scanner success is necessary but not sufficient.

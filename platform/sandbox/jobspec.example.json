@@ -1,8 +1,0 @@
-{
-  "jobId": "demo-001",
-  "requester": "hello",
-  "image": "demo-registry.example/busybox@sha256:0000000000000000000000000000000000000000000000000000000000000000",
-  "command": ["sh", "-c", "echo hello-from-microvm; uname -r"],
-  "egress": { "default": "deny" },
-  "timeout": 30
-}

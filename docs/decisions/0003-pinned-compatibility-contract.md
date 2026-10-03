@@ -1,7 +1,7 @@
 # ADR 0003 — Pinned compatibility contract for coupled agent stacks
 
 ## Status
-Accepted.
+Historical design decision retained as a compatibility lesson, not a current runtime/version claim.
 
 ## Context
 An agent runtime is rarely one component. A typical stack couples a sandbox runtime, an agent
@@ -38,10 +38,9 @@ Treat the stack as a **pinned compatibility contract**, not a set of independent
   build.
 
 ## Consequences
-- Builds are **reproducible**: the same inputs produce the same runtime, and a regression points at a
-  pin change rather than the weather.
-- "Healthy" means *functional*, not merely *started* — a broken brain fails the build, not the user.
-- The provisioning artifact, not a live hand-edit, is the source of truth; a fix that a rebuild would
-  wipe is not considered done.
-- The cost is up-front rigor: every bump is a deliberate, reviewed change to the contract. That is the
-  intended trade — durability over convenience for anything that touches production.
+
+- Exact pins make intended inputs reviewable; reproducibility still requires validation.
+- A started process is not functional proof: test a governed request before claiming it works.
+- Configuration as code can carry a repeatable fix, but does not by itself prove a successful recovery
+  or current compatibility. The operator report describes Ansible-backed provisioning, maintenance,
+  and recovery workflows without importing private implementation or test results.

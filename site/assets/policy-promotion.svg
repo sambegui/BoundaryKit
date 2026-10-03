@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 820" role="img" aria-labelledby="title desc">
+  <title id="title">Controlled policy change and promotion</title>
+  <desc id="desc">Operator intent produces a dry-run plan and a captured rollback target. A rejected review stops the change. An approved plan is applied, then behavior is verified. Failed verification stops promotion and invokes the reviewed recovery decision; successful verification produces a scoped receipt. This is a workflow pattern, not deployment automation.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10" fill="#8ef6ff"/></marker></defs>
+  <style>text{font-family:system-ui,sans-serif;fill:#f8fbff;text-anchor:middle;font-size:22px}.note{font-size:18px;fill:#b7c8d8}.box{fill:#102233;stroke:#8ef6ff;stroke-width:2}.arrow{stroke:#8ef6ff;stroke-width:2;fill:none;marker-end:url(#arrow)}</style>
+  <rect width="600" height="820" rx="20" fill="#0b111a"/>
+  <text x="300" y="40">Controlled change pattern</text>
+  <rect class="box" x="50" y="75" width="500" height="65" rx="12"/><text x="300" y="114">Operator intent and bounded scope</text>
+  <path class="arrow" d="M300 140V168"/>
+  <rect class="box" x="50" y="175" width="500" height="85" rx="12"/><text x="300" y="208">Dry-run plan</text><text class="note" x="300" y="239">Capture the known-good rollback target first</text>
+  <path class="arrow" d="M300 260V288"/>
+  <rect class="box" x="50" y="295" width="500" height="85" rx="12"/><text x="300" y="328">Review the exact change</text><text class="note" x="300" y="359">Not approved → stop / revise</text>
+  <path class="arrow" d="M300 380V408"/>
+  <rect class="box" x="50" y="415" width="500" height="65" rx="12"/><text x="300" y="454">Approved → apply controlled change</text>
+  <path class="arrow" d="M300 480V508"/>
+  <rect class="box" x="50" y="515" width="500" height="100" rx="12"/><text x="300" y="547">Verify allowed and denied behavior</text><text class="note" x="300" y="578">Failure → stop promotion</text><text class="note" x="300" y="601">Use the reviewed recovery decision</text>
+  <path class="arrow" d="M300 615V648"/>
+  <rect class="box" x="50" y="655" width="500" height="85" rx="12"/><text x="300" y="688">Success → scoped receipt</text><text class="note" x="300" y="719">Record revision, observations, and limits</text>
+  <text class="note" x="300" y="787">No successful run is asserted by this pattern.</text>
+</svg>

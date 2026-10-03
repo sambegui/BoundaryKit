@@ -1,33 +1,32 @@
-# BoundaryKit LLM guide
+# BoundaryKit documentation guide
 
-BoundaryKit Agent VM is a public security case study for governing untrusted AI-agent workloads with explicit policy boundaries, an OpenShell sandbox running Hermes Agent, rootless Podman runtime posture, a managed provider boundary, NUC-class hardware context, and evidence-backed validation. Treat the public docs as a sanitized public case study plus reference acceptance suite, not as a live deployment map or turnkey managed platform claim.
+Vendor-neutral adoption framework informed by a running local implementation.
+NOT RUN in the fictional walkthrough describes its example tests, not the operational local system.
 
-Start here:
-- Home: /
-- Documentation index: /docs/index.html
-- Architecture overview: /docs/architecture/00-overview.html
-- Reference acceptance substrate: /docs/architecture/01-isolation-substrate.html
-- Promotion control plane: /docs/architecture/02-promotion-control-plane.html
-- Reference gateway fixture: /docs/architecture/03-gateway-runtime-layout.html
-- Governance and claim discipline: /docs/architecture/04-production-governance.html
-- Gated preview access: /docs/architecture/05-secure-gated-agent-preview-access.html
-- Verification model: /docs/verification.html
-- Security methodology: /docs/security-methodology.html
-- Threat model: /docs/threat-model.html
-- Governed workload case study: /docs/evidence/governed-agent-workload-case-study.html
-- Reference acceptance receipt: /docs/evidence/substrate-validation-receipt.html
-- Boundary receipt #1, inner sandbox: /docs/evidence/boundary-receipt-01-inner-sandbox.html
-- Boundary receipt #2, inference boundary: /docs/evidence/boundary-receipt-02-inference-boundary.html
+## Pages
 
-Reading paths:
-- Reviewer path: home, governed workload case study, verification model, then architecture overview.
-- Short architecture answer: 00-overview, then verification.
-- Runtime isolation answer: home, 00-overview, boundary receipt #1, boundary receipt #2, then threat model.
-- Reference lab answer: 01-isolation-substrate, 03-gateway-runtime-layout, and the reference acceptance receipt.
-- Release and rollback answer: 02-promotion-control-plane, then verification.
-- Security posture answer: security methodology, threat model, production governance.
-
-Citation guidance:
-- Cite the public site URLs above for rendered documentation.
-- Cite the GitHub repository for source files and scripts.
-- Do not infer live deployment details from this public reference. Use only statements present in the public docs.
+- [Start Here](https://agent-vm.sabe.dev/docs/index.html)
+- [Adoption Guide](https://agent-vm.sabe.dev/docs/adoption-guide.html)
+- [Fictional Worked Example](https://agent-vm.sabe.dev/docs/worked-example.html)
+- [Verification Model](https://agent-vm.sabe.dev/docs/verification.html)
+- [Implementation Experience](https://agent-vm.sabe.dev/docs/evidence/governed-agent-workload-case-study.html)
+- [Architecture and Tool Mapping](https://agent-vm.sabe.dev/docs/architecture/00-overview.html)
+- [Historical Inner Sandbox Observation](https://agent-vm.sabe.dev/docs/evidence/boundary-receipt-01-inner-sandbox.html)
+- [Historical Inference Observation](https://agent-vm.sabe.dev/docs/evidence/boundary-receipt-02-inference-boundary.html)
+- [Historical Compatibility Lesson](https://agent-vm.sabe.dev/docs/decisions/0003-pinned-compatibility-contract.html)
+- [Threat Model](https://agent-vm.sabe.dev/docs/threat-model.html)
+- [Security Methodology](https://agent-vm.sabe.dev/docs/security-methodology.html)
+- [Evidence Model](https://agent-vm.sabe.dev/docs/evidence-model.html)
+- [Public / Private Boundary](https://agent-vm.sabe.dev/docs/public-private-boundary.html)
+- [Declassification Checklist](https://agent-vm.sabe.dev/docs/declassification-checklist.html)
+- [Local Review Quickstart](https://agent-vm.sabe.dev/docs/operations/operator-quickstart.html)
+- [Policy and Promotion Pattern](https://agent-vm.sabe.dev/docs/architecture/02-promotion-control-plane.html)
+- [Governance and Claim Discipline](https://agent-vm.sabe.dev/docs/architecture/04-production-governance.html)
+- [Optional Preview Access Pattern](https://agent-vm.sabe.dev/docs/architecture/05-secure-gated-agent-preview-access.html)
+- [Historical Isolation Design](https://agent-vm.sabe.dev/docs/architecture/01-isolation-substrate.html)
+- [Historical Gateway Design](https://agent-vm.sabe.dev/docs/architecture/03-gateway-runtime-layout.html)
+- [Illustrative Historical Receipt](https://agent-vm.sabe.dev/docs/evidence/substrate-validation-receipt.html)
+- [Historical Nested Virtualization Decision](https://agent-vm.sabe.dev/docs/decisions/0001-nested-virt-substrate.html)
+- [Historical Isolation Tiers](https://agent-vm.sabe.dev/docs/decisions/0002-isolation-tiers.html)
+- [Historical Immutable Release Pattern](https://agent-vm.sabe.dev/docs/reference-workloads/archetype-a-immutable-release-agent.html)
+- [Historical Package Install Pattern](https://agent-vm.sabe.dev/docs/reference-workloads/archetype-b-package-install-agent.html)

@@ -1,24 +1,21 @@
 # ADR 0001 — Nested-virtualization substrate with microVM sandboxing
 
 ## Status
-Accepted for the reference acceptance suite. Superseded as the current public Agent VM runtime story by
-the OpenShell/Hermes, rootless Podman, managed-provider-boundary case study in
-[`../architecture/00-overview.md`](../architecture/00-overview.md).
+Historical acceptance-design decision; its runnable VM/microVM fixture is retired. It is not the
+current operator-reported runtime design. See [overview](../architecture/00-overview.md).
 
 ## Context
-The reference acceptance suite hosts AI-agent fixtures that execute tool calls under model control and may be misdirected by
+The former fictional acceptance design considered AI-agent fixtures that might be misdirected by
 untrusted input. Shared-kernel containers alone are a weak boundary for an agent job that might be
 compromised or coerced at runtime.
 
 ## Decision
-For the reference fixture, run workloads inside a golden VM defined as code (KVM), and run higher-risk **Tier-2** jobs in
-**Kata microVMs** (via containerd `io.containerd.kata.v2`) rather than plain containers — a real
-kernel boundary per job — with default-deny egress, a hard timeout, and verified teardown. This
-requires **nested virtualization**, validated by a boot smoke test before anything depends on it.
+The historical proposal placed a fictional workload inside a golden KVM VM and higher-risk jobs in
+Kata microVMs with denied egress, timeout, and teardown checks. Nested virtualization would require
+a boot test before reliance on that design; no such current-runtime test is claimed here.
 
 ## Consequences
-- Strong isolation for untrusted agent jobs: a compromised job is bounded by a microVM, not a shared
-  kernel.
-- Requires hardware virtualization (`vmx`/`svm`) exposed into the VM and `/dev/kvm` access.
-- Heavier than containers, but bounded by tiering — only Tier-2 pays the microVM cost; Tier-1 stays on
-  reconciled, signed containers.
+- A separate kernel per proposed job was a design objective, not a current measured result.
+- Hardware virtualization and `/dev/kvm` would be prerequisites for that retired fixture.
+- The current operator report instead describes a generic host, operator-core VM, logical realm
+  grouping, and individual agent sandboxes. It does not establish outer containment or realm isolation.

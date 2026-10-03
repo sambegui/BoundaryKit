@@ -1,24 +1,13 @@
-# Archetype A - reference immutable-release agent
+# Archetype A - historical immutable-release agent design
 
-This is a reference acceptance-suite workload, not the current public Agent VM runtime story. It
-models a Python application versioned by **git commit** and deployed as an **immutable release**
-selected by a `current` symlink.
+> **Status:** Fictional historical acceptance-design lesson, not a runnable workload or current
+> architecture. The legacy promotion commands and per-profile gateway files were retired.
 
-## Shape
+This archetype contrasted an exact-commit Python release selected by a `current` symlink with a
+package-version release in [Archetype B](archetype-b-package-install-agent.md). Its lesson was to
+record source identity, capture the previous target before promotion, re-derive running state, and
+exercise rollback. The symlink and gateway-profile layout was an application-level design, not a
+security isolation proof. No command in this page should be used as a live deployment runbook.
 
-- Source: a git repository; a release is an exact commit.
-- Runtime selection: `/srv/demo-agent/current -> /srv/demo-agent/releases/<sha>-<label>`.
-- Services: `agentd.service` runs the orchestrator; additional surfaces run as gateway profiles —
-  `agent-gateway@core` (`cli` mode), `agent-gateway@mcp` (`script` mode).
-
-## How the platform hosts it
-
-- **Promote** an exact commit:
-  `control-plane/promote-agent --sha <sha> --label <l> --worktree <p>` → `git archive` ship →
-	  `.release.json` provenance -> atomic symlink flip -> restart -> verify (active, symlink, source SHA).
-- **Status / drift:** `control-plane/status-agent` re-derives the live source SHA (3-tier) and flags
-  drift against the recorded truth.
-- **Rollback:** `control-plane/rollback-agent --to <prev-release>` (the previous `current` target is
-  recorded before every promote).
-- **Multi-profile:** per-profile `current` symlinks give each surface its own runtime version, so a
-  smoke profile can run a test build while the core profile stays stable.
+The current operator-reported narrative instead groups individual OpenShell agent sandboxes in realms
+under an operator-core VM. Realms group workloads; no inter-realm isolation measurement is implied.

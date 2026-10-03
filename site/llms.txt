@@ -1,33 +1,37 @@
 # BoundaryKit LLM guide
 
-BoundaryKit Agent VM is a public security case study for governing untrusted AI-agent workloads with explicit policy boundaries, an OpenShell sandbox running Hermes Agent, rootless Podman runtime posture, a managed provider boundary, NUC-class hardware context, and evidence-backed validation. Treat the public docs as a sanitized public case study plus reference acceptance suite, not as a live deployment map or turnkey managed platform claim.
+BoundaryKit is a vendor-neutral, documentation-first adoption framework for governing untrusted, tool-wielding agent workloads. Start with the adoption guide and its fully fictional worked example: identify trust boundaries, select tools and sandbox controls, group workloads without assuming group isolation, represent approved configuration as code, and require observed recovery and promotion evidence. No particular runtime, provider, or deployment technology is required.
+
+BoundaryKit draws on an operator-confirmed running local implementation: a generic host → operator-core VM → logical workload groups → individual OpenShell agent sandboxes, with Ansible configuration as code. This is operational experience, not a hypothetical deployment or a mandatory stack. “Realm” denotes an operator logical grouping, not an asserted OpenShell object or automatic isolation boundary. The separate fictional worked example's NOT RUN labels apply to its unexecuted probes and recovery drill, not to the real system's operational status. Historical receipts #1 and #2 describe earlier scoped tests; current security and recovery results require their own evidence. Older lab materials remain non-runnable design lessons.
 
 Start here:
+- Adoption guide (primary): /docs/adoption-guide.html
+- Fictional worked example (primary): /docs/worked-example.html
 - Home: /
 - Documentation index: /docs/index.html
 - Architecture overview: /docs/architecture/00-overview.html
-- Reference acceptance substrate: /docs/architecture/01-isolation-substrate.html
-- Promotion control plane: /docs/architecture/02-promotion-control-plane.html
-- Reference gateway fixture: /docs/architecture/03-gateway-runtime-layout.html
+- Historical substrate design lesson (non-runnable): /docs/architecture/01-isolation-substrate.html
+- Historical promotion design lesson (non-runnable): /docs/architecture/02-promotion-control-plane.html
+- Historical gateway design lesson (non-runnable): /docs/architecture/03-gateway-runtime-layout.html
 - Governance and claim discipline: /docs/architecture/04-production-governance.html
 - Gated preview access: /docs/architecture/05-secure-gated-agent-preview-access.html
 - Verification model: /docs/verification.html
 - Security methodology: /docs/security-methodology.html
 - Threat model: /docs/threat-model.html
 - Governed workload case study: /docs/evidence/governed-agent-workload-case-study.html
-- Reference acceptance receipt: /docs/evidence/substrate-validation-receipt.html
-- Boundary receipt #1, inner sandbox: /docs/evidence/boundary-receipt-01-inner-sandbox.html
-- Boundary receipt #2, inference boundary: /docs/evidence/boundary-receipt-02-inference-boundary.html
+- Illustrative historical substrate receipt (not measured): /docs/evidence/substrate-validation-receipt.html
+- Historical scoped boundary receipt #1, inner sandbox: /docs/evidence/boundary-receipt-01-inner-sandbox.html
+- Historical scoped boundary receipt #2, inference boundary: /docs/evidence/boundary-receipt-02-inference-boundary.html
 
 Reading paths:
-- Reviewer path: home, governed workload case study, verification model, then architecture overview.
-- Short architecture answer: 00-overview, then verification.
-- Runtime isolation answer: home, 00-overview, boundary receipt #1, boundary receipt #2, then threat model.
-- Reference lab answer: 01-isolation-substrate, 03-gateway-runtime-layout, and the reference acceptance receipt.
-- Release and rollback answer: 02-promotion-control-plane, then verification.
+- Adopter path: adoption guide, fictional worked example, verification model, then architecture overview.
+- Reviewer path: adoption guide, worked example, governed workload case study, then verification model.
+- Architecture answer: 00-overview, then verification for claim scope; the reported OpenShell setup is one example.
+- Historical boundary-evidence answer: boundary receipts #1 and #2, then threat model; these do not prove current cross-realm isolation or recovery.
+- Historical design answer: 01-isolation-substrate, 02-promotion-control-plane, and 03-gateway-runtime-layout. These are non-runnable lessons.
 - Security posture answer: security methodology, threat model, production governance.
 
 Citation guidance:
 - Cite the public site URLs above for rendered documentation.
-- Cite the GitHub repository for source files and scripts.
-- Do not infer live deployment details from this public reference. Use only statements present in the public docs.
+- Cite the GitHub repository for source files.
+- Do not infer live deployment details, recovery proof, or independently measured realm isolation from this public reference. Use only statements present in the public docs.

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Governance decides what an agent workload is allowed to do and what evidence is required before a claim gets stronger. The current public case study does not claim a managed...">
-  <title>04 - Governance and claim discipline · BoundaryKit specs</title>
+  <meta name="description" content="Governance decides what an untrusted agent workload may do and what evidence supports a claim. The reported host → operator-core VM → logical realms → agent sandboxes structure...">
+  <title>04 - Governance and claim discipline · BoundaryKit framework</title>
   <style>
     :root {
       color-scheme: dark;
@@ -20,6 +20,14 @@
       --font-body: "SF Pro Text", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
       --font-mono: "SFMono-Regular", "Cascadia Code", "Liberation Mono", ui-monospace, monospace;
     }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { overflow-wrap: anywhere; }
+    main, .container, .nav-prev, .nav-next { min-width: 0; }
+    main img { display: block; max-width: 100%; height: auto; margin: 1.5rem auto; }
+    .table-scroll { max-width: 100%; overflow-x: auto; margin: 2rem 0; }
+    .table-scroll table { min-width: 32rem; margin: 0; }
+    pre { max-width: 100%; }
+    pre code { overflow-wrap: normal; }
 
     body {
       background-color: var(--ink);
@@ -43,6 +51,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
       padding: 0.7rem 1.4rem;
       border: 1px solid rgba(142, 246, 255, 0.18);
       border-radius: 999px;
@@ -283,20 +293,20 @@
 <body>
   <div class="container">
     <header class="site-header">
-      <a class="back-link" href="../../index.html">← Back to Console</a>
+      <a class="back-link" href="../../index.html">← Framework home</a>
       <div class="top-nav-group">
-        <a href="../../docs/architecture/03-gateway-runtime-layout.html" class="top-nav-link" title="03 — Reference Gateway Fixture">← Prev</a>
+        <a href="../../docs/architecture/02-promotion-control-plane.html" class="top-nav-link" title="Policy and Promotion Pattern">← Prev</a>
         <span class="top-nav-separator">|</span>
-        <a href="../../docs/architecture/05-secure-gated-agent-preview-access.html" class="top-nav-link" title="05 — Gated Preview Access">Next →</a>
+        <a href="../../docs/architecture/05-secure-gated-agent-preview-access.html" class="top-nav-link" title="Optional Preview Access Pattern">Next →</a>
       </div>
     </header>
     <main>
       <h1 id="04-governance-and-claim-discipline">04 - Governance and claim discipline</h1>
-<p>Governance decides what an agent workload is allowed to do and what evidence is required before a
-claim gets stronger. The current public case study does not claim a managed production platform; it
-shows how policy, sandboxing, provider boundaries, receipts, and rollback expectations fit together.</p>
+<p>Governance decides what an untrusted agent workload may do and what evidence supports a claim.
+The reported host → operator-core VM → logical realms → agent sandboxes structure is an architecture
+narrative, not proof that realms isolate workloads or recovery succeeded.</p>
 <h2 id="risk-tiers">Risk tiers</h2>
-<table>
+<div class="table-scroll" role="region" aria-label="Data table; scroll horizontally if needed" tabindex="0"><table>
 <thead>
 <tr>
 <th>Tier</th>
@@ -336,20 +346,15 @@ shows how policy, sandboxing, provider boundaries, receipts, and rollback expect
 <td>compliance review, retention policy, dedicated environment</td>
 </tr>
 </tbody>
-</table>
-<p>The public Agent VM material currently stays below production-ready claims. It can show measured
-boundaries and architecture discipline without claiming that a real workload passed every canary gate.</p>
+</table></div>
+<p>The public material remains below production-ready claims. Historical scoped observations and
+fictional acceptance examples must not be treated as current canary results.</p>
 <h2 id="current-governance-overlay">Current governance overlay</h2>
-<pre><code class="language-mermaid">flowchart TB
-    RQ[&quot;untrusted request / content&quot;]
-    POL[&quot;policy gate&lt;br/&gt;allowlists · review · dry-run&quot;]
-    SBX[&quot;sandbox boundary&lt;br/&gt;OpenShell + Hermes Agent&quot;]
-    PROV[&quot;provider boundary&lt;br/&gt;secrets outside sandbox&quot;]
-    EVD[&quot;evidence receipts&lt;br/&gt;measured vs pending&quot;]
-    REC[&quot;recovery discipline&lt;br/&gt;rollback expected before promotion&quot;]
-
-    RQ --&gt; POL --&gt; SBX --&gt; PROV --&gt; EVD --&gt; REC
-</code></pre>
+<p><img alt="One adoption shape: host, operator-core VM, logical workload groups, and individual agent sandboxes with configuration as code." src="../../assets/trust-boundary.svg" /></p>
+<p>Policy review and configuration management govern changes to this example hierarchy. The sandbox
+is the intended execution boundary; grouping labels do not enforce it. Apply the same acceptance
+checks with other isolation tools or configuration systems. Keep evidence tied to the boundary
+and version actually tested rather than transferring historical observations to a new deployment.</p>
 <h2 id="tool-and-data-gates">Tool and data gates</h2>
 <p>For agents that expose tools, the tool surface is the attack surface:</p>
 <ul>
@@ -361,14 +366,10 @@ boundaries and architecture discipline without claiming that a real workload pas
 <li>sensitive writes require human approval and audit evidence.</li>
 </ul>
 <h2 id="secrets-and-provider-boundaries">Secrets and provider boundaries</h2>
-<p>Public examples use secret references, not values. A useful public provider-boundary receipt should
-show:</p>
-<ul>
-<li>the sandbox sees a placeholder or reference, not a raw provider credential;</li>
-<li>the provider path resolves outside the sandbox;</li>
-<li>a broken or misrouted provider path fails closed;</li>
-<li>logs, images, manifests, and receipts do not contain raw token material.</li>
-</ul>
+<p>A complete future provider-boundary receipt would need to demonstrate a successful governed
+request with credential resolution at the mediating boundary, as well as absence in the sandbox,
+fail-closed routing, and non-disclosure in logs or artifacts. The historical receipt here only
+supports placeholder configuration/environment observations and one failed misroute.</p>
 <h2 id="egress-and-exfiltration">Egress and exfiltration</h2>
 <p>Default-deny egress is a control objective, not a slogan. A public boundary receipt should name the
 boundary under test and include denied crossing attempts such as:</p>
@@ -382,7 +383,7 @@ boundary under test and include denied crossing attempts such as:</p>
 </ul>
 <h2 id="progressive-evidence">Progressive evidence</h2>
 <p>Use these terms precisely:</p>
-<table>
+<div class="table-scroll" role="region" aria-label="Data table; scroll horizontally if needed" tabindex="0"><table>
 <thead>
 <tr>
 <th>Term</th>
@@ -399,19 +400,15 @@ boundary under test and include denied crossing attempts such as:</p>
 <td>public repo checks ran locally or in CI</td>
 </tr>
 <tr>
-<td><strong>Reference-lab validated</strong></td>
-<td>a fictional/generic lab fixture ran the acceptance suite</td>
-</tr>
-<tr>
-<td><strong>Boundary-measured</strong></td>
-<td>one named boundary refused a defined negative-test matrix</td>
+<td><strong>Historical boundary observation</strong></td>
+<td>reported negative probes at one named boundary, without current-version or current-runtime claims</td>
 </tr>
 <tr>
 <td><strong>Production-ready</strong></td>
 <td>a real workload produced canary, auth, egress, audit, rollback, and SLO evidence</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="public-non-claims">Public non-claims</h2>
 <p>The public docs must not imply:</p>
 <ul>
@@ -426,9 +423,18 @@ boundary under test and include denied crossing attempts such as:</p>
 say it is pending; if a command was not run, say it was not run; if evidence is private, publish only a
 newly written sanitized summary with fictional values.</p>
     </main>
-
+    <nav class="pagination-nav" aria-label="Documentation pages">
+      <a href="../../docs/architecture/02-promotion-control-plane.html" class="nav-prev">
+        <span class="nav-label">← Previous page</span>
+        <span class="nav-title">Policy and Promotion Pattern</span>
+      </a>
+      <a href="../../docs/architecture/05-secure-gated-agent-preview-access.html" class="nav-next">
+        <span class="nav-label">Next page →</span>
+        <span class="nav-title">Optional Preview Access Pattern</span>
+      </a>
+    </nav>
     <footer>
-      BoundaryKit security substrate · open-source verification receipt
+      BoundaryKit adoption framework · worked example, evidence, and historical lessons
     </footer>
   </div>
 </body>

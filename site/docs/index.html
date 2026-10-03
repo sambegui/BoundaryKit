@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Start here if you are reading BoundaryKit as a public case study. All examples are illustrative unless a page explicitly says it is a sanitized public evidence summary.">
-  <title>Documentation Index · BoundaryKit specs</title>
+  <meta name="description" content="BoundaryKit is a documentation-first, vendor-neutral framework informed by a running local implementation of untrusted, tool-wielding agents. The case study describes that...">
+  <title>Documentation index · BoundaryKit framework</title>
   <style>
     :root {
       color-scheme: dark;
@@ -20,6 +20,14 @@
       --font-body: "SF Pro Text", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
       --font-mono: "SFMono-Regular", "Cascadia Code", "Liberation Mono", ui-monospace, monospace;
     }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { overflow-wrap: anywhere; }
+    main, .container, .nav-prev, .nav-next { min-width: 0; }
+    main img { display: block; max-width: 100%; height: auto; margin: 1.5rem auto; }
+    .table-scroll { max-width: 100%; overflow-x: auto; margin: 2rem 0; }
+    .table-scroll table { min-width: 32rem; margin: 0; }
+    pre { max-width: 100%; }
+    pre code { overflow-wrap: normal; }
 
     body {
       background-color: var(--ink);
@@ -43,6 +51,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
       padding: 0.7rem 1.4rem;
       border: 1px solid rgba(142, 246, 255, 0.18);
       border-radius: 999px;
@@ -283,80 +293,58 @@
 <body>
   <div class="container">
     <header class="site-header">
-      <a class="back-link" href="../index.html">← Back to Console</a>
+      <a class="back-link" href="../index.html">← Framework home</a>
       <div class="top-nav-group">
         <span class="top-nav-link disabled">← Prev</span>
         <span class="top-nav-separator">|</span>
-        <a href="../docs/architecture/00-overview.html" class="top-nav-link" title="00 — Overview">Next →</a>
+        <a href="../docs/adoption-guide.html" class="top-nav-link" title="Adoption Guide">Next →</a>
       </div>
     </header>
     <main>
-      <h1 id="documentation-index">Documentation Index</h1>
-<p>Start here if you are reading <code>BoundaryKit</code> as a public case study. All examples are illustrative
-unless a page explicitly says it is a sanitized public evidence summary.</p>
-<p>BoundaryKit Agent VM is a public security case study for governing untrusted AI-agent workloads with
-explicit policy boundaries, rootless runtime isolation, managed provider-boundary controls, rollback
-discipline, and evidence-backed validation.</p>
-<p>The current public architecture centers this chain:</p>
-<pre><code class="language-text">public input / operator intent
-  -&gt; policy and promotion boundary
-  -&gt; OpenShell sandbox running Hermes Agent
-  -&gt; rootless Podman runtime posture + managed provider boundary
-  -&gt; NUC-class VM substrate
-  -&gt; evidence receipts and recovery discipline
-</code></pre>
-<p>Public diagrams are abstract reference models, not live deployment maps. They intentionally omit
-hostnames, IP addresses, VM names, ports, routes, service names, key names, mount paths, incidents,
-and recovery paths.</p>
-<h2 id="current-public-case-study">Current Public Case Study</h2>
+      <h1 id="documentation-index">Documentation index</h1>
+<p>BoundaryKit is a documentation-first, vendor-neutral framework informed by a running local implementation of untrusted, tool-wielding agents. The case study describes that operational experience; the fictional worked example teaches the method without publishing private configuration. OpenShell and Ansible are used locally, but are not prerequisites for adopters.</p>
+<h2 id="main-reading-path">Main reading path</h2>
+<ol>
+<li><a href="adoption-guide.html">Adoption guide</a> — five stages, each with inputs, steps, a named output, and deterministic design/runtime gates.</li>
+<li><a href="worked-example.html">Worked fictional example</a> — a filled teaching packet; <strong>NOT RUN</strong> applies to its example probes, not to the running local implementation.</li>
+<li><a href="architecture/00-overview.html">Architecture overview</a> — trust boundaries, logical grouping versus enforced isolation, and the operational implementation example.</li>
+<li><a href="evidence/governed-agent-workload-case-study.html">Governed workload case study</a> — experience from the running local setup, its controls, and evidence scope.</li>
+</ol>
+<h2 id="apply-and-review-the-claims">Apply and review the claims</h2>
 <ul>
-<li><a href="architecture/00-overview.html">Overview</a> - current public architecture, threat assumptions, and
-  non-claims.</li>
-<li><a href="verification.html">Verification model</a> - vocabulary for static, reference-lab, boundary-measured,
-  and production-ready claims.</li>
-<li><a href="evidence/boundary-receipt-01-inner-sandbox.html">Boundary receipt #1</a> - measured inner sandbox
-  boundary.</li>
-<li><a href="evidence/boundary-receipt-02-inference-boundary.html">Boundary receipt #2</a> - managed inference
-  credential boundary.</li>
-<li><a href="evidence/governed-agent-workload-case-study.html">Governed workload case study</a> - public walkthrough
-  for treating an OpenShell/Hermes-style workload as untrusted.</li>
+<li><a href="verification.html">Verification model</a> — distinguish narrative, static checks, fictional examples, historical scoped observations, and production evidence.</li>
+<li><a href="threat-model.html">Threat model</a> and <a href="security-methodology.html">security methodology</a> — assets, attacker paths, and control assumptions.</li>
+<li><a href="architecture/04-production-governance.html">Governance and claim discipline</a> — tiers, canaries, tool and provider objectives, and promotion gates.</li>
+<li><a href="architecture/02-promotion-control-plane.html">Promotion control plane</a> — dry-run/review and rollback design.</li>
+<li><a href="architecture/05-secure-gated-agent-preview-access.html">Gated preview access</a> — temporary access pattern; separate authorization required.</li>
+<li><a href="operations/operator-quickstart.html">Public reader quickstart</a> — safe static documentation checks, not runtime acceptance.</li>
 </ul>
-<h2 id="architecture-and-governance">Architecture And Governance</h2>
+<h2 id="historical-evidence-and-design-appendices">Historical evidence and design appendices</h2>
+<p>These pages support particular earlier claims or preserve retired acceptance-design lessons. They are neither a required stack nor maintained runnable fixtures; transfer no result to a new workload without a matching test.</p>
 <ul>
-<li><a href="architecture/02-promotion-control-plane.html">Promotion control plane</a> - dry-run-first promotion,
-  rollback, and state-as-truth discipline at a public control-objective level.</li>
-<li><a href="architecture/04-production-governance.html">Governance and claim discipline</a> - risk tiers, tool allowlists,
-  canaries, audit, rollback, and evidence requirements.</li>
-<li><a href="architecture/05-secure-gated-agent-preview-access.html">Gated preview access</a> - temporary, revocable
-  preview exposure pattern.</li>
-<li><a href="security-methodology.html">Security methodology</a> - public-safe methodology and operating principles.</li>
-<li><a href="threat-model.html">Threat model</a> - assets, actors, trust boundaries, controls, limitations, and
-  invariants.</li>
+<li><a href="evidence/boundary-receipt-01-inner-sandbox.html">Boundary receipt #1</a> — historical scoped inner-sandbox refusals, not current runtime or grouping isolation.</li>
+<li><a href="evidence/boundary-receipt-02-inference-boundary.html">Boundary receipt #2</a> — historical placeholder configuration and one stopped misroute, not successful credential mediation.</li>
+<li><a href="architecture/01-isolation-substrate.html">Historical isolation substrate</a> — golden VM, signed-image, and microVM acceptance concepts.</li>
+<li><a href="architecture/03-gateway-runtime-layout.html">Historical gateway runtime layout</a> — legacy per-profile gateway design, not a mapping to the operator's logical groupings.</li>
+<li><a href="evidence/substrate-validation-receipt.html">Illustrative acceptance receipt</a> — fictional PASS examples, not measurements.</li>
 </ul>
-<h2 id="reference-acceptance-suite">Reference Acceptance Suite</h2>
-<p>These pages are retained as generic, fictional lab fixtures. They are useful for understanding older
-or portable acceptance checks, but they are not the current public runtime architecture for the
-public case study.</p>
-<ul>
-<li><a href="architecture/01-isolation-substrate.html">Reference isolation substrate</a> - golden VM, signed-image,
-  and microVM acceptance concepts.</li>
-<li><a href="architecture/03-gateway-runtime-layout.html">Reference gateway runtime layout</a> - legacy per-profile
-  gateway fixture.</li>
-<li><a href="evidence/substrate-validation-receipt.html">Reference acceptance receipt</a> - sanitized receipt for the
-  reference acceptance suite.</li>
-</ul>
-<h2 id="publication-boundary">Publication Boundary</h2>
+<h2 id="publicprivate-boundary">Public/private boundary</h2>
 <ul>
 <li><a href="evidence-model.html">Evidence model</a></li>
 <li><a href="public-private-boundary.html">Public/private boundary</a></li>
 <li><a href="declassification-checklist.html">Declassification checklist</a></li>
 </ul>
-<p>Nothing in these docs should be read as live deployment topology, a managed service claim, customer
-evidence, or production-readiness proof.</p>
+<p>The operator confirms that the local OpenShell implementation is running, with Ansible configuration as code supporting its workflows. The public account, recorded 2026-10-03, describes that experience without disclosing private topology or operational identifiers. Operation, a specific boundary test, and a measured recovery drill are different facts; each test claim stays tied to its own evidence. The fictional walkthrough does not describe the status of the real implementation. No managed service, client validation, or production certification is claimed.</p>
     </main>
-
+    <nav class="pagination-nav" aria-label="Documentation pages">
+      <div></div>
+      <a href="../docs/adoption-guide.html" class="nav-next">
+        <span class="nav-label">Next page →</span>
+        <span class="nav-title">Adoption Guide</span>
+      </a>
+    </nav>
     <footer>
-      BoundaryKit security substrate · open-source verification receipt
+      BoundaryKit adoption framework · worked example, evidence, and historical lessons
     </footer>
   </div>
 </body>

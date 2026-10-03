@@ -1,23 +1,22 @@
 # ADR 0002 — Workload tiers and risk tiers
 
 ## Status
-Accepted for reference acceptance-suite vocabulary. The current public Agent VM case study uses
-OpenShell/Hermes, rootless Podman, managed provider boundary, NUC-class substrate, and receipt language
-as the primary public architecture.
+Historical acceptance-design vocabulary; the runnable fixture is retired. The operator-reported
+architecture now describes a generic host, operator-core VM, logical realms grouping workloads,
+and individual agent sandboxes. Realm grouping is not an independently proven isolation boundary.
 
 ## Context
-Not every reference-lab workload needs the same controls. Over-controlling the lab wastes effort;
-under-controlling a production, client-facing, or money-touching workload is dangerous.
+Historically, proposed lab workloads varied in risk. Over-controlling fictional lab work wasted
+effort; under-controlling production or sensitive workloads would be dangerous.
 
 ## Decision
 Separate **runtime tiers** (where a workload runs) from **risk tiers** (what controls it must carry):
 
-- **Runtime:** Tier-0 lab (process), Tier-1 long-running service (signed, digest-pinned, reconciled),
-  Tier-2 ephemeral job (microVM, default-deny egress, verified teardown).
-- **Risk:** L0–L5, with controls escalating by autonomy / external access / data sensitivity / blast
-  radius. A workload may not deploy with controls below its risk tier.
+- **Historical proposed runtime tiers:** process lab, reconciled long-running service, and ephemeral
+  microVM job with denied egress and verified teardown. These are not current implementation claims.
+- **Risk tiers:** L0–L5, escalating controls by autonomy, data sensitivity, and blast radius.
 
 ## Consequences
-- Clear, auditable promotion gates from lab to production.
-- New agents are *classified* into a tier, not special-cased.
-- Governance scales with capability instead of being all-or-nothing.
+- Risk classification and runtime isolation are distinct concerns.
+- Promotion gates require observed evidence, not fictional acceptance outcomes.
+- No production or inter-realm proof follows from this historical tier taxonomy.

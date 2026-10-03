@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="The promotion boundary is the public control pattern that sits between operator intent and agent execution. It is not a live deployment runbook. Its job is to make mutation...">
-  <title>02 - Policy and promotion boundary · BoundaryKit specs</title>
+  <title>02 - Policy and promotion boundary · BoundaryKit framework</title>
   <style>
     :root {
       color-scheme: dark;
@@ -20,6 +20,14 @@
       --font-body: "SF Pro Text", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
       --font-mono: "SFMono-Regular", "Cascadia Code", "Liberation Mono", ui-monospace, monospace;
     }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { overflow-wrap: anywhere; }
+    main, .container, .nav-prev, .nav-next { min-width: 0; }
+    main img { display: block; max-width: 100%; height: auto; margin: 1.5rem auto; }
+    .table-scroll { max-width: 100%; overflow-x: auto; margin: 2rem 0; }
+    .table-scroll table { min-width: 32rem; margin: 0; }
+    pre { max-width: 100%; }
+    pre code { overflow-wrap: normal; }
 
     body {
       background-color: var(--ink);
@@ -43,6 +51,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
       padding: 0.7rem 1.4rem;
       border: 1px solid rgba(142, 246, 255, 0.18);
       border-radius: 999px;
@@ -283,11 +293,11 @@
 <body>
   <div class="container">
     <header class="site-header">
-      <a class="back-link" href="../../index.html">← Back to Console</a>
+      <a class="back-link" href="../../index.html">← Framework home</a>
       <div class="top-nav-group">
-        <a href="../../docs/architecture/01-isolation-substrate.html" class="top-nav-link" title="01 — Reference Acceptance Substrate">← Prev</a>
+        <a href="../../docs/operations/operator-quickstart.html" class="top-nav-link" title="Local Review Quickstart">← Prev</a>
         <span class="top-nav-separator">|</span>
-        <a href="../../docs/architecture/03-gateway-runtime-layout.html" class="top-nav-link" title="03 — Reference Gateway Fixture">Next →</a>
+        <a href="../../docs/architecture/04-production-governance.html" class="top-nav-link" title="Governance and Claim Discipline">Next →</a>
       </div>
     </header>
     <main>
@@ -306,62 +316,22 @@ and tied to evidence before stronger claims are made.</p>
 <li><strong>Fail closed:</strong> missing policy, unknown tools, broken provider routing, or failed verification stops
   the claim from advancing.</li>
 </ul>
-<pre><code class="language-mermaid">flowchart TB
-    INTENT[&quot;operator intent&quot;]
-    PLAN[&quot;dry-run plan&quot;]
-    REVIEW{&quot;reviewed?&quot;}
-    APPLY[&quot;apply controlled change&quot;]
-    VERIFY[&quot;verify runtime boundary&quot;]
-    RECEIPT[&quot;receipt + rollback target&quot;]
-    STOP[&quot;stop / revise&quot;]
-
-    INTENT --&gt; PLAN --&gt; REVIEW
-    REVIEW --&gt;|&quot;yes&quot;| APPLY --&gt; VERIFY --&gt; RECEIPT
-    REVIEW --&gt;|&quot;no&quot;| STOP
-    VERIFY --&gt;|&quot;fails&quot;| STOP
-</code></pre>
+<p><img alt="Controlled change: intent, dry-run and rollback target, review, apply, verification, then a scoped receipt; rejected or failed stages stop promotion." src="../../assets/policy-promotion.svg" /></p>
+<p>Read the flow as approval before mutation and observation before success. A failed verification
+stops promotion and invokes the previously reviewed recovery decision; it must not produce a
+success receipt simply because the workload process started.</p>
 <h2 id="public-case-study-usage">Public case-study usage</h2>
-<p>In the current Agent VM story, the promotion boundary is expressed as:</p>
-<ul>
-<li>policy gates before an OpenShell/Hermes workload is treated as approved;</li>
-<li>rootless runtime posture and sandbox checks before stronger claims;</li>
-<li>managed provider routing that fails closed when misconfigured;</li>
-<li>public receipts that separate measured boundaries from pending boundaries;</li>
-<li>rollback/recovery expectations before production-readiness language.</li>
-</ul>
+<p>One reported implementation places operator-controlled policy above an operator-core VM, with
+logical realms grouping workloads and OpenShell sandboxes providing the intended execution
+boundary. Here “realm” is an operator grouping label, not an asserted OpenShell object. Ansible
+configuration as code is one choice for repeatable configuration and recovery workflows; neither
+tool is required by the framework, and configuration alone does not prove successful recovery.</p>
 <p>The public docs intentionally avoid live hostnames, release paths, VM names, SSH aliases, key names,
 service names, and incident-specific recovery details.</p>
-<h2 id="reference-acceptance-suite-usage">Reference acceptance-suite usage</h2>
-<p>The older reference acceptance suite contains host-side scripts that demonstrate the same ideas with
-fictional lab values. Those scripts are useful for static review and local lab experimentation, but
-they are not evidence that a private deployment was validated.</p>
-<p>Examples of public-safe concepts those scripts demonstrate:</p>
-<table>
-<thead>
-<tr>
-<th>Concept</th>
-<th>Public-safe meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>--apply</code> gate</td>
-<td>default is review-only until a human chooses mutation</td>
-</tr>
-<tr>
-<td>release identifier</td>
-<td>a promoted artifact is named precisely</td>
-</tr>
-<tr>
-<td>status check</td>
-<td>current state is re-derived rather than assumed</td>
-</tr>
-<tr>
-<td>rollback command</td>
-<td>recovery is part of the promotion contract</td>
-</tr>
-</tbody>
-</table>
+<h2 id="historical-acceptance-design-lessons">Historical acceptance-design lessons</h2>
+<p>Retired host-side scripts illustrated default-review mutation, exact release identity, state
+re-derivation, and rollback targeting with fictional values. They are no longer runnable or maintained
+as a public lab. This history does not validate a private deployment.</p>
 <h2 id="evidence-expected-before-stronger-claims">Evidence expected before stronger claims</h2>
 <p>A promotion or policy-change receipt should name:</p>
 <ul>
@@ -373,9 +343,18 @@ they are not evidence that a private deployment was validated.</p>
 </ul>
 <p>Without that evidence, the public wording should stay at design or static-validation level.</p>
     </main>
-
+    <nav class="pagination-nav" aria-label="Documentation pages">
+      <a href="../../docs/operations/operator-quickstart.html" class="nav-prev">
+        <span class="nav-label">← Previous page</span>
+        <span class="nav-title">Local Review Quickstart</span>
+      </a>
+      <a href="../../docs/architecture/04-production-governance.html" class="nav-next">
+        <span class="nav-label">Next page →</span>
+        <span class="nav-title">Governance and Claim Discipline</span>
+      </a>
+    </nav>
     <footer>
-      BoundaryKit security substrate · open-source verification receipt
+      BoundaryKit adoption framework · worked example, evidence, and historical lessons
     </footer>
   </div>
 </body>

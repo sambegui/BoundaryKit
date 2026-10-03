@@ -1,12 +1,11 @@
 # 03 - Reference gateway runtime layout
 
-> **Status:** Reference acceptance-suite material. This page describes a legacy/generic per-profile
-> gateway fixture. It is not the current public runtime architecture for `agent-vm.sabe.dev`.
+> **Status:** Historical gateway design from a retired lab, not a current runtime layout or
+> runnable acceptance fixture. The operator-reported architecture groups agent sandboxes into
+> logical realms under an operator-core VM. Realm membership is not itself an isolation boundary.
 
-The current public case study centers an OpenShell sandbox running a Hermes Agent workload, rootless
-Podman runtime posture, a managed provider boundary, a NUC-class VM substrate, and evidence receipts.
-This page is retained because its design lessons are still useful: avoid ambiguous runtime sources,
-avoid shared mutable profile state, and prove what is running before making claims.
+The historical gateway design explored single runtime sources, independent lifecycle boundaries,
+and alignment checks. It does not describe live service units or current realm behavior.
 
 ## Why the fixture existed
 
@@ -18,29 +17,13 @@ The legacy fixture modeled several agent profiles served by one template:
 - dry-run alignment proof before a smoke test;
 - no broad central dashboard mutation.
 
-Those are still good governance ideas. The current public case study expresses them through sandbox,
-provider-boundary, and receipt language rather than through a public `agent-gateway@<profile>` runtime
-map.
+The design lessons remain useful, but the former per-profile gateway code has been retired. The
+current narrative discusses OpenShell sandboxes, operator-core VM governance, and separately scoped
+historical observations rather than a per-profile runtime map.
 
 ## Reference fixture shape
 
-```mermaid
-flowchart TB
-    REG["fictional profile registry"]
-    P1["profile: core<br/>one runtime source"]
-    P2["profile: api<br/>one runtime source"]
-    PROOF["alignment banner<br/>pid · cwd · runtime · source"]
-    DENY["cross-profile reads denied"]
-    EXEC["higher-risk execution<br/>separate sandbox fixture"]
-
-    REG --> P1
-    REG --> P2
-    P1 --> PROOF
-    P2 --> PROOF
-    P1 -.-> DENY
-    P2 -.-> DENY
-    P1 -.-> EXEC
-```
+![Historical profile registry selects separate runtime sources; alignment and cross-profile access require their own checks.](../../site/assets/historical-gateway.svg)
 
 This diagram is a fictional reference fixture. It omits real service names, hostnames, ports, users,
 paths, and deployment details.
@@ -55,17 +38,12 @@ paths, and deployment details.
 | Alignment proof | Before a smoke test, re-derive what code/artifact is actually running. |
 | Higher-risk work | Move untrusted or higher-blast-radius execution into a stronger boundary and record a receipt. |
 
-## Relationship to the current case study
+## Relationship to the reported case study
 
-For `agent-vm.sabe.dev`, use these current terms first:
-
-- **OpenShell sandbox + Hermes Agent** for the public runtime boundary.
-- **Rootless Podman** for the least-privilege runtime posture.
-- **Managed provider boundary** for model/tool-provider credential handling.
-- **Evidence receipts** for measured behavior.
-
-Only use this gateway fixture when discussing the reference acceptance suite or older portable design
-lessons.
+Use **logical realms** for workload grouping and **individual sandboxes** for the intended
+execution boundary. The historical profile gateway in this page is not an OpenShell gateway.
+Ansible configuration as code is one reported implementation choice, not proof that these
+retired fixtures still run, that grouping isolates workloads, or that recovery succeeded.
 
 ## Non-claims
 

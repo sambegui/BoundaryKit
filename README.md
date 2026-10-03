@@ -1,140 +1,62 @@
 # BoundaryKit
 
-> **BoundaryKit** (formerly **agent-vm**) is a public security case study for governing untrusted
-> AI-agent workloads with explicit policy boundaries, rootless runtime isolation, provider-boundary
-> controls, rollback discipline, and evidence-backed validation.
->
-> The project repository and public site remain hosted at `sambegui/agent-vm` and
-> `agent-vm.sabe.dev`.
+> **BoundaryKit** (formerly **agent-vm**) is a documentation-first, vendor-neutral governance framework informed by a running local implementation of untrusted AI-agent workloads. The project repository and public site remain hosted at `sambegui/agent-vm` and `agent-vm.sabe.dev`.
 
-**A public, static case study for running an untrusted agent workload inside a governed
-sandbox without publishing private topology.**
+**Start with the [adoption guide](docs/adoption-guide.md), then use the [filled fictional example](docs/worked-example.md) to assemble your own reviewable packet.** Map trust boundaries, select the smallest tool surface, distinguish organizational grouping from enforced isolation, version desired state, and rehearse recovery. Every stage has inputs, actions, a named output, and explicit design/runtime pass-or-fail checks. A complete design packet is not a tested deployment.
 
-BoundaryKit Agent VM demonstrates the control pattern around a current public-safe architecture:
-operator intent moves through a policy/promotion boundary into an OpenShell sandbox running a Hermes
-Agent workload, with rootless Podman runtime posture, a managed provider/inference boundary,
-NUC-class VM substrate, and public evidence receipts.
+The framework requires no particular host, agent framework, sandbox, configuration system, or provider. OpenShell and Ansible are optional implementations, not required technology. Choose mechanisms you can inspect and test; keep evidence scoped to the workload, version, and boundary actually measured.
 
-The project gives credit where it is due: NVIDIA OpenShell is the sandbox boundary, Hermes Agent is
-the agent workload, rootless Podman keeps the runtime away from a privileged Docker daemon, and
-NUC-class hardware shows the pattern on modest local infrastructure. NVIDIA NemoClaw is credited as
-blueprint/control-lineage material, not as the live public runtime stage.
+## Operational experience behind the framework
 
-## What This Public Repo Is
+The operator runs a local implementation using a generic host, an operator-core VM, logical workload groupings described as realms, and individual OpenShell agent sandboxes. Ansible configuration as code supports its provisioning, maintenance, and recovery workflows. This is operational experience, not a proposed deployment; the public case study describes it at a high level without exposing private configuration. *Realm* is the operator's grouping term, not an asserted OpenShell object or proof of isolation. Specific security guarantees and completed recovery drills require their own scoped evidence.
 
-- A public architecture narrative for treating agent workloads as untrusted.
-- A static site for `agent-vm.sabe.dev`.
-- Sanitized public evidence summaries for specific measured boundaries.
-- A reference acceptance suite that demonstrates older/generic substrate ideas with fictional values.
-- Public safety and documentation checks for keeping private deployment details out of the repo.
+NVIDIA OpenShell is credited for sandboxing in that reported example. Hermes Agent, rootless Podman, and NVIDIA NemoClaw appear in historical workload/runtime and blueprint context; the generic hierarchy does not assert those components are part of every grouping. BoundaryKit does not claim endorsement by those projects.
 
-## What It Is Not
+## What this repo is—and is not
 
-- Not a managed platform or hosted service.
-- Not a live deployment map.
-- Not proof that every private or future workload is production-ready.
-- Not a copy of private runbooks, receipts, host topology, SSH paths, VM names, NAS paths, tokens, or
-  incident details.
+- A five-stage adoption method and a fully filled **fictional** example, not an installer, managed service, or hosted runtime.
+- A public account of operational local experience, alongside historical design lessons—not a copy of private topology, configuration, logs, credentials, or approvals.
+- Separate records for the running implementation, historical boundary observations, and fictional teaching examples. **NOT RUN** in the worked example refers only to that example's unexecuted probes, not to the operational status of the local implementation.
+- Public documentation and safety checks for keeping private implementation details out of this repository. Examples use fictional names and secret references, not operational values.
 
-Public examples use fictional placeholders such as `agent-platform`, `demo-client`,
-`demo-registry.example`, `secret://demo/...`, `10.0.0.60`, `0000000`, and all-zero digests.
+## Reading path
 
-## Current Public Architecture
+1. [Adoption guide](docs/adoption-guide.md) — five stages, decision gates, and evidence discipline independent of vendor.
+2. [Worked example](docs/worked-example.md) — an adoption packet for a fictional read-only workload; all runtime observations are marked **NOT RUN**.
+3. [Architecture overview](docs/architecture/00-overview.md) — trust model, generic implementation hierarchy, and vendor-adapter distinction.
+4. [Governed workload case study](docs/evidence/governed-agent-workload-case-study.md) — experience from the running local implementation and the scope of its public evidence. The [verification model](docs/verification.md) distinguishes operational status from test results; the [documentation index](docs/index.md) lists historical appendices and receipts.
 
-```mermaid
-flowchart TB
-    PUB["public input / operator intent"]
-    POL["policy and promotion boundary<br/>dry-run first · fail closed · rollback evidence"]
-    RUN["OpenShell sandbox + Hermes Agent<br/>tool/data gates · measured inner boundary"]
-    POD["rootless Podman runtime<br/>least-privilege execution posture"]
-    PROV["managed provider boundary<br/>credentials resolved outside the sandbox"]
-    VM["NUC-class VM substrate<br/>public summaries only"]
-    REC["evidence and recovery overlay<br/>receipts · claim discipline · declassification review"]
+The example hierarchy is **generic host → operator-core VM → logical workload groupings → individual OpenShell sandboxes**. These are not equivalent boundaries: a grouping label does not constrain processes, files, or network. The overview supplies an accessible diagram and the guide explains how to choose and test an actual enforcement layer.
 
-    PUB --> POL --> RUN
-    RUN --> POD
-    RUN --> PROV
-    POD --> VM
-    PROV --> VM
-    VM --> REC
-```
+## Repository map
 
-The diagram is a reference model, not live topology. It intentionally omits hostnames, IP addresses,
-VM names, ports, routes, service names, key names, mount paths, incidents, and recovery paths.
-
-## Evidence Status
-
-| Area | Public status | Notes |
-|---|---|---|
-| Current sandbox runtime | boundary-measured | Public receipt #1 summarizes denied egress, SSRF, lateral movement, external DNS, read-only filesystem, and non-root checks for the inner sandbox boundary. |
-| Managed inference boundary | boundary-measured | Public receipt #2 summarizes placeholder-in-sandbox credential handling and fail-closed behavior on the governed model path. |
-| Rootless runtime posture | public architecture claim | The public case study favors rootless Podman and least-privilege runtime posture; private operational details stay private. |
-| NUC-class substrate | public case-study context | The hardware class is intentionally generic and modest; no private host map is published. |
-| Reference acceptance suite | lab/reference material | `platform/` keeps older generic VM, signed-image, and microVM acceptance fixtures as illustrative tests, not as the current public runtime story. |
-| Production platform | not claimed | Production readiness requires workload-specific canary, auth, egress, audit, rollback, and SLO evidence. |
-
-## 90-Second Tour
-
-1. Start with [`docs/index.md`](docs/index.md) for the public reading order.
-2. Read [`docs/architecture/00-overview.md`](docs/architecture/00-overview.md) for the current case-study
-   architecture.
-3. Read [`docs/evidence/governed-agent-workload-case-study.md`](docs/evidence/governed-agent-workload-case-study.md)
-   for the current OpenShell/Hermes workload walkthrough.
-4. Read [`docs/evidence/boundary-receipt-01-inner-sandbox.md`](docs/evidence/boundary-receipt-01-inner-sandbox.md)
-   and [`docs/evidence/boundary-receipt-02-inference-boundary.md`](docs/evidence/boundary-receipt-02-inference-boundary.md)
-   for the public measured boundaries.
-5. Read [`docs/verification.md`](docs/verification.md) for the claim vocabulary.
-6. Read [`docs/security-methodology.md`](docs/security-methodology.md), [`docs/threat-model.md`](docs/threat-model.md),
-   and [`SECURITY.md`](SECURITY.md) for the public-safe security posture.
-7. Treat [`platform/`](platform/) as a reference acceptance suite, not as the current live deployment design.
-
-## Repository Map
-
-| Path | What it is |
+| Path | Purpose |
 |---|---|
-| `site/` | Static public site for `agent-vm.sabe.dev`. |
-| `docs/index.md` | Public documentation index and reading order. |
-| `docs/architecture/00-overview.md` | Current public case-study architecture. |
-| `docs/architecture/01-isolation-substrate.md` | Reference acceptance-suite substrate, retained as illustrative lab material. |
-| `docs/architecture/02-promotion-control-plane.md` | Dry-run-first promotion and rollback discipline, described at public control-objective level. |
-| `docs/architecture/03-gateway-runtime-layout.md` | Legacy gateway fixture, retained as reference acceptance-suite history. |
-| `docs/architecture/04-production-governance.md` | Risk tiers, canaries, fail-closed tools, audit, rollback, and evidence gates. |
-| `docs/evidence/` | Sanitized public evidence summaries and claim discipline. |
-| `docs/operations/` | Public-safe operator orientation; host-dependent lab commands are explicitly illustrative. |
-| `platform/` | Older/generic reference acceptance suite for VM, image, reconcile/align, and microVM checks. |
-| `examples/` | Fictional manifests and policy examples. |
-| `scripts/public-safety-scan` | Public safety scan for common leak classes. |
+| `docs/adoption-guide.md` | Vendor-neutral adoption method and pass/fail criteria |
+| `docs/worked-example.md` | Filled fictional packet without runtime claims |
+| `docs/index.md` | Reading paths and links to historical appendices |
+| `docs/architecture/` | Current overview and historical/governance design context |
+| `docs/evidence/` | Scoped public summaries, fictional receipt formats, and non-claims |
+| `docs/operations/` | Public reader and review orientation, not a deployment runbook |
+| `site/` | Static public site for `agent-vm.sabe.dev` |
+| `platform/` | Historical acceptance-design lessons; runnable fixtures retired |
+| `examples/` | Illustrative policy and manifest examples with fictional values |
+| `scripts/public-safety-scan` | Static scan for common public-tier leak classes |
 
-## Design Principles
+## Safety and claim discipline
 
-- **Agents are untrusted workloads** - model output, tool arguments, external data, and retrieved
-  content are treated as inputs that can be compromised or misdirected.
-- **Policy before execution** - changes move through explicit gates, dry-run/review posture, and
-  rollback expectations before stronger claims are made.
-- **Rootless runtime posture** - the public case study avoids a privileged Docker daemon and favors
-  rootless Podman for least-privilege execution.
-- **Secrets by reference** - examples use references such as `secret://demo/...`; raw values do not
-  belong in public docs, manifests, images, logs, or receipts.
-- **Evidence over assertion** - each public claim names its evidence level and what it does not prove.
-- **Public/private boundary first** - public docs are newly written with placeholders, never copied
-  down from private topology or raw operational logs.
+Agents, model outputs, tool descriptions and arguments, and retrieved content are untrusted. Define an allowlist and human approval for consequential action; start egress at deny; keep secrets as references resolved outside the agent; require separate observations for each claimed boundary. An architecture narrative, a passing static check, and a fictional receipt are different from runtime proof. Before production claims, collect workload-specific canary, authorization, egress, audit, rollback/recovery, and service-objective evidence. See the [verification model](docs/verification.md) and [public/private boundary](docs/public-private-boundary.md).
 
-## Safety Checks
-
-Before publishing a branch, run:
+After installing the docs renderer in an isolated environment as described in the [public reader quickstart](docs/operations/operator-quickstart.md), the public static checks are:
 
 ```bash
-make ci
-scripts/public-safety-scan
+make ci DOCS_PYTHON=.venv/bin/python
+.venv/bin/python scripts/public-safety-scan
 git diff --check
 ```
 
-Then do a manual declassification review for raw IPs, host aliases, VM names, SSH key names, NAS paths,
-messaging identifiers, provider tokens, private repo paths, and live incident details. The scanner is
-necessary but not sufficient.
+These checks do not exercise a sandbox or recovery. Before publication, perform the [declassification checklist](docs/declassification-checklist.md) and human review for names, addresses, identifiers, paths, secrets, raw receipts, and conceptual overclaims; scanner success is necessary, not sufficient.
 
-## Status And License
+## Status and license
 
-BoundaryKit is a public case study plus a reference acceptance suite. It is a demonstration of
-security architecture and evidence discipline for AI-agent workloads, not a turnkey product. Licensed
-under **MIT** (see `LICENSE`).
+BoundaryKit retains historical acceptance-design lessons while presenting a vendor-neutral adoption pattern. This local closeout retires legacy runnable labs and narrows public claims; it does not archive the repository or rerun runtime tests. The 2026-10-03 operator report dates the architecture narrative, not any boundary test. BoundaryKit is not a turnkey product. Licensed under **MIT** (see `LICENSE`).

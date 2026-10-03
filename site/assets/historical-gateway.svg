@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" role="img" aria-labelledby="title desc">
+  <title id="title">Historical profile gateway design</title>
+  <desc id="desc">A fictional profile registry selects separate runtime sources for profile A and profile B. Both require alignment checks of process, working directory, runtime and source. Cross-profile access must be tested separately; high-risk execution is assigned a stronger sandbox. This retired profile design is not the OpenShell gateway architecture.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10" fill="#8ef6ff"/></marker></defs>
+  <style>text{font-family:system-ui,sans-serif;fill:#f8fbff;text-anchor:middle;font-size:22px}.note{font-size:18px;fill:#b7c8d8}.box{fill:#102233;stroke:#8ef6ff;stroke-width:2}.arrow{stroke:#8ef6ff;stroke-width:2;fill:none;marker-end:url(#arrow)}</style>
+  <rect width="600" height="700" rx="20" fill="#0b111a"/>
+  <text x="300" y="40">Historical profile gateway design</text><text class="note" x="300" y="70">Retired fictional fixture · not OpenShell gateways</text>
+  <rect class="box" x="90" y="100" width="420" height="65" rx="12"/><text x="300" y="140">Fictional profile registry</text>
+  <path class="arrow" d="M300 165V190H155V218"/><path class="arrow" d="M300 190H445V218"/>
+  <rect class="box" x="35" y="225" width="240" height="90" rx="12"/><text x="155" y="262">Profile A</text><text class="note" x="155" y="292">One runtime source</text>
+  <rect class="box" x="325" y="225" width="240" height="90" rx="12"/><text x="445" y="262">Profile B</text><text class="note" x="445" y="292">One runtime source</text>
+  <path class="arrow" d="M155 315V345H300V373"/><path class="arrow" d="M445 315V345H300"/>
+  <rect class="box" x="50" y="380" width="500" height="90" rx="12"/><text x="300" y="416">Re-derive alignment before smoke checks</text><text class="note" x="300" y="449">Process · directory · runtime · source</text>
+  <path class="arrow" stroke-dasharray="6 6" d="M300 470V513"/>
+  <rect class="box" x="50" y="520" width="500" height="110" rx="12"/><text x="300" y="555">Separate acceptance objectives</text><text class="note" x="300" y="586">Cross-profile reads denied</text><text class="note" x="300" y="613">Higher-risk work behind a stronger boundary</text>
+  <text class="note" x="300" y="675">Profile names alone do not enforce isolation.</text>
+</svg>

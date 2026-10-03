@@ -3,24 +3,22 @@
 `BoundaryKit` uses evidence to keep production claims honest. A workload is not ready because a file
 exists or a command was intended to run; it is ready only when current evidence proves the gate.
 
-This document describes the public case-study evidence model. Public evidence in this repository has
-three allowed forms:
+BoundaryKit draws on a running local implementation. This evidence model distinguishes that operational experience from specific test results. The [worked example](worked-example.md) has fictional inputs and unexecuted probes; its not-run statuses apply only to that teaching packet. Public records distinguish three forms:
 
-- **Example receipts** are fake and marked `example_only`.
-- **Reference acceptance receipts** are sanitized summaries for generic lab fixtures and do not prove
-  the current Agent VM runtime.
-- **Sanitized public summaries** describe a boundary class or validation result that was measured
-  elsewhere, but they are newly written, stripped of raw logs and private values, and scoped to what
-  the public text can safely claim.
+- **Example receipts** are fake and marked `example_only`; this includes the fictional substrate
+  PASS table from the retired lab design.
+- **Historical scoped observations** are newly written public summaries of earlier negative tests.
+  They name what was observed, but do not imply current runtime/version/date or adjacent boundaries.
+- **Operational experience** records the operator-confirmed running local implementation and its high-level architecture, documented 2026-10-03. This acknowledges actual use without treating operation as a security audit or recovery-test result.
 
 ## Evidence Principles
 
-- Evidence is observed, not invented.
-- A receipt records exact inputs, commands, outputs, and stop conditions.
-- Secret values are never evidence; only secret references or redacted identifiers may appear.
-- A failing receipt is still useful if it preserves the exact failure.
-- Promotion gates advance only after evidence proves the gate.
-- Rollback evidence must be captured before relying on promotion.
+- Evidence is observed, not invented; fictional examples are explicitly labeled.
+- A real receipt should record exact inputs, commands, outputs, and stop conditions privately; public
+  summaries omit raw transcripts and private identifiers.
+- Secret values are never public evidence.
+- A failing receipt is useful when it preserves the scoped failure.
+- Promotion and recovery claims require their own observed evidence.
 
 ## Common Receipt Fields
 
@@ -55,10 +53,7 @@ three allowed forms:
 
 ## Public Evidence In This Repo
 
-Files under `examples/reference-cell/evidence/` demonstrate receipt shape only. They use fake
-registries, fake digests, fake signatures, fake checksums, and synthetic command output.
-
-Files under `docs/evidence/` may include sanitized public summaries. They are not raw evidence logs,
-do not expose private topology, and do not authorize production-readiness claims.
-
-Do not treat public example receipts or sanitized summaries as proof of any private deployment.
+Files under `examples/reference-cell/evidence/` demonstrate fictional receipt shape only. Files
+under `docs/evidence/` distinguish the fictional substrate example from historical scoped sandbox and
+inference-path observations. The latter do not prove current realm isolation, successful credential
+resolution, or recovery. No public receipt authorizes production-readiness claims.

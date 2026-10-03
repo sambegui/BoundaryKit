@@ -119,10 +119,11 @@ def is_text_file(path: pathlib.Path) -> bool:
         return False
     if ".git" in path.parts:
         return False
-    if path.suffix not in TEXT_SUFFIXES and path.name not in {"README", "LICENSE"}:
+    if path.suffix and path.suffix not in TEXT_SUFFIXES:
         return False
     try:
-        chunk = path.read_bytes()[:4096]
+        with path.open("rb") as stream:
+            chunk = stream.read(4096)
     except OSError:
         return False
     return b"\0" not in chunk

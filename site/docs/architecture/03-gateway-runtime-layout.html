@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Status: Reference acceptance-suite material. This page describes a legacy/generic per-profile gateway fixture. It is not the current public runtime architecture for...">
-  <title>03 - Reference gateway runtime layout · BoundaryKit specs</title>
+  <meta name="description" content="Status: Historical gateway design from a retired lab, not a current runtime layout or runnable acceptance fixture. The operator-reported architecture groups agent sandboxes...">
+  <title>03 - Reference gateway runtime layout · BoundaryKit framework</title>
   <style>
     :root {
       color-scheme: dark;
@@ -20,6 +20,14 @@
       --font-body: "SF Pro Text", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
       --font-mono: "SFMono-Regular", "Cascadia Code", "Liberation Mono", ui-monospace, monospace;
     }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { overflow-wrap: anywhere; }
+    main, .container, .nav-prev, .nav-next { min-width: 0; }
+    main img { display: block; max-width: 100%; height: auto; margin: 1.5rem auto; }
+    .table-scroll { max-width: 100%; overflow-x: auto; margin: 2rem 0; }
+    .table-scroll table { min-width: 32rem; margin: 0; }
+    pre { max-width: 100%; }
+    pre code { overflow-wrap: normal; }
 
     body {
       background-color: var(--ink);
@@ -43,6 +51,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
       padding: 0.7rem 1.4rem;
       border: 1px solid rgba(142, 246, 255, 0.18);
       border-radius: 999px;
@@ -283,23 +293,22 @@
 <body>
   <div class="container">
     <header class="site-header">
-      <a class="back-link" href="../../index.html">← Back to Console</a>
+      <a class="back-link" href="../../index.html">← Framework home</a>
       <div class="top-nav-group">
-        <a href="../../docs/architecture/02-promotion-control-plane.html" class="top-nav-link" title="02 — Promotion Control Plane">← Prev</a>
+        <a href="../../docs/architecture/01-isolation-substrate.html" class="top-nav-link" title="Historical Isolation Design">← Prev</a>
         <span class="top-nav-separator">|</span>
-        <a href="../../docs/architecture/04-production-governance.html" class="top-nav-link" title="04 — Governance And Claim Discipline">Next →</a>
+        <a href="../../docs/evidence/substrate-validation-receipt.html" class="top-nav-link" title="Illustrative Historical Receipt">Next →</a>
       </div>
     </header>
     <main>
       <h1 id="03-reference-gateway-runtime-layout">03 - Reference gateway runtime layout</h1>
 <blockquote>
-<p><strong>Status:</strong> Reference acceptance-suite material. This page describes a legacy/generic per-profile
-gateway fixture. It is not the current public runtime architecture for <code>agent-vm.sabe.dev</code>.</p>
+<p><strong>Status:</strong> Historical gateway design from a retired lab, not a current runtime layout or
+runnable acceptance fixture. The operator-reported architecture groups agent sandboxes into
+logical realms under an operator-core VM. Realm membership is not itself an isolation boundary.</p>
 </blockquote>
-<p>The current public case study centers an OpenShell sandbox running a Hermes Agent workload, rootless
-Podman runtime posture, a managed provider boundary, a NUC-class VM substrate, and evidence receipts.
-This page is retained because its design lessons are still useful: avoid ambiguous runtime sources,
-avoid shared mutable profile state, and prove what is running before making claims.</p>
+<p>The historical gateway design explored single runtime sources, independent lifecycle boundaries,
+and alignment checks. It does not describe live service units or current realm behavior.</p>
 <h2 id="why-the-fixture-existed">Why the fixture existed</h2>
 <p>The legacy fixture modeled several agent profiles served by one template:</p>
 <ul>
@@ -309,30 +318,15 @@ avoid shared mutable profile state, and prove what is running before making clai
 <li>dry-run alignment proof before a smoke test;</li>
 <li>no broad central dashboard mutation.</li>
 </ul>
-<p>Those are still good governance ideas. The current public case study expresses them through sandbox,
-provider-boundary, and receipt language rather than through a public <code>agent-gateway@&lt;profile&gt;</code> runtime
-map.</p>
+<p>The design lessons remain useful, but the former per-profile gateway code has been retired. The
+current narrative discusses OpenShell sandboxes, operator-core VM governance, and separately scoped
+historical observations rather than a per-profile runtime map.</p>
 <h2 id="reference-fixture-shape">Reference fixture shape</h2>
-<pre><code class="language-mermaid">flowchart TB
-    REG[&quot;fictional profile registry&quot;]
-    P1[&quot;profile: core&lt;br/&gt;one runtime source&quot;]
-    P2[&quot;profile: api&lt;br/&gt;one runtime source&quot;]
-    PROOF[&quot;alignment banner&lt;br/&gt;pid · cwd · runtime · source&quot;]
-    DENY[&quot;cross-profile reads denied&quot;]
-    EXEC[&quot;higher-risk execution&lt;br/&gt;separate sandbox fixture&quot;]
-
-    REG --&gt; P1
-    REG --&gt; P2
-    P1 --&gt; PROOF
-    P2 --&gt; PROOF
-    P1 -.-&gt; DENY
-    P2 -.-&gt; DENY
-    P1 -.-&gt; EXEC
-</code></pre>
+<p><img alt="Historical profile registry selects separate runtime sources; alignment and cross-profile access require their own checks." src="../../assets/historical-gateway.svg" /></p>
 <p>This diagram is a fictional reference fixture. It omits real service names, hostnames, ports, users,
 paths, and deployment details.</p>
 <h2 id="lessons-retained">Lessons retained</h2>
-<table>
+<div class="table-scroll" role="region" aria-label="Data table; scroll horizontally if needed" tabindex="0"><table>
 <thead>
 <tr>
 <th>Lesson</th>
@@ -361,17 +355,12 @@ paths, and deployment details.</p>
 <td>Move untrusted or higher-blast-radius execution into a stronger boundary and record a receipt.</td>
 </tr>
 </tbody>
-</table>
-<h2 id="relationship-to-the-current-case-study">Relationship to the current case study</h2>
-<p>For <code>agent-vm.sabe.dev</code>, use these current terms first:</p>
-<ul>
-<li><strong>OpenShell sandbox + Hermes Agent</strong> for the public runtime boundary.</li>
-<li><strong>Rootless Podman</strong> for the least-privilege runtime posture.</li>
-<li><strong>Managed provider boundary</strong> for model/tool-provider credential handling.</li>
-<li><strong>Evidence receipts</strong> for measured behavior.</li>
-</ul>
-<p>Only use this gateway fixture when discussing the reference acceptance suite or older portable design
-lessons.</p>
+</table></div>
+<h2 id="relationship-to-the-reported-case-study">Relationship to the reported case study</h2>
+<p>Use <strong>logical realms</strong> for workload grouping and <strong>individual sandboxes</strong> for the intended
+execution boundary. The historical profile gateway in this page is not an OpenShell gateway.
+Ansible configuration as code is one reported implementation choice, not proof that these
+retired fixtures still run, that grouping isolates workloads, or that recovery succeeded.</p>
 <h2 id="non-claims">Non-claims</h2>
 <p>This page does not claim:</p>
 <ul>
@@ -381,9 +370,18 @@ lessons.</p>
 <li>that a reference fixture is production-ready.</li>
 </ul>
     </main>
-
+    <nav class="pagination-nav" aria-label="Documentation pages">
+      <a href="../../docs/architecture/01-isolation-substrate.html" class="nav-prev">
+        <span class="nav-label">← Previous page</span>
+        <span class="nav-title">Historical Isolation Design</span>
+      </a>
+      <a href="../../docs/evidence/substrate-validation-receipt.html" class="nav-next">
+        <span class="nav-label">Next page →</span>
+        <span class="nav-title">Illustrative Historical Receipt</span>
+      </a>
+    </nav>
     <footer>
-      BoundaryKit security substrate · open-source verification receipt
+      BoundaryKit adoption framework · worked example, evidence, and historical lessons
     </footer>
   </div>
 </body>

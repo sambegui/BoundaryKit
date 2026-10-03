@@ -6,7 +6,7 @@ staging/
 __pycache__/
 *.pyc
 
-# Secrets — never commit (the tracked per-profile gateway `env` files contain refs only, no values)
+# Secrets — never commit
 *.env
 .env
 .env.*
@@ -57,6 +57,7 @@ id_ed25519*
 *~
 
 # Local frontend/build/test caches and reports.
+.venv/
 node_modules/
 .cache/
 .next/

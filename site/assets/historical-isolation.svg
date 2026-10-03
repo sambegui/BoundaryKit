@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 870" role="img" aria-labelledby="title desc">
+  <title id="title">Historical isolation design — fictional, not measured</title>
+  <desc id="desc">Exact source revision leads to a signed, digest-pinned artifact, then a declared manifest, reconciliation and a running fixture. Compare observed state with the manifest: mismatch stops promotion. Higher-risk work follows a separate sandbox path with denied egress and a timeout and teardown check. These are retired design objectives, not a passing lab result.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10" fill="#8ef6ff"/></marker></defs>
+  <style>text{font-family:system-ui,sans-serif;fill:#f8fbff;text-anchor:middle;font-size:22px}.note{font-size:18px;fill:#b7c8d8}.box{fill:#102233;stroke:#8ef6ff;stroke-width:2}.arrow{stroke:#8ef6ff;stroke-width:2;fill:none;marker-end:url(#arrow)}</style>
+  <rect width="600" height="870" rx="20" fill="#0b111a"/>
+  <text x="300" y="38">Historical isolation design</text><text class="note" x="300" y="68">Fictional objectives · no executable lab</text>
+  <rect class="box" x="55" y="95" width="490" height="70" rx="12"/><text x="300" y="125">Exact source revision</text><text class="note" x="300" y="151">Build, sign, and identify the artifact</text>
+  <path class="arrow" d="M300 165V193"/>
+  <rect class="box" x="55" y="200" width="490" height="70" rx="12"/><text x="300" y="230">Digest-pinned manifest</text><text class="note" x="300" y="256">Declare what should run</text>
+  <path class="arrow" d="M300 270V298"/>
+  <rect class="box" x="55" y="305" width="490" height="70" rx="12"/><text x="300" y="335">Reconcile → running fixture</text><text class="note" x="300" y="361">Observe actual runtime state</text>
+  <path class="arrow" d="M300 375V403"/>
+  <rect class="box" x="55" y="410" width="490" height="90" rx="12"/><text x="300" y="440">Compare observed and declared state</text><text class="note" x="300" y="468">Match: record scoped alignment</text><text class="note" x="300" y="490">Mismatch: stop and investigate drift</text>
+  <path class="arrow" stroke-dasharray="6 6" d="M300 500V550"/>
+  <text class="note" x="300" y="538">Separate path for higher-risk work</text>
+  <rect class="box" x="55" y="560" width="490" height="90" rx="12"/><text x="300" y="593">Stronger sandbox boundary</text><text class="note" x="300" y="624">Test denied egress and bounded execution</text>
+  <path class="arrow" d="M300 650V683"/>
+  <rect class="box" x="55" y="690" width="490" height="90" rx="12"/><text x="300" y="723">Timeout and teardown check</text><text class="note" x="300" y="754">Remaining runtime means cleanup failed</text>
+  <text class="note" x="300" y="822">A diagram is not a validation receipt.</text>
+</svg>

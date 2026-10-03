@@ -1,24 +1,14 @@
-# Archetype B — package-install agent (Node backend agent-pool)
+# Archetype B - historical package-install agent design
 
-A representative agent whose runtime is a **globally installed package** (versioned by package
-version), run as **multiple instances** of the same binary differentiated by home directory and port.
-A deliberately different deployment model from Archetype A — that contrast is what proves the platform
-is agent-agnostic.
+> **Status:** Fictional historical acceptance-design lesson, not a runnable workload or supported
+> package promotion implementation. The old control-plane files were retired.
 
-## Shape
+This archetype contrasted a pinned global package version and multiple instance homes with
+[Archetype A's](archetype-a-immutable-release-agent.md) exact-commit release. The proposed lesson was
+to capture running version and rollback target before changing an instance, rather than infer
+readiness from package installation. The former promotion/rollback plan was not an implemented
+production path; no claim of agent-agnostic validation follows from these fictional designs.
 
-- Source: a published package; a "release" is an exact package version.
-- Runtime selection: the installed binary version (`/usr/local/bin/agent-pool`), pinned.
-- Services: `agent-pool.service` — one instance per `HOME` + port (e.g. a primary instance and a
-  worker instance), all running the same binary.
-
-## How the platform hosts it
-
-- **Capture-first:** `control-plane/status-pkg` records the installed version, the running instances,
-  and a rollback target (prior version) into the state-as-truth files.
-- **Promote / rollback:** `control-plane/promote-pkg` and `rollback-pkg` are **documented stubs** that
-  describe the version-pin plan; they are implemented only once the package distribution is confirmed —
-  the platform *audits* Archetype B before it *automates* it.
-
-The two archetypes share one control-plane discipline (immutable selection, dry-run, drift detection,
-recorded rollback) over two different runtime mechanics.
+The operator-reported public architecture uses a generic host, operator-core VM, logical realms
+for workload grouping, and individual agent sandboxes. Profile or realm grouping is not itself proof
+of a security boundary.

@@ -1,14 +1,10 @@
-<svg width="980" height="720" viewBox="0 0 980 720" role="img" xmlns="http://www.w3.org/2000/svg">
-  <title>BoundaryKit Agent VM layered reference architecture</title>
-  <desc>Abstract public reference architecture showing public input, policy boundary, an OpenShell sandbox running a Hermes Agent workload, rootless runtime isolation, managed provider access, evidence receipts, and a NUC-class VM substrate. The diagram intentionally omits live topology.</desc>
+<svg width="980" height="720" viewBox="0 0 980 720" role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="diagram-title">BoundaryKit example boundary hierarchy</title>
+  <desc id="diagram-desc">One adoption shape: a host contains an operator-core VM. The VM hosts logical workload groups called realms, each containing agent sandboxes. Realm is a BoundaryKit grouping term, not an asserted vendor object or security guarantee. Configuration as code supports reviewed changes and recovery rehearsals. OpenShell and Ansible are implementation choices, not framework requirements.</desc>
   <defs>
     <linearGradient id="panel" x1="0" x2="1" y1="0" y2="1">
       <stop offset="0" stop-color="#142233" />
       <stop offset="1" stop-color="#0a1018" />
-    </linearGradient>
-    <linearGradient id="accent" x1="0" x2="1">
-      <stop offset="0" stop-color="#8ef6ff" />
-      <stop offset="1" stop-color="#f5c16f" />
     </linearGradient>
     <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="8" result="blur" />
@@ -21,78 +17,54 @@
       .mono { font-family: SFMono-Regular, Cascadia Code, Liberation Mono, ui-monospace, monospace; }
       .body { font-family: Aptos, Segoe UI, ui-sans-serif, system-ui, sans-serif; }
       .label { fill: #f8fbff; font-size: 23px; font-weight: 800; }
-      .small { fill: #b7c8d8; font-size: 13px; }
-      .tiny { fill: #7f93a8; font-size: 11px; letter-spacing: .4px; }
-      .chip { fill: #8ef6ff; font-size: 11px; font-weight: 700; letter-spacing: .7px; }
+      .small { fill: #b7c8d8; font-size: 14px; }
+      .tiny { fill: #a4b8c8; font-size: 12px; }
+      .chip { fill: #8ef6ff; font-size: 12px; font-weight: 700; letter-spacing: .7px; }
     </style>
   </defs>
 
   <rect width="980" height="720" rx="28" fill="#070b10" />
-  <rect x="1" y="1" width="978" height="718" rx="28" fill="none" stroke="rgba(142,246,255,.22)" />
+  <rect x="1" y="1" width="978" height="718" rx="28" fill="none" stroke="#244258" />
   <circle cx="112" cy="96" r="180" fill="#38bdf8" opacity=".13" filter="url(#glow)" />
   <circle cx="870" cy="610" r="210" fill="#f5c16f" opacity=".1" filter="url(#glow)" />
 
-  <g class="mono">
-    <text x="44" y="58" fill="#8ef6ff" font-size="16" font-weight="800" letter-spacing="1.4">BOUNDARYKIT AGENT VM</text>
-    <text x="936" y="58" text-anchor="end" fill="#f5c16f" font-size="13" font-weight="700">reference architecture - not live topology</text>
-  </g>
+  <text class="mono" x="44" y="54" fill="#8ef6ff" font-size="16" font-weight="800" letter-spacing="1.4">BOUNDARYKIT AGENT VM</text>
+  <text class="mono" x="936" y="54" text-anchor="end" fill="#f5c16f" font-size="13" font-weight="700">one adoption shape · tools are replaceable</text>
 
-  <g transform="translate(54 94)">
-    <rect x="0" y="0" width="872" height="76" rx="18" fill="url(#panel)" stroke="#244258" />
-    <text class="mono chip" x="28" y="26">PUBLIC EDGE</text>
-    <text class="body label" x="28" y="54">Public input / operator intent</text>
-    <text class="mono small" x="842" y="44" text-anchor="end">untrusted by default</text>
-  </g>
+  <rect x="54" y="84" width="872" height="524" rx="20" fill="url(#panel)" stroke="#456078" stroke-width="2" />
+  <text class="mono chip" x="80" y="116">HOST</text>
+  <text class="body label" x="80" y="146">Generic host</text>
+  <text class="mono small" x="898" y="131" text-anchor="end">no physical host details</text>
 
-  <g transform="translate(54 190)">
-    <rect x="0" y="0" width="872" height="92" rx="18" fill="rgba(14,24,36,.9)" stroke="#8ef6ff" stroke-width="2" />
-    <text class="mono chip" x="28" y="28">PROMOTION GATE</text>
-    <text class="body label" x="28" y="60">Policy and promotion boundary</text>
-    <text class="mono small" x="842" y="38" text-anchor="end">dry-run first</text>
-    <text class="mono small" x="842" y="62" text-anchor="end">fail closed</text>
-  </g>
+  <rect x="78" y="166" width="824" height="378" rx="18" fill="#0b1825" stroke="#8ef6ff" stroke-width="2" />
+  <text class="mono chip" x="104" y="198">OPERATOR-CORE VM</text>
+  <text class="body label" x="104" y="229">Operator-controlled environment</text>
+  <text class="mono small" x="876" y="205" text-anchor="end">higher-trust operations</text>
 
-  <g transform="translate(54 302)">
-    <rect x="0" y="0" width="872" height="104" rx="18" fill="url(#panel)" stroke="#324960" />
-    <text class="mono chip" x="28" y="30">EXECUTION BOUNDARY</text>
-    <text class="body label" x="28" y="64">OpenShell sandbox + Hermes Agent</text>
-    <text class="mono small" x="842" y="40" text-anchor="end">tool and data gates</text>
-    <text class="mono small" x="842" y="66" text-anchor="end">measured public summary</text>
-  </g>
+  <rect x="104" y="248" width="772" height="270" rx="16" fill="#0b111b" stroke="#324960" />
+  <text class="mono chip" x="126" y="277">LOGICAL REALMS / WORKLOAD GROUPS</text>
+  <text class="mono tiny" x="854" y="277" text-anchor="end">illustrative category groups, not inventory</text>
 
-  <g transform="translate(54 426)">
-    <rect x="0" y="0" width="420" height="92" rx="18" fill="rgba(9,35,45,.86)" stroke="#38bdf8" />
-    <text class="mono chip" x="24" y="29">ROOTLESS RUNTIME</text>
-    <text class="body label" x="24" y="61">Rootless Podman runtime</text>
-    <text class="mono tiny" x="24" y="80">least-privilege execution posture</text>
-  </g>
+  <rect x="126" y="295" width="354" height="199" rx="16" fill="#10283a" stroke="#38bdf8" />
+  <text class="mono chip" x="146" y="324">REALM · CATEGORY A</text>
+  <text class="body small" x="146" y="350">Example workload grouping</text>
+  <rect x="146" y="365" width="314" height="108" rx="12" fill="#132d37" stroke="#8ef6ff" />
+  <text class="mono chip" x="164" y="393">AGENT SANDBOX</text>
+  <text class="body small" x="164" y="420">Untrusted agent workload</text>
+  <text class="mono tiny" x="164" y="447">tool / data policy per workload</text>
 
-  <g transform="translate(506 426)">
-    <rect x="0" y="0" width="420" height="92" rx="18" fill="rgba(38,28,12,.86)" stroke="#f5c16f" />
-    <text class="mono chip" x="24" y="29" fill="#f5c16f">PROVIDER BOUNDARY</text>
-    <text class="body label" x="24" y="61">Managed inference access</text>
-    <text class="mono tiny" x="24" y="80">credentials resolved outside the sandbox</text>
-  </g>
+  <rect x="500" y="295" width="354" height="199" rx="16" fill="#292216" stroke="#f5c16f" />
+  <text class="mono chip" x="520" y="324" fill="#f5c16f">REALM · CATEGORY B</text>
+  <text class="body small" x="520" y="350">Example workload grouping</text>
+  <rect x="520" y="365" width="314" height="108" rx="12" fill="#31291b" stroke="#f5c16f" />
+  <text class="mono chip" x="538" y="393" fill="#f5c16f">AGENT SANDBOX</text>
+  <text class="body small" x="538" y="420">Untrusted agent workload</text>
+  <text class="mono tiny" x="538" y="447">tool / data policy per workload</text>
 
-  <g transform="translate(54 538)">
-    <rect x="0" y="0" width="872" height="84" rx="18" fill="rgba(16,26,39,.7)" stroke="#324960" />
-    <text class="mono chip" x="28" y="30">SUBSTRATE + EVIDENCE</text>
-    <text class="body label" x="28" y="62">NUC-class VM substrate and receipts</text>
-    <text class="mono small" x="842" y="48" text-anchor="end">public summaries only</text>
-  </g>
+  <rect x="78" y="558" width="824" height="34" rx="9" fill="#152331" stroke="#456078" />
+  <text class="mono small" x="98" y="581">CONFIGURATION AS CODE · version, review, apply, and rehearse recovery</text>
 
-  <g fill="none" stroke="url(#accent)" stroke-width="3" stroke-linecap="round" opacity=".92">
-    <path d="M490 171 L490 189" />
-    <path d="M490 282 L490 301" />
-    <path d="M490 406 L282 425" />
-    <path d="M490 406 L718 425" />
-    <path d="M282 518 L490 537" />
-    <path d="M718 518 L490 537" />
-  </g>
-
-  <g class="mono" fill="#7f93a8" font-size="11" letter-spacing=".4">
-    <text x="44" y="650">OMITTED BY DESIGN: hostnames, IP addresses, VM names, ports, routes, live service names, key names,</text>
-    <text x="44" y="674">mount paths, logs, incidents, and recovery paths.</text>
-    <text x="44" y="700">PUBLIC CLAIM DISCIPLINE: measured boundaries get receipts; deeper containment remains separately scoped.</text>
-  </g>
+  <text class="mono small" x="54" y="641">Grouping organizes policy; isolation depends on controls and observed behavior.</text>
+  <text class="mono small" x="54" y="665">This example is not containment evidence or proof of a successful recovery drill.</text>
+  <text class="mono tiny" x="54" y="693">OMITTED: hostnames, IPs, VM names, inventory, routes, ports, service names, and recovery paths.</text>
 </svg>
