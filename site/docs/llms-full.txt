@@ -21,6 +21,7 @@ BoundaryKit is a vendor-neutral framework and packet checker CLI informed by a r
 - [Verification model](verification.md) — distinguish narrative, static checks, fictional examples, historical scoped observations, and production evidence.
 - [Threat model](threat-model.md) and [security methodology](security-methodology.md) — assets, attacker paths, and control assumptions.
 - [Packet CLI](cli.md) — `boundarykit check` / `boundarykit new`: structural checks and scaffolding for adoption packets.
+- [Using BoundaryKit in CI](ci.md) — composite GitHub Action and plain-Python workflow example.
 - [Governance and claim discipline](architecture/04-production-governance.md) — tiers, canaries, tool and provider objectives, and promotion gates.
 - [Promotion control plane](architecture/02-promotion-control-plane.md) — dry-run/review and rollback design.
 - [Gated preview access](architecture/05-secure-gated-agent-preview-access.md) — temporary access pattern; separate authorization required.
@@ -325,12 +326,64 @@ Install the package (`pip install -e .`) to get the `boundarykit` command.
 
 Exit codes: `0` pass, `1` failed checks, `2` unreadable input.
 
+See [Using BoundaryKit in CI](ci.md) for a GitHub Action and workflow example.
+
 ## What it does not do
 
 It does not judge whether evidence is real, whether a boundary is enforced, or
 whether a probe was actually run. Passing `boundarykit check` is a structural
 prerequisite for review, not a runtime result. A packet can pass every check and
 still be wrong or fictional.
+
+
+---
+
+Rendered page: https://agent-vm.sabe.dev/docs/ci.html
+
+# Using BoundaryKit in CI
+
+`boundarykit check` exits non-zero when a packet is structurally invalid, so it
+can gate a pull request that adds or edits an adoption packet.
+
+## Composite action
+
+This repository is also a composite GitHub Action:
+
+```yaml
+name: boundarykit
+on: [pull_request]
+jobs:
+  packet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: sambegui/BoundaryKit@v1.3.0
+        with:
+          path: packets/my-workload.md
+```
+
+Inputs: `path` (packet markdown file, required) and `json` (`true` to print the
+check result as JSON, default `false`).
+
+## Plain Python
+
+If you prefer not to use the action, install the package from this repository
+and call it directly:
+
+```yaml
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - run: |
+          git clone --depth 1 https://github.com/sambegui/BoundaryKit /tmp/boundarykit
+          python -m pip install --quiet /tmp/boundarykit
+          boundarykit check packets/my-workload.md
+```
+
+`boundarykit check` is a structural check (sections, record ids, crossing/probe
+references, NOT RUN discipline); it does not run probes or judge evidence. See
+[Packet CLI](cli.md) for the rule list.
 
 
 ---

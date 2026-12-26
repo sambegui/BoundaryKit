@@ -41,6 +41,8 @@ scoped to the workload, version, and boundary actually measured.
   scan) and `scripts/public-safety-scan`.
 - A small [packet CLI](docs/cli.md): `boundarykit check <packet.md>` validates the
   packet structure and `boundarykit new <workload>` prints a blank scaffold.
+- A composite [GitHub Action](action.yml) and [CI guide](docs/ci.md) for gating packets
+  in pull requests.
 
 ## Quickstart
 

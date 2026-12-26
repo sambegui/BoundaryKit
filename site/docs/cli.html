@@ -297,7 +297,7 @@
       <div class="top-nav-group">
         <a href="../docs/worked-example.html" class="top-nav-link" title="Fictional Worked Example">← Prev</a>
         <span class="top-nav-separator">|</span>
-        <a href="../docs/verification.html" class="top-nav-link" title="Verification Model">Next →</a>
+        <a href="../docs/ci.html" class="top-nav-link" title="Using BoundaryKit in CI">Next →</a>
       </div>
     </header>
     <main>
@@ -337,6 +337,7 @@ PYTHONPATH=src python3 -m boundarykit new my-workload
 <p><code>check --json</code> prints one JSON object (<code>path</code>, <code>ok</code>, <code>problems</code>, <code>record_ids</code>,
 <code>crossings</code>, <code>probes</code>, <code>evidence_level</code>) instead of text; exit codes are unchanged.</p>
 <p>Exit codes: <code>0</code> pass, <code>1</code> failed checks, <code>2</code> unreadable input.</p>
+<p>See <a href="ci.html">Using BoundaryKit in CI</a> for a GitHub Action and workflow example.</p>
 <h2 id="what-it-does-not-do">What it does not do</h2>
 <p>It does not judge whether evidence is real, whether a boundary is enforced, or
 whether a probe was actually run. Passing <code>boundarykit check</code> is a structural
@@ -348,9 +349,9 @@ still be wrong or fictional.</p>
         <span class="nav-label">← Previous page</span>
         <span class="nav-title">Fictional Worked Example</span>
       </a>
-      <a href="../docs/verification.html" class="nav-next">
+      <a href="../docs/ci.html" class="nav-next">
         <span class="nav-label">Next page →</span>
-        <span class="nav-title">Verification Model</span>
+        <span class="nav-title">Using BoundaryKit in CI</span>
       </a>
     </nav>
     <footer>

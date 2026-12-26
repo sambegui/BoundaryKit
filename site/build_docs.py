@@ -438,6 +438,7 @@ def main():
         ('adoption-guide.md', 'docs/adoption-guide.html', '../', 'Adoption Guide'),
         ('worked-example.md', 'docs/worked-example.html', '../', 'Fictional Worked Example'),
         ('cli.md', 'docs/cli.html', '../', 'Packet CLI'),
+        ('ci.md', 'docs/ci.html', '../', 'Using BoundaryKit in CI'),
         ('verification.md', 'docs/verification.html', '../', 'Verification Model'),
         ('evidence/governed-agent-workload-case-study.md', 'docs/evidence/governed-agent-workload-case-study.html', '../../', 'Implementation Experience'),
         ('architecture/00-overview.md', 'docs/architecture/00-overview.html', '../../', 'Architecture and Tool Mapping'),
