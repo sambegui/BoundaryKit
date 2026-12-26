@@ -1,0 +1,53 @@
+import contextlib
+import io
+import json
+import pathlib
+import sys
+import tempfile
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from boundarykit.cli import main  # noqa: E402
+
+
+def run_cli(*argv):
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        code = main(list(argv))
+    return code, out.getvalue()
+
+
+class CliTests(unittest.TestCase):
+    def test_check_json_ok_on_worked_example(self):
+        code, out = run_cli(
+            "check", "--json", str(ROOT / "docs" / "worked-example.md")
+        )
+        self.assertEqual(code, 0)
+        data = json.loads(out)
+        self.assertTrue(data["ok"])
+        self.assertEqual(data["problems"], [])
+        self.assertEqual(data["crossings"], 6)
+        self.assertEqual(data["probes"], 12)
+        self.assertEqual(data["evidence_level"], "example_only_design")
+
+    def test_check_json_reports_problems_with_exit_1(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "packet.md"
+            path.write_text("nothing here\n", encoding="utf-8")
+            code, out = run_cli("check", "--json", str(path))
+        self.assertEqual(code, 1)
+        data = json.loads(out)
+        self.assertFalse(data["ok"])
+        self.assertTrue(data["problems"])
+
+    def test_check_text_output_unchanged(self):
+        code, out = run_cli("check", str(ROOT / "docs" / "worked-example.md"))
+        self.assertEqual(code, 0)
+        self.assertTrue(out.startswith("OK    "))
+        self.assertIn("crossings: 6  probes: 12", out)
+
+
+if __name__ == "__main__":
+    unittest.main()

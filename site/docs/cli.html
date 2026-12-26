@@ -327,6 +327,8 @@ PYTHONPATH=src python3 -m boundarykit new my-workload
 <li><code>boundarykit new &lt;workload&gt; [-o FILE]</code> prints (or writes) a blank five-record
   packet for that workload.</li>
 </ul>
+<p><code>check --json</code> prints one JSON object (<code>path</code>, <code>ok</code>, <code>problems</code>, <code>record_ids</code>,
+<code>crossings</code>, <code>probes</code>, <code>evidence_level</code>) instead of text; exit codes are unchanged.</p>
 <p>Exit codes: <code>0</code> pass, <code>1</code> failed checks, <code>2</code> unreadable input.</p>
 <h2 id="what-it-does-not-do">What it does not do</h2>
 <p>It does not judge whether evidence is real, whether a boundary is enforced, or
