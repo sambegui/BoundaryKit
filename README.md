@@ -8,9 +8,10 @@
 
 BoundaryKit maps the trust boundaries a workload actually has, picks the smallest
 tool surface that still does the job, and turns the result into a reviewable
-packet with explicit design and runtime gates. It is documentation-first and
-informed by a running local implementation. The repository was renamed from
-`sambegui/agent-vm`; the public site is [agent-vm.sabe.dev](https://agent-vm.sabe.dev/).
+packet with explicit design and runtime gates. It is a framework plus a small
+packet checker CLI, informed by a running local implementation. The repository
+was renamed from `sambegui/agent-vm`; the public site is
+[agent-vm.sabe.dev](https://agent-vm.sabe.dev/).
 
 **Start here:** [Adoption guide](docs/adoption-guide.md) · [Worked example](docs/worked-example.md) · [Case study](docs/evidence/governed-agent-workload-case-study.md) · [Verification model](docs/verification.md) · [Documentation index](docs/index.md)
 
@@ -137,12 +138,12 @@ conceptual overclaims; scanner success is necessary, not sufficient.
 
 ## Status and license
 
-BoundaryKit retains historical acceptance-design lessons while presenting a
-vendor-neutral adoption pattern. This local closeout retires legacy runnable labs
-and narrows public claims; it does not archive the repository or rerun runtime
-tests. The 2026-10-03 operator report dates the architecture narrative, not any
-boundary test. BoundaryKit is not a turnkey product. Licensed under **MIT** (see
-`LICENSE`).
+BoundaryKit is an active public framework: the five-stage adoption method, the
+worked example, the case study, and the `boundarykit` packet checker CLI (latest
+release v1.1.0). The legacy runnable labs from the earlier acceptance design are
+retired; the framework and its tooling are maintained here. The 2026-10-03
+operator report dates the architecture narrative, not any boundary test.
+BoundaryKit is not a turnkey product. Licensed under **MIT** (see `LICENSE`).
 
 Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md) and
 [SECURITY.md](SECURITY.md).
