@@ -7,7 +7,7 @@ Rendered page: https://agent-vm.sabe.dev/docs/index.html
 
 # Documentation index
 
-BoundaryKit is a documentation-first, vendor-neutral framework informed by a running local implementation of untrusted, tool-wielding agents. The case study describes that operational experience; the fictional worked example teaches the method without publishing private configuration. OpenShell and Ansible are used locally, but are not prerequisites for adopters.
+BoundaryKit is a vendor-neutral framework and packet checker CLI informed by a running local implementation of untrusted, tool-wielding agents. The case study describes that operational experience; the fictional worked example teaches the method without publishing private configuration. OpenShell and Ansible are used locally, but are not prerequisites for adopters.
 
 ## Main reading path
 

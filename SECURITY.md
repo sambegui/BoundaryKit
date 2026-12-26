@@ -1,7 +1,7 @@
 # Security policy
 
-This repository is a documentation-first, vendor-neutral adoption framework with a fictional worked
-example and scoped historical observations. It is not a deployable platform or production proof.
+This repository is a vendor-neutral adoption framework with a fictional worked
+example, a packet checker CLI, and scoped historical observations. It is not a deployable platform or production proof.
 It contains no live credentials, private inventories, or operational topology.
 
 ## Reporting security issues
