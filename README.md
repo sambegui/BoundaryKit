@@ -42,6 +42,18 @@ scoped to the workload, version, and boundary actually measured.
 - A small [packet CLI](docs/cli.md): `boundarykit check <packet.md>` validates the
   packet structure and `boundarykit new <workload>` prints a blank scaffold.
 
+## Quickstart
+
+```bash
+PYTHONPATH=src python3 -m boundarykit new my-workload -o my-workload-packet.md
+# fill the five records, then:
+PYTHONPATH=src python3 -m boundarykit check my-workload-packet.md
+```
+
+`check` validates packet structure (sections, record ids, crossing/probe
+references, NOT RUN discipline), not whether evidence is real. See
+[docs/cli.md](docs/cli.md).
+
 ## Operational experience behind the framework
 
 The operator runs a local implementation using a generic host, an operator-core VM,
