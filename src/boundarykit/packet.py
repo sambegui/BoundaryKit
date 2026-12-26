@@ -21,6 +21,8 @@ SECTION_SPECS: tuple[tuple[str, str], ...] = (
 
 _IDENTITY_FIELDS = ("workload", "revision", "date", "evidence level", "risk tier")
 
+EVIDENCE_LEVEL_KEYWORDS = ("design", "example", "fictional")
+
 _HEADING = re.compile(
     r"^#{1,6}\s+(?:\d+\.\s+)?"
     r"(Boundary record|Capability contract|Placement decision|"
@@ -137,7 +139,7 @@ def check(text: str) -> tuple[list[str], PacketSummary]:
 
     if summary.evidence_level:
         level = summary.evidence_level.lower()
-        design_only = any(k in level for k in ("design", "example", "fictional"))
+        design_only = any(k in level for k in EVIDENCE_LEVEL_KEYWORDS)
         if design_only and "NOT RUN" not in text:
             problems.append(
                 "design-level evidence level must mark unexecuted checks NOT RUN"
@@ -184,3 +186,20 @@ TBD
 
 All runtime checks are **NOT RUN** until observed at the named boundary.
 """
+
+
+def rules() -> dict:
+    """Machine-readable summary of the structural rules check() enforces."""
+    return {
+        "name": "boundarykit-adoption-packet",
+        "version": 1,
+        "sections": [
+            {"name": name, "id_prefix": prefix} for name, prefix in SECTION_SPECS
+        ],
+        "identity_fields": list(_IDENTITY_FIELDS),
+        "crossing_id_pattern": r"^C\d+$",
+        "probe_id_pattern": r"^P\d+$",
+        "probe_must_reference_crossing": True,
+        "design_evidence_keywords": list(EVIDENCE_LEVEL_KEYWORDS),
+        "design_requires_not_run": True,
+    }

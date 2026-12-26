@@ -324,8 +324,15 @@ PYTHONPATH=src python3 -m boundarykit new my-workload
     references an undefined crossing;</li>
 <li>a design-level packet (<code>evidence level</code> containing design / example /
     fictional) marks its unexecuted checks <strong>NOT RUN</strong>.</li>
-<li><code>boundarykit new &lt;workload&gt; [-o FILE]</code> prints (or writes) a blank five-record
-  packet for that workload.</li>
+<li>
+<p><code>boundarykit new &lt;workload&gt; [-o FILE]</code> prints (or writes) a blank five-record
+  packet for that workload.</p>
+</li>
+<li>
+<p><code>boundarykit schema</code> prints the packet structure rules as one JSON document
+  (sections and id prefixes, identity fields, crossing/probe patterns, design
+  evidence keywords) for editors and tooling.</p>
+</li>
 </ul>
 <p><code>check --json</code> prints one JSON object (<code>path</code>, <code>ok</code>, <code>problems</code>, <code>record_ids</code>,
 <code>crossings</code>, <code>probes</code>, <code>evidence_level</code>) instead of text; exit codes are unchanged.</p>
