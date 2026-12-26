@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from . import __version__
-from .packet import check, scaffold
+from .packet import check, rules, scaffold
 
 
 def _cmd_check(args: argparse.Namespace) -> int:
@@ -44,6 +44,11 @@ def _cmd_check(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_schema(args: argparse.Namespace) -> int:
+    print(json.dumps(rules(), indent=2, sort_keys=True))
+    return 0
+
+
 def _cmd_new(args: argparse.Namespace) -> int:
     template = scaffold(args.workload)
     if args.out:
@@ -66,6 +71,9 @@ def main(argv: list[str] | None = None) -> int:
     p_check.add_argument("path", help="path to the packet .md file")
     p_check.add_argument("--json", action="store_true", help="print the result as JSON")
     p_check.set_defaults(func=_cmd_check)
+
+    p_schema = sub.add_parser("schema", help="print the packet structure rules as JSON")
+    p_schema.set_defaults(func=_cmd_schema)
 
     p_new = sub.add_parser("new", help="print a blank five-record adoption packet")
     p_new.add_argument("workload", help="workload slug used in the record ids")

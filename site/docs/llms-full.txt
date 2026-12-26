@@ -316,6 +316,10 @@ Install the package (`pip install -e .`) to get the `boundarykit` command.
 - `boundarykit new <workload> [-o FILE]` prints (or writes) a blank five-record
   packet for that workload.
 
+- `boundarykit schema` prints the packet structure rules as one JSON document
+  (sections and id prefixes, identity fields, crossing/probe patterns, design
+  evidence keywords) for editors and tooling.
+
 `check --json` prints one JSON object (`path`, `ok`, `problems`, `record_ids`,
 `crossings`, `probes`, `evidence_level`) instead of text; exit codes are unchanged.
 

@@ -5,6 +5,7 @@ All notable changes to the public BoundaryKit repository.
 ## Unreleased
 
 - `boundarykit check --json` prints the check result as one JSON object (#8).
+- `boundarykit schema` prints the packet structure rules as JSON (#9).
 
 ## 1.1.0 - 2026-12-26
 

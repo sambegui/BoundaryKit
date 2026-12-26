@@ -42,6 +42,17 @@ class CliTests(unittest.TestCase):
         self.assertFalse(data["ok"])
         self.assertTrue(data["problems"])
 
+    def test_schema_lists_sections_and_fields(self):
+        code, out = run_cli("schema")
+        self.assertEqual(code, 0)
+        data = json.loads(out)
+        self.assertEqual(
+            [section["id_prefix"] for section in data["sections"]],
+            ["BR", "CC", "PD", "DS", "RR"],
+        )
+        self.assertIn("evidence level", data["identity_fields"])
+        self.assertTrue(data["probe_must_reference_crossing"])
+
     def test_check_text_output_unchanged(self):
         code, out = run_cli("check", str(ROOT / "docs" / "worked-example.md"))
         self.assertEqual(code, 0)
