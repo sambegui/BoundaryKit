@@ -2,6 +2,13 @@
 
 All notable changes to the public BoundaryKit repository.
 
+## 1.5.0 - 2026-12-26
+
+- `boundarykit doctor [path]`: local readiness check (Python version, git,...
+  pre-commit, git repository, and `check` on every packet under `./packets`).
+- docs/install.md: install steps and the doctor output; linked from README,
+  docs/cli.md and the docs index.
+
 ## 1.4.0 - 2026-12-26
 
 - `boundarykit check` accepts several packet paths; exit code is the worst result.

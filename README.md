@@ -46,6 +46,9 @@ scoped to the workload, version, and boundary actually measured.
 
 ## Quickstart
 
+Install it (`pip install .`, see [Install and readiness](docs/install.md)) or run
+from a checkout with `PYTHONPATH=src`. Then:
+
 ```bash
 PYTHONPATH=src python3 -m boundarykit new my-workload -o my-workload-packet.md
 # fill the five records, then:
@@ -53,8 +56,9 @@ PYTHONPATH=src python3 -m boundarykit check my-workload-packet.md
 ```
 
 `check` validates packet structure (sections, record ids, crossing/probe
-references, NOT RUN discipline), not whether evidence is real. See
-[docs/cli.md](docs/cli.md).
+references, NOT RUN discipline), not whether evidence is real. `boundarykit doctor`
+reports local readiness (Python, git, pre-commit, packets in `./packets`). See
+[docs/cli.md](docs/cli.md) and [docs/install.md](docs/install.md).
 
 ## Operational experience behind the framework
 
