@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from datetime import date
 from pathlib import Path
 
 from . import __version__
@@ -64,13 +65,47 @@ def _cmd_schema(args: argparse.Namespace) -> int:
     return 0
 
 
+def _ask(label: str, default: str | None = None) -> str:
+    suffix = f" [{default}]" if default is not None else ""
+    try:
+        answer = input(f"{label}{suffix}: ")
+    except EOFError:
+        answer = ""
+    answer = answer.strip()
+    return answer or (default or "")
+
+
 def _cmd_new(args: argparse.Namespace) -> int:
-    template = scaffold(args.workload)
+    workload = args.workload
+    fields: dict[str, str] = {}
+    if args.interactive:
+        if not workload:
+            workload = _ask("workload slug (e.g. demo-work)")
+        if not workload:
+            print("boundarykit: workload slug is required", file=sys.stderr)
+            return 2
+        fields["owner"] = _ask("owner/reviewer role", "operator")
+        fields["risk_tier"] = _ask("risk tier", "L1 bounded read-only")
+        fields["revision"] = _ask("revision", "0")
+        fields["date"] = _ask("date", date.today().isoformat())
+        fields["evidence_level"] = _ask("evidence level", "example_only_design")
+    elif not workload:
+        print("boundarykit: workload is required (or use --interactive)", file=sys.stderr)
+        return 2
+    template = scaffold(workload, **fields)
     if args.out:
         Path(args.out).write_text(template, encoding="utf-8")
         print(f"wrote {args.out}")
     else:
         print(template, end="")
+    return 0
+
+
+def _cmd_init(args: argparse.Namespace) -> int:
+    from .init_project import init
+
+    for message in init(Path(args.path).expanduser(), packet=args.packet):
+        print(message)
     return 0
 
 
@@ -100,9 +135,15 @@ def main(argv: list[str] | None = None) -> int:
     p_schema.set_defaults(func=_cmd_schema)
 
     p_new = sub.add_parser("new", help="print a blank five-record adoption packet")
-    p_new.add_argument("workload", help="workload slug used in the record ids")
+    p_new.add_argument("workload", nargs="?", help="workload slug used in the record ids")
+    p_new.add_argument("--interactive", action="store_true", help="prompt for the shared identity fields")
     p_new.add_argument("-o", "--out", help="write to this file instead of stdout")
     p_new.set_defaults(func=_cmd_new)
+
+    p_init = sub.add_parser("init", help="create packets/ and a pre-commit config in a project")
+    p_init.add_argument("path", nargs="?", default=".", help="project directory (default: current directory)")
+    p_init.add_argument("--packet", help="also write a starter packet for this workload slug")
+    p_init.set_defaults(func=_cmd_init)
 
     args = parser.parse_args(argv)
     return args.func(args)
