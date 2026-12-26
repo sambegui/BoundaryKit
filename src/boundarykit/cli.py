@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -18,6 +19,17 @@ def _cmd_check(args: argparse.Namespace) -> int:
         print(f"boundarykit: cannot read {path}: {exc}", file=sys.stderr)
         return 2
     problems, summary = check(text)
+    if args.json:
+        print(json.dumps({
+            "path": str(path),
+            "ok": not problems,
+            "problems": problems,
+            "record_ids": summary.record_ids,
+            "crossings": len(summary.crossings),
+            "probes": len(summary.probes),
+            "evidence_level": summary.evidence_level,
+        }, sort_keys=True))
+        return 1 if problems else 0
     if problems:
         print(f"FAIL  {path}")
         for problem in problems:
@@ -52,6 +64,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p_check = sub.add_parser("check", help="check an adoption packet markdown file")
     p_check.add_argument("path", help="path to the packet .md file")
+    p_check.add_argument("--json", action="store_true", help="print the result as JSON")
     p_check.set_defaults(func=_cmd_check)
 
     p_new = sub.add_parser("new", help="print a blank five-record adoption packet")

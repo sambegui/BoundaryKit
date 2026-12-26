@@ -2,6 +2,10 @@
 
 All notable changes to the public BoundaryKit repository.
 
+## Unreleased
+
+- `boundarykit check --json` prints the check result as one JSON object (#8).
+
 ## 1.1.0 - 2026-12-26
 
 - `boundarykit` CLI and Python package: `check` validates the structure of an adoption

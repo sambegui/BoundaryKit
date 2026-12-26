@@ -316,6 +316,9 @@ Install the package (`pip install -e .`) to get the `boundarykit` command.
 - `boundarykit new <workload> [-o FILE]` prints (or writes) a blank five-record
   packet for that workload.
 
+`check --json` prints one JSON object (`path`, `ok`, `problems`, `record_ids`,
+`crossings`, `probes`, `evidence_level`) instead of text; exit codes are unchanged.
+
 Exit codes: `0` pass, `1` failed checks, `2` unreadable input.
 
 ## What it does not do
