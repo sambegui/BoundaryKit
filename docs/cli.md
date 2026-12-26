@@ -33,6 +33,10 @@ Install the package (`pip install -e .`) to get the `boundarykit` command.
 - `boundarykit schema` prints the packet structure rules as one JSON document
   (sections and id prefixes, identity fields, crossing/probe patterns, design
   evidence keywords) for editors and tooling.
+- `boundarykit doctor [path]` checks local readiness: Python version, git and
+  pre-commit on PATH, whether the directory is a git repository, and
+  `boundarykit check` on every packet under `./packets` (or the given path).
+  Exits 1 if any check fails.
 
 `check --json` prints one JSON object (`path`, `ok`, `problems`, `record_ids`,
 `crossings`, `probes`, `evidence_level`) instead of text; exit codes are unchanged.

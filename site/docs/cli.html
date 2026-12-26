@@ -333,6 +333,10 @@ PYTHONPATH=src python3 -m boundarykit new my-workload
   (sections and id prefixes, identity fields, crossing/probe patterns, design
   evidence keywords) for editors and tooling.</p>
 </li>
+<li><code>boundarykit doctor [path]</code> checks local readiness: Python version, git and
+  pre-commit on PATH, whether the directory is a git repository, and
+  <code>boundarykit check</code> on every packet under <code>./packets</code> (or the given path).
+  Exits 1 if any check fails.</li>
 </ul>
 <p><code>check --json</code> prints one JSON object (<code>path</code>, <code>ok</code>, <code>problems</code>, <code>record_ids</code>,
 <code>crossings</code>, <code>probes</code>, <code>evidence_level</code>) instead of text; exit codes are unchanged.</p>

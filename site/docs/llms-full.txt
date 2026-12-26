@@ -22,6 +22,7 @@ BoundaryKit is a vendor-neutral framework and packet checker CLI informed by a r
 - [Threat model](threat-model.md) and [security methodology](security-methodology.md) — assets, attacker paths, and control assumptions.
 - [Packet CLI](cli.md) — `boundarykit check` / `boundarykit new`: structural checks and scaffolding for adoption packets.
 - [Using BoundaryKit in CI](ci.md) — composite GitHub Action and plain-Python workflow example.
+- [Install and readiness](install.md) — install the package and run `boundarykit doctor`.
 - [Governance and claim discipline](architecture/04-production-governance.md) — tiers, canaries, tool and provider objectives, and promotion gates.
 - [Promotion control plane](architecture/02-promotion-control-plane.md) — dry-run/review and rollback design.
 - [Gated preview access](architecture/05-secure-gated-agent-preview-access.md) — temporary access pattern; separate authorization required.
@@ -320,6 +321,10 @@ Install the package (`pip install -e .`) to get the `boundarykit` command.
 - `boundarykit schema` prints the packet structure rules as one JSON document
   (sections and id prefixes, identity fields, crossing/probe patterns, design
   evidence keywords) for editors and tooling.
+- `boundarykit doctor [path]` checks local readiness: Python version, git and
+  pre-commit on PATH, whether the directory is a git repository, and
+  `boundarykit check` on every packet under `./packets` (or the given path).
+  Exits 1 if any check fails.
 
 `check --json` prints one JSON object (`path`, `ok`, `problems`, `record_ids`,
 `crossings`, `probes`, `evidence_level`) instead of text; exit codes are unchanged.
@@ -404,6 +409,60 @@ repos:
 
 The hook definition is in `.pre-commit-hooks.yaml`; it runs `boundarykit check`
 on changed `packet`/`packets` markdown files.
+
+
+---
+
+Rendered page: https://agent-vm.sabe.dev/docs/install.html
+
+# Install and readiness
+
+BoundaryKit is a small Python package plus documentation. It needs Python 3.11+
+and, optionally, git.
+
+## Install
+
+From a checkout:
+
+```bash
+git clone https://github.com/sambegui/BoundaryKit
+cd BoundaryKit
+python3 -m venv .venv
+.venv/bin/pip install .
+.venv/bin/boundarykit --version
+```
+
+Directly from git (no clone):
+
+```bash
+python3 -m pip install "git+https://github.com/sambegui/BoundaryKit@v1.5.0"
+```
+
+For development, install in editable mode and run the checks:
+
+```bash
+.venv/bin/pip install -r requirements-docs.txt
+.venv/bin/pip install -e .
+make ci DOCS_PYTHON=.venv/bin/python
+```
+
+## Check the machine
+
+```bash
+boundarykit doctor
+boundarykit doctor ./packets
+```
+
+`doctor` reports, locally: Python version (>= 3.11), boundarykit version, git on
+PATH, pre-commit on PATH (optional), whether the directory is a git repository,
+and the result of `boundarykit check` for every markdown file under `./packets`
+(or the path given). Exit code is 0 when no check fails, 1 otherwise.
+
+## Where to go next
+
+- `boundarykit new my-workload -o packets/my-workload.md` to scaffold a packet;
+- [Packet CLI](cli.md) for `check`, `schema`, `new` and `doctor`;
+- [Using BoundaryKit in CI](ci.md) for the GitHub Action and pre-commit hook.
 
 
 ---

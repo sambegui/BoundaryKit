@@ -10,6 +10,7 @@ NOT RUN in the fictional walkthrough describes its example tests, not the operat
 - [Fictional Worked Example](https://agent-vm.sabe.dev/docs/worked-example.html)
 - [Packet CLI](https://agent-vm.sabe.dev/docs/cli.html)
 - [Using BoundaryKit in CI](https://agent-vm.sabe.dev/docs/ci.html)
+- [Install and Readiness](https://agent-vm.sabe.dev/docs/install.html)
 - [Verification Model](https://agent-vm.sabe.dev/docs/verification.html)
 - [Implementation Experience](https://agent-vm.sabe.dev/docs/evidence/governed-agent-workload-case-study.html)
 - [Architecture and Tool Mapping](https://agent-vm.sabe.dev/docs/architecture/00-overview.html)

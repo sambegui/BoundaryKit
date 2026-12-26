@@ -9,6 +9,7 @@ from pathlib import Path
 
 from . import __version__
 from .packet import check, rules, scaffold
+from .doctor import run as doctor_run
 
 
 def _cmd_check(args: argparse.Namespace) -> int:
@@ -50,6 +51,14 @@ def _cmd_check(args: argparse.Namespace) -> int:
     return exit_code
 
 
+def _cmd_doctor(args: argparse.Namespace) -> int:
+    checks = doctor_run(args.path)
+    print("boundarykit doctor")
+    for item in checks:
+        print(f"  {item.level:<5} {item.name:<14} {item.detail}")
+    return 1 if any(item.level == "fail" for item in checks) else 0
+
+
 def _cmd_schema(args: argparse.Namespace) -> int:
     print(json.dumps(rules(), indent=2, sort_keys=True))
     return 0
@@ -77,6 +86,15 @@ def main(argv: list[str] | None = None) -> int:
     p_check.add_argument("paths", nargs="+", help="packet .md file(s) to check")
     p_check.add_argument("--json", action="store_true", help="print the result as JSON")
     p_check.set_defaults(func=_cmd_check)
+
+    p_doctor = sub.add_parser("doctor", help="check local readiness for BoundaryKit")
+    p_doctor.add_argument(
+        "path",
+        nargs="?",
+        default=None,
+        help="packet file or directory to inspect (default: current directory)",
+    )
+    p_doctor.set_defaults(func=_cmd_doctor)
 
     p_schema = sub.add_parser("schema", help="print the packet structure rules as JSON")
     p_schema.set_defaults(func=_cmd_schema)
