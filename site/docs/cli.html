@@ -313,7 +313,7 @@ PYTHONPATH=src python3 -m boundarykit new my-workload
 <p>Install the package (<code>pip install -e .</code>) to get the <code>boundarykit</code> command.</p>
 <h2 id="commands">Commands</h2>
 <ul>
-<li><code>boundarykit check &lt;packet.md&gt;</code> checks the packet's structure:</li>
+<li><code>boundarykit check &lt;packet.md&gt; [...]</code> checks the packet's structure:</li>
 <li>all five named outputs are present (Boundary record, Capability contract,
     Placement decision, Desired-state record, Recovery rehearsal record) with
     record ids using the right prefix (<code>BR-</code>, <code>CC-</code>, <code>PD-</code>, <code>DS-</code>, <code>RR-</code>);</li>
@@ -336,7 +336,9 @@ PYTHONPATH=src python3 -m boundarykit new my-workload
 </ul>
 <p><code>check --json</code> prints one JSON object (<code>path</code>, <code>ok</code>, <code>problems</code>, <code>record_ids</code>,
 <code>crossings</code>, <code>probes</code>, <code>evidence_level</code>) instead of text; exit codes are unchanged.</p>
-<p>Exit codes: <code>0</code> pass, <code>1</code> failed checks, <code>2</code> unreadable input.</p>
+<p>Exit codes: <code>0</code> pass, <code>1</code> failed checks, <code>2</code> unreadable input.
+Several paths can be passed to <code>check</code> in one invocation; the exit code is the
+worst result (2 over 1 over 0).</p>
 <p>See <a href="ci.html">Using BoundaryKit in CI</a> for a GitHub Action and workflow example.</p>
 <h2 id="what-it-does-not-do">What it does not do</h2>
 <p>It does not judge whether evidence is real, whether a boundary is enforced, or

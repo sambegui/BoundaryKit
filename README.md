@@ -120,6 +120,7 @@ actual enforcement layer.
 | `site/` | Static public site for `agent-vm.sabe.dev` |
 | `platform/` | Historical acceptance-design lessons; runnable fixtures retired |
 | `examples/` | Illustrative policy and manifest examples with fictional values |
+| `examples/packets/minimal.md` | Smallest adoption packet that passes `boundarykit check` |
 | `scripts/public-safety-scan` | Static scan for common public-tier leak classes |
 | `src/boundarykit/` | Packet check and scaffold (`boundarykit check` / `new`) |
 

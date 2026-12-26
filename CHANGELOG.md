@@ -2,6 +2,12 @@
 
 All notable changes to the public BoundaryKit repository.
 
+## 1.4.0 - 2026-12-26
+
+- `boundarykit check` accepts several packet paths; exit code is the worst result.
+- `.pre-commit-hooks.yaml` and a pre-commit snippet in docs/ci.md.
+- `examples/packets/minimal.md`: the smallest packet that passes `boundarykit check`.
+
 ## 1.3.0 - 2026-12-26
 
 - Composite GitHub Action (`action.yml`) and `docs/ci.md`: run `boundarykit check` on

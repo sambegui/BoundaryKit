@@ -16,7 +16,7 @@ Install the package (`pip install -e .`) to get the `boundarykit` command.
 
 ## Commands
 
-- `boundarykit check <packet.md>` checks the packet's structure:
+- `boundarykit check <packet.md> [...]` checks the packet's structure:
   - all five named outputs are present (Boundary record, Capability contract,
     Placement decision, Desired-state record, Recovery rehearsal record) with
     record ids using the right prefix (`BR-`, `CC-`, `PD-`, `DS-`, `RR-`);
@@ -38,6 +38,8 @@ Install the package (`pip install -e .`) to get the `boundarykit` command.
 `crossings`, `probes`, `evidence_level`) instead of text; exit codes are unchanged.
 
 Exit codes: `0` pass, `1` failed checks, `2` unreadable input.
+Several paths can be passed to `check` in one invocation; the exit code is the
+worst result (2 over 1 over 0).
 
 See [Using BoundaryKit in CI](ci.md) for a GitHub Action and workflow example.
 
