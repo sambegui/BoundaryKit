@@ -2,6 +2,13 @@
 
 All notable changes to the public BoundaryKit repository.
 
+## 1.3.0 - 2026-12-26
+
+- Composite GitHub Action (`action.yml`) and `docs/ci.md`: run `boundarykit check` on
+  a packet in a pull request.
+- README links the action and CI guide; `make ci` parses `action.yml` and scans
+  `pyproject.toml`.
+
 ## 1.2.0 - 2026-12-26
 
 - `boundarykit check --json` prints the check result as one JSON object (#8).

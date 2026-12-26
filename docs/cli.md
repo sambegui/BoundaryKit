@@ -39,6 +39,8 @@ Install the package (`pip install -e .`) to get the `boundarykit` command.
 
 Exit codes: `0` pass, `1` failed checks, `2` unreadable input.
 
+See [Using BoundaryKit in CI](ci.md) for a GitHub Action and workflow example.
+
 ## What it does not do
 
 It does not judge whether evidence is real, whether a boundary is enforced, or
