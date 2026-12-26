@@ -2,6 +2,14 @@
 
 All notable changes to the public BoundaryKit repository.
 
+## 1.1.0 - 2026-12-26
+
+- `boundarykit` CLI and Python package: `check` validates the structure of an adoption
+  packet (five named outputs, shared record id suffix, crossing/probe references,
+  NOT RUN discipline); `new` prints a blank five-record scaffold.
+- Tests for the checker and scaffold; `make packet` runs the check on
+  `docs/worked-example.md`, wired into `make ci`.
+
 ## 1.0.0 - 2026-12-26
 
 First packaged public release.

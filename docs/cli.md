@@ -1,0 +1,40 @@
+# BoundaryKit CLI
+
+`boundarykit` is a small Python (3.11+) tool for adoption packets. It checks the
+structure of a packet markdown file and prints a blank five-record scaffold.
+It is a convenience over the [adoption guide](adoption-guide.md), not a
+replacement for review.
+
+## Run from a checkout
+
+```bash
+PYTHONPATH=src python3 -m boundarykit check docs/worked-example.md
+PYTHONPATH=src python3 -m boundarykit new my-workload
+```
+
+Install the package (`pip install -e .`) to get the `boundarykit` command.
+
+## Commands
+
+- `boundarykit check <packet.md>` checks the packet's structure:
+  - all five named outputs are present (Boundary record, Capability contract,
+    Placement decision, Desired-state record, Recovery rehearsal record) with
+    record ids using the right prefix (`BR-`, `CC-`, `PD-`, `DS-`, `RR-`);
+  - the record ids share one workload/revision suffix;
+  - the shared record identity fields appear (workload, revision, date, evidence
+    level, risk tier);
+  - every crossing `C#` is referenced by at least one probe `P#`, and no probe
+    references an undefined crossing;
+  - a design-level packet (`evidence level` containing design / example /
+    fictional) marks its unexecuted checks **NOT RUN**.
+- `boundarykit new <workload> [-o FILE]` prints (or writes) a blank five-record
+  packet for that workload.
+
+Exit codes: `0` pass, `1` failed checks, `2` unreadable input.
+
+## What it does not do
+
+It does not judge whether evidence is real, whether a boundary is enforced, or
+whether a probe was actually run. Passing `boundarykit check` is a structural
+prerequisite for review, not a runtime result. A packet can pass every check and
+still be wrong or fictional.

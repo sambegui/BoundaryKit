@@ -2,13 +2,13 @@ SHELL := /usr/bin/env bash
 
 DOCS_PYTHON ?= python3
 DOCS_REQUIREMENTS ?= requirements-docs.txt
-PYTHON_FILES := site/build_docs.py scripts/public-safety-scan $(wildcard scripts/*.py tests/*.py)
+PYTHON_FILES := site/build_docs.py scripts/public-safety-scan $(wildcard scripts/*.py) $(wildcard src/boundarykit/*.py) $(wildcard tests/*.py)
 YAML_FILES := $(shell find .github examples -type f \( -name '*.yml' -o -name '*.yaml' \) | sort)
 PUBLIC_PATHS := README.md SECURITY.md LICENSE Makefile requirements-docs.txt docs site examples platform deploy scripts tests .github
 
-.PHONY: ci syntax yaml test public-safety site-check docs docs-build docs-deps
+.PHONY: ci syntax yaml test packet public-safety site-check docs docs-build docs-deps
 
-ci: syntax yaml test public-safety
+ci: syntax yaml test packet public-safety
 
 syntax:
 	$(DOCS_PYTHON) -c 'import ast, pathlib, sys; [ast.parse(pathlib.Path(p).read_text(), filename=p) for p in sys.argv[1:]]; print("Python syntax: PASS")' $(PYTHON_FILES)
@@ -21,7 +21,10 @@ yaml:
 	fi
 
 test:
-	$(DOCS_PYTHON) -m unittest discover -s tests -v
+	PYTHONPATH=src $(DOCS_PYTHON) -m unittest discover -s tests -v
+
+packet:
+	PYTHONPATH=src $(DOCS_PYTHON) -m boundarykit check docs/worked-example.md
 
 public-safety: site-check
 	$(DOCS_PYTHON) scripts/public-safety-scan $(PUBLIC_PATHS)
