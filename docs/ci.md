@@ -23,6 +23,9 @@ jobs:
 Inputs: `path` (packet markdown file, required) and `json` (`true` to print the
 check result as JSON, default `false`).
 
+This repository runs the action on `docs/worked-example.md` in
+`.github/workflows/action-selftest.yml` on every push.
+
 ## Plain Python
 
 If you prefer not to use the action, install the package from this repository
