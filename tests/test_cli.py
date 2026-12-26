@@ -42,6 +42,16 @@ class CliTests(unittest.TestCase):
         self.assertFalse(data["ok"])
         self.assertTrue(data["problems"])
 
+    def test_check_accepts_multiple_paths(self):
+        worked = str(ROOT / "docs" / "worked-example.md")
+        code, out = run_cli("check", worked, worked)
+        self.assertEqual(code, 0)
+        self.assertEqual(out.count("OK    "), 2)
+
+    def test_check_unreadable_path_returns_2(self):
+        code, _out = run_cli("check", "/nonexistent/packet.md")
+        self.assertEqual(code, 2)
+
     def test_schema_lists_sections_and_fields(self):
         code, out = run_cli("schema")
         self.assertEqual(code, 0)

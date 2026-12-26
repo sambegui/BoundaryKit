@@ -45,3 +45,18 @@ and call it directly:
 `boundarykit check` is a structural check (sections, record ids, crossing/probe
 references, NOT RUN discipline); it does not run probes or judge evidence. See
 [Packet CLI](cli.md) for the rule list.
+
+## pre-commit
+
+Add the hook to `.pre-commit-config.yaml`:
+
+```yaml
+repos:
+  - repo: https://github.com/sambegui/BoundaryKit
+    rev: v1.4.0
+    hooks:
+      - id: boundarykit-check
+```
+
+The hook definition is in `.pre-commit-hooks.yaml`; it runs `boundarykit check`
+on changed `packet`/`packets` markdown files.

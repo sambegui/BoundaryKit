@@ -1,0 +1,7 @@
+- id: boundarykit-check
+  name: boundarykit check
+  description: Validate BoundaryKit adoption packet structure
+  entry: boundarykit check
+  language: python
+  types: [markdown]
+  files: '(^|/)packets?/.*\.md$'

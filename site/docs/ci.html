@@ -336,6 +336,16 @@ and call it directly:</p>
 <p><code>boundarykit check</code> is a structural check (sections, record ids, crossing/probe
 references, NOT RUN discipline); it does not run probes or judge evidence. See
 <a href="cli.html">Packet CLI</a> for the rule list.</p>
+<h2 id="pre-commit">pre-commit</h2>
+<p>Add the hook to <code>.pre-commit-config.yaml</code>:</p>
+<pre><code class="language-yaml">repos:
+  - repo: https://github.com/sambegui/BoundaryKit
+    rev: v1.4.0
+    hooks:
+      - id: boundarykit-check
+</code></pre>
+<p>The hook definition is in <code>.pre-commit-hooks.yaml</code>; it runs <code>boundarykit check</code>
+on changed <code>packet</code>/<code>packets</code> markdown files.</p>
     </main>
     <nav class="pagination-nav" aria-label="Documentation pages">
       <a href="../docs/cli.html" class="nav-prev">

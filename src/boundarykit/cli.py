@@ -12,36 +12,42 @@ from .packet import check, rules, scaffold
 
 
 def _cmd_check(args: argparse.Namespace) -> int:
-    path = Path(args.path)
-    try:
-        text = path.read_text(encoding="utf-8")
-    except OSError as exc:
-        print(f"boundarykit: cannot read {path}: {exc}", file=sys.stderr)
-        return 2
-    problems, summary = check(text)
-    if args.json:
-        print(json.dumps({
-            "path": str(path),
-            "ok": not problems,
-            "problems": problems,
-            "record_ids": summary.record_ids,
-            "crossings": len(summary.crossings),
-            "probes": len(summary.probes),
-            "evidence_level": summary.evidence_level,
-        }, sort_keys=True))
-        return 1 if problems else 0
-    if problems:
-        print(f"FAIL  {path}")
-        for problem in problems:
-            print(f"  - {problem}")
-        return 1
-    print(f"OK    {path}")
-    print(f"  records: {', '.join(summary.record_ids) or 'none'}")
-    print(
-        f"  crossings: {len(summary.crossings)}  probes: {len(summary.probes)}"
-        f"  evidence level: {summary.evidence_level or 'unknown'}"
-    )
-    return 0
+    exit_code = 0
+    for raw_path in args.paths:
+        path = Path(raw_path)
+        try:
+            text = path.read_text(encoding="utf-8")
+        except OSError as exc:
+            print(f"boundarykit: cannot read {path}: {exc}", file=sys.stderr)
+            exit_code = max(exit_code, 2)
+            continue
+        problems, summary = check(text)
+        if args.json:
+            print(json.dumps({
+                "path": str(path),
+                "ok": not problems,
+                "problems": problems,
+                "record_ids": summary.record_ids,
+                "crossings": len(summary.crossings),
+                "probes": len(summary.probes),
+                "evidence_level": summary.evidence_level,
+            }, sort_keys=True))
+            if problems:
+                exit_code = max(exit_code, 1)
+            continue
+        if problems:
+            print(f"FAIL  {path}")
+            for problem in problems:
+                print(f"  - {problem}")
+            exit_code = max(exit_code, 1)
+            continue
+        print(f"OK    {path}")
+        print(f"  records: {', '.join(summary.record_ids) or 'none'}")
+        print(
+            f"  crossings: {len(summary.crossings)}  probes: {len(summary.probes)}"
+            f"  evidence level: {summary.evidence_level or 'unknown'}"
+        )
+    return exit_code
 
 
 def _cmd_schema(args: argparse.Namespace) -> int:
@@ -68,7 +74,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_check = sub.add_parser("check", help="check an adoption packet markdown file")
-    p_check.add_argument("path", help="path to the packet .md file")
+    p_check.add_argument("paths", nargs="+", help="packet .md file(s) to check")
     p_check.add_argument("--json", action="store_true", help="print the result as JSON")
     p_check.set_defaults(func=_cmd_check)
 
