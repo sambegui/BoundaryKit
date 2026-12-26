@@ -324,9 +324,13 @@ PYTHONPATH=src python3 -m boundarykit new my-workload
     references an undefined crossing;</li>
 <li>a design-level packet (<code>evidence level</code> containing design / example /
     fictional) marks its unexecuted checks <strong>NOT RUN</strong>.</li>
+<li><code>boundarykit new &lt;workload&gt; [-o FILE] [--interactive]</code> prints (or writes) a blank
+  five-record packet for that workload. <code>--interactive</code> prompts for the shared
+  identity fields (owner, risk tier, revision, date, evidence level).</li>
 <li>
-<p><code>boundarykit new &lt;workload&gt; [-o FILE]</code> prints (or writes) a blank five-record
-  packet for that workload.</p>
+<p><code>boundarykit init [path] [--packet WORKLOAD]</code> creates <code>packets/</code> and a
+  <code>.pre-commit-config.yaml</code> with the boundarykit-check hook in a project; with
+  <code>--packet</code> it also writes a starter packet.</p>
 </li>
 <li>
 <p><code>boundarykit schema</code> prints the packet structure rules as one JSON document

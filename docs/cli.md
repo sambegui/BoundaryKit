@@ -27,8 +27,12 @@ Install the package (`pip install -e .`) to get the `boundarykit` command.
     references an undefined crossing;
   - a design-level packet (`evidence level` containing design / example /
     fictional) marks its unexecuted checks **NOT RUN**.
-- `boundarykit new <workload> [-o FILE]` prints (or writes) a blank five-record
-  packet for that workload.
+- `boundarykit new <workload> [-o FILE] [--interactive]` prints (or writes) a blank
+  five-record packet for that workload. `--interactive` prompts for the shared
+  identity fields (owner, risk tier, revision, date, evidence level).
+- `boundarykit init [path] [--packet WORKLOAD]` creates `packets/` and a
+  `.pre-commit-config.yaml` with the boundarykit-check hook in a project; with
+  `--packet` it also writes a starter packet.
 
 - `boundarykit schema` prints the packet structure rules as one JSON document
   (sections and id prefixes, identity fields, crossing/probe patterns, design

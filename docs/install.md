@@ -44,5 +44,7 @@ and the result of `boundarykit check` for every markdown file under `./packets`
 ## Where to go next
 
 - `boundarykit new my-workload -o packets/my-workload.md` to scaffold a packet;
+- `boundarykit init . --packet my-workload` to create `packets/` and a pre-commit
+  config in one step;
 - [Packet CLI](cli.md) for `check`, `schema`, `new` and `doctor`;
 - [Using BoundaryKit in CI](ci.md) for the GitHub Action and pre-commit hook.

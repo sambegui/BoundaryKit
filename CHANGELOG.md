@@ -2,6 +2,13 @@
 
 All notable changes to the public BoundaryKit repository.
 
+## 1.6.0 - 2026-12-26
+
+- `boundarykit new --interactive`: prompts for the shared identity fields (owner,
+  risk tier, revision, date, evidence level) and fills them into the scaffold.
+- `boundarykit init [path] [--packet WORKLOAD]`: creates `packets/` and a
+  `.pre-commit-config.yaml` with the boundarykit-check hook.
+
 ## 1.5.0 - 2026-12-26
 
 - `boundarykit doctor [path]`: local readiness check (Python version, git,...

@@ -148,13 +148,21 @@ def check(text: str) -> tuple[list[str], PacketSummary]:
     return problems, summary
 
 
-def scaffold(workload: str) -> str:
+def scaffold(
+    workload: str,
+    *,
+    revision: str = "TBD",
+    owner: str = "TBD",
+    date: str = "TBD",
+    risk_tier: str = "TBD",
+    evidence_level: str = "example_only_design",
+) -> str:
     """Return a blank five-record adoption packet for WORKLOAD."""
     slug = re.sub(r"[^A-Za-z0-9._-]+", "-", workload).strip("-") or "workload"
     return f"""# Adoption packet: {slug}
 
-**Shared record identity:** workload `{slug}`; revision `TBD`; owner/reviewer role `TBD`;
-date `TBD`; evidence level `example_only_design`; risk tier `TBD`.
+**Shared record identity:** workload `{slug}`; revision `{revision}`; owner/reviewer role `{owner}`;
+date `{date}`; evidence level `{evidence_level}`; risk tier `{risk_tier}`.
 
 ## 1. Boundary record — `BR-{slug}-1`
 
