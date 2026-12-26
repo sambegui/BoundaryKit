@@ -38,6 +38,8 @@ scoped to the workload, version, and boundary actually measured.
   checks, fictional examples, historical observations, and production evidence.
 - Public-safety tooling: `make ci` (tests, docs build, site link check, public-safety
   scan) and `scripts/public-safety-scan`.
+- A small [packet CLI](docs/cli.md): `boundarykit check <packet.md>` validates the
+  packet structure and `boundarykit new <workload>` prints a blank scaffold.
 
 ## Operational experience behind the framework
 
@@ -104,6 +106,7 @@ actual enforcement layer.
 | `platform/` | Historical acceptance-design lessons; runnable fixtures retired |
 | `examples/` | Illustrative policy and manifest examples with fictional values |
 | `scripts/public-safety-scan` | Static scan for common public-tier leak classes |
+| `src/boundarykit/` | Packet check and scaffold (`boundarykit check` / `new`) |
 
 ## Safety and claim discipline
 

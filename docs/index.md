@@ -13,6 +13,7 @@ BoundaryKit is a documentation-first, vendor-neutral framework informed by a run
 
 - [Verification model](verification.md) — distinguish narrative, static checks, fictional examples, historical scoped observations, and production evidence.
 - [Threat model](threat-model.md) and [security methodology](security-methodology.md) — assets, attacker paths, and control assumptions.
+- [Packet CLI](cli.md) — `boundarykit check` / `boundarykit new`: structural checks and scaffolding for adoption packets.
 - [Governance and claim discipline](architecture/04-production-governance.md) — tiers, canaries, tool and provider objectives, and promotion gates.
 - [Promotion control plane](architecture/02-promotion-control-plane.md) — dry-run/review and rollback design.
 - [Gated preview access](architecture/05-secure-gated-agent-preview-access.md) — temporary access pattern; separate authorization required.
